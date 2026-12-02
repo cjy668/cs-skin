@@ -1,11 +1,10 @@
 {
  "v": 1,
- "at": 1796215851475,
- "atText": "2026-12-02 20:50:51",
+ "at": 1796219451558,
+ "atText": "2026-12-02 21:50:51",
  "src": "Steam ISteamNews API + RSS",
  "usedSources": [
-  "ISteamNews",
-  "RSS(对账)"
+  "RSS(主源)"
  ],
  "cadenceMin": 30,
  "staleAfterMin": 90,
@@ -13,14 +12,14 @@
  "task": {
   "name": "CSQuant_UpdateWatch",
   "registered": true,
-  "checkedAt": 1796215852386,
+  "checkedAt": 1796219481547,
   "note": "计划任务已注册（每 30 分钟巡检）"
  },
- "lastSeen": "1849827110444052",
- "lastSeenTitle": "Counter-Strike 2 Update",
+ "lastSeen": "694278269818635488",
+ "lastSeenTitle": "《反恐精英》更新",
  "lastSeenDate": "2026-11-23",
  "lastSeenAtText": "2026-11-24 07:02:07",
- "lastSeenUrl": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110444052",
+ "lastSeenUrl": "https://store.steampowered.com/news/app/730/view/694278269818635488",
  "newCount": 0,
  "firstRun": false,
  "lastKnownDate": "2026-11-23",
@@ -36,8 +35,8 @@
  "caveat": "本机只能检测到【有更新】（标题/时间/链接/关键词），无法预测这次更新会让哪些品涨跌。历史 27 个「结构性改变/供给冲击」更新里，只有 1 个（2025-10-22 五合一）造成全池级急跌（反应日 2025-10-23 全池中位 -29.4%）。",
  "itemCaveat": "这是【类比】不是预测；历史 27 个「结构性改变/供给冲击」更新里，只有 1 个造成全池急跌。",
  "checked": {
-  "feedItems": 100,
-  "officialItems": 87,
+  "feedItems": 10,
+  "officialItems": 10,
   "newItems": 0,
   "recentItems": 0,
   "rssItems": 10
@@ -46,12 +45,12 @@
   {
    "name": "Steam ISteamNews API",
    "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=730&maxlength=0&count=100",
-   "ok": true,
-   "status": 200,
-   "bytes": 181750,
-   "ms": 868,
-   "attempts": 1,
-   "error": null
+   "ok": false,
+   "status": 0,
+   "bytes": 0,
+   "ms": 29922,
+   "attempts": 3,
+   "error": "timeout"
   },
   {
    "name": "Steam 中文 RSS",
@@ -59,7 +58,7 @@
    "ok": true,
    "status": 200,
    "bytes": 27047,
-   "ms": 676,
+   "ms": 1081,
    "attempts": 1,
    "error": null
   }
