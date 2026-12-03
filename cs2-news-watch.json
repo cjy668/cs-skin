@@ -1,11 +1,10 @@
 {
  "v": 1,
- "at": 1796230251796,
- "atText": "2026-12-03 00:50:51",
+ "at": 1796293251430,
+ "atText": "2026-12-03 18:20:51",
  "src": "Steam ISteamNews API + RSS",
  "usedSources": [
-  "ISteamNews",
-  "RSS(对账)"
+  "ISteamNews"
  ],
  "cadenceMin": 30,
  "staleAfterMin": 90,
@@ -13,7 +12,7 @@
  "task": {
   "name": "CSQuant_UpdateWatch",
   "registered": true,
-  "checkedAt": 1796230282036,
+  "checkedAt": 1796293265366,
   "note": "计划任务已注册（每 30 分钟巡检）"
  },
  "lastSeen": "1849827110444052",
@@ -37,10 +36,10 @@
  "itemCaveat": "这是【类比】不是预测；历史 27 个「结构性改变/供给冲击」更新里，只有 1 个造成全池急跌。",
  "checked": {
   "feedItems": 100,
-  "officialItems": 87,
+  "officialItems": 86,
   "newItems": 0,
   "recentItems": 0,
-  "rssItems": 10
+  "rssItems": 0
  },
  "sourceStatus": [
   {
@@ -48,27 +47,27 @@
    "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=730&maxlength=0&count=100",
    "ok": true,
    "status": 200,
-   "bytes": 181750,
-   "ms": 30174,
-   "attempts": 3,
+   "bytes": 183236,
+   "ms": 13542,
+   "attempts": 2,
    "error": null
   },
   {
    "name": "Steam 中文 RSS",
    "url": "https://store.steampowered.com/feeds/news/app/730/?cc=CN&l=schinese",
-   "ok": true,
-   "status": 200,
-   "bytes": 27047,
-   "ms": 1494,
-   "attempts": 1,
-   "error": null
+   "ok": false,
+   "status": 0,
+   "bytes": 0,
+   "ms": 13862,
+   "attempts": 2,
+   "error": "timeout"
   }
  ],
  "crossCheck": {
   "apiNewestDate": "2026-11-23",
-  "rssNewestDate": "2026-11-23",
-  "agree": true,
-  "note": "两个源的最新公告日期一致"
+  "rssNewestDate": null,
+  "agree": false,
+  "note": "RSS 本轮不可用（只用 API 的结果；不影响判断）"
  },
  "items": [],
  "recent": []
