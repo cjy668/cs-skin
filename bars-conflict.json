@@ -3,8 +3,8 @@
  "thresholdPct": 5,
  "sections": {
   "daily_verify": {
-   "at": 1796311018783,
-   "atText": "2026/12/3 23:16:58",
+   "at": 1796361139375,
+   "atText": "2026/12/4 13:12:19",
    "level": "ok",
    "caliber": "p × intraday_agg × 可比点（≥20:00）",
    "eveningHour": 20,
@@ -395,16 +395,16 @@
    "note": "主口径（p × intraday_agg × 可比点）：372 个 (gid×日)、128 个 gid 可比，完全相等 81.9892%，中位 0%，>5% 的品 3/128 个（2.3438%） → 口径一致；另报 rt_snapshot 口径（采样时刻与官方收盘不同，不计入主指标）：2579 个 (gid×日)、1153 个 gid，中位 0%，>5% 的品 55/1153 个（4.7702%）；其中同日 ≥20:00 的可比子集 2516 个、>5% 的品 49；不可比点 77 个（sample_before_20h=77）已单列"
   },
   "merge_junction": {
-   "at": 1796311013079,
-   "atText": "2026/12/3 23:16:53",
+   "at": 1796361133336,
+   "atText": "2026/12/4 13:12:13",
    "level": "bad",
    "officialLatestLabel": "2026-12-01",
    "officialLatestTrueDay": "2026-12-02",
    "overlapDays": 51,
-   "appendedDays": 1,
+   "appendedDays": 2,
    "compared": 7508,
    "medianPct": 0,
-   "p90Pct": 0.1417,
+   "p90Pct": 0.1464,
    "maxPct": 50,
    "over5PctShare": 0.5461,
    "conflictGidCount": 35,
@@ -631,14 +631,14 @@
    "note": "⚠️ 交界处差异超过 5%（p 中位 0%，>5% 占 0.5461%），请确认口径"
   },
   "intraday_calibration": {
-   "at": 1796311000707,
-   "atText": "2026/12/3 23:16:40",
+   "at": 1796361120719,
+   "atText": "2026/12/4 13:12:00",
    "level": "bad",
    "compared": 7508,
    "gids": 218,
    "medianPct": 0,
    "maxPct": 50,
-   "p90Pct": 0.1417,
+   "p90Pct": 0.1464,
    "over5PctShare": 0.5461,
    "conflictGidCount": 35,
    "conflictShare": 16.055,
@@ -792,22 +792,22 @@
    "note": "⚠️ 分时聚合与官方日线中位差异 0%，超过 5% 门槛，请人工确认口径后再用"
   },
   "rt_snapshot_vs_intraday": {
-   "at": 1796311013376,
-   "atText": "2026/12/3 23:16:53",
-   "level": "ok",
-   "compared": 121,
+   "at": 1796361133604,
+   "atText": "2026/12/4 13:12:13",
+   "level": "warn",
+   "compared": 70,
    "medianPct": 0,
-   "p90Pct": 2.4167,
-   "maxPct": 9.0648,
-   "over5PctShare": 1.6529,
-   "conflictGidCount": 2,
+   "p90Pct": 4.4509,
+   "maxPct": 24,
+   "over5PctShare": 5.7143,
+   "conflictGidCount": 4,
    "conflictGids": [],
    "note": "同一天实时快照 vs 分时聚合（两边都是自建，用于判断快照时刻是否偏早/偏晚）"
   }
  },
  "level": "bad",
- "at": 1796311018783,
- "atText": "2026/12/3 23:16:58",
+ "at": 1796361139375,
+ "atText": "2026/12/4 13:12:19",
  "conflictGids": [
   {
    "gid": 21,
