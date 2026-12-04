@@ -3,8 +3,8 @@
  "thresholdPct": 5,
  "sections": {
   "daily_verify": {
-   "at": 1796386924430,
-   "atText": "2026/12/4 20:22:04",
+   "at": 1796397431628,
+   "atText": "2026/12/4 23:17:11",
    "level": "warn",
    "caliber": "p × intraday_agg × 可比点（≥20:00）",
    "eveningHour": 20,
@@ -24,11 +24,13 @@
     9525
    ],
    "snapshotLevel": "warn",
-   "snapshotCompared": 2478,
+   "snapshotCompared": 3714,
    "snapshotMedianPct": 0,
-   "snapshotConflictGidCount": 64,
-   "snapshotConflictShare": 7.2316,
+   "snapshotConflictGidCount": 75,
+   "snapshotConflictShare": 6.0435,
    "snapshotConflictGids": [
+    438,
+    447,
     516,
     587,
     839,
@@ -36,6 +38,10 @@
     1058,
     1132,
     1205,
+    1296,
+    1320,
+    1333,
+    1334,
     1448,
     1513,
     1562,
@@ -54,6 +60,7 @@
     8555,
     9521,
     9540,
+    9569,
     9616,
     9642,
     9649,
@@ -71,11 +78,13 @@
     12780,
     12782,
     12842,
+    13202,
     13379,
     13391,
     13414,
     13416,
     13525,
+    13575,
     13656,
     13720,
     13773,
@@ -92,15 +101,17 @@
     18335,
     18371,
     18520,
-    20512
+    19356,
+    20512,
+    24904
    ],
    "excluded": {
-    "total": 89,
+    "total": 122,
     "byReason": {
-     "sample_before_20h": 89
+     "sample_before_20h": 122
     },
     "gidsByReason": {
-     "sample_before_20h": 76
+     "sample_before_20h": 109
     },
     "note": "不可比点（采样时刻/采样日期不满足主口径规则），不计入主指标，但数量全部如实报出"
    },
@@ -398,6 +409,16 @@
      "atText": "2026/12/2 23:20:47"
     },
     {
+     "gid": 438,
+     "trueDay": "2026-12-02",
+     "officialLabel": "2026-12-01",
+     "ours": 1989,
+     "official": 1740,
+     "diffPct": 14.3103,
+     "src": "rt_snapshot",
+     "atText": "2026/12/2 23:05:41"
+    },
+    {
      "gid": 9521,
      "trueDay": "2026-12-02",
      "officialLabel": "2026-12-01",
@@ -446,16 +467,6 @@
      "diffPct": 12.0974,
      "src": "rt_snapshot",
      "atText": "2026/12/1 20:21:17"
-    },
-    {
-     "gid": 8555,
-     "trueDay": "2026-12-03",
-     "officialLabel": "2026-12-02",
-     "ours": 71.89,
-     "official": 81.39,
-     "diffPct": 11.6722,
-     "src": "rt_snapshot",
-     "atText": "2026/12/3 23:03:24"
     }
    ],
    "window": [
@@ -463,11 +474,11 @@
     "2026-12-02",
     "2026-12-03"
    ],
-   "note": "⚠️ 自建日线与 csqaq 官方有 5 个品差异 >5%（主口径（p × intraday_agg × 可比点）：359 个 (gid×日)、123 个 gid 可比，完全相等 80.7799%，中位 0%，>5% 的品 5/123 个（4.065%）），请确认口径；另报 rt_snapshot 口径（采样时刻与官方收盘不同，不计入主指标）：2478 个 (gid×日)、885 个 gid，中位 0%，>5% 的品 64/885 个（7.2316%）；其中同日 ≥20:00 的可比子集 2415 个、>5% 的品 58；不可比点 89 个（sample_before_20h=89）已单列"
+   "note": "⚠️ 自建日线与 csqaq 官方有 5 个品差异 >5%（主口径（p × intraday_agg × 可比点）：359 个 (gid×日)、123 个 gid 可比，完全相等 80.7799%，中位 0%，>5% 的品 5/123 个（4.065%）），请确认口径；另报 rt_snapshot 口径（采样时刻与官方收盘不同，不计入主指标）：3714 个 (gid×日)、1241 个 gid，中位 0%，>5% 的品 75/1241 个（6.0435%）；其中同日 ≥20:00 的可比子集 3618 个、>5% 的品 69；不可比点 122 个（sample_before_20h=122）已单列"
   },
   "merge_junction": {
-   "at": 1796386918758,
-   "atText": "2026/12/4 20:21:58",
+   "at": 1796397425321,
+   "atText": "2026/12/4 23:17:05",
    "level": "bad",
    "officialLatestLabel": "2026-12-02",
    "officialLatestTrueDay": "2026-12-03",
@@ -707,8 +718,8 @@
    "note": "⚠️ 交界处差异超过 5%（p 中位 0%，>5% 占 0.603%），请确认口径"
   },
   "intraday_calibration": {
-   "at": 1796386905609,
-   "atText": "2026/12/4 20:21:45",
+   "at": 1796397410088,
+   "atText": "2026/12/4 23:16:50",
    "level": "bad",
    "compared": 7629,
    "gids": 218,
@@ -873,13 +884,13 @@
    "note": "⚠️ 分时聚合与官方日线中位差异 0%，超过 5% 门槛，请人工确认口径后再用"
   },
   "rt_snapshot_vs_intraday": {
-   "at": 1796386919050,
-   "atText": "2026/12/4 20:21:59",
+   "at": 1796397425659,
+   "atText": "2026/12/4 23:17:05",
    "level": "ok",
    "compared": 97,
    "medianPct": 0,
-   "p90Pct": 0.207,
-   "maxPct": 6.0284,
+   "p90Pct": 1.34,
+   "maxPct": 7,
    "over5PctShare": 1.0309,
    "conflictGidCount": 1,
    "conflictGids": [],
@@ -887,8 +898,8 @@
   }
  },
  "level": "bad",
- "at": 1796386924430,
- "atText": "2026/12/4 20:22:04",
+ "at": 1796397431629,
+ "atText": "2026/12/4 23:17:11",
  "conflictGids": [
   {
    "gid": 21,
