@@ -1,7 +1,7 @@
 {
  "v": 2,
- "at": 1796613380895,
- "atText": "2026/12/7 11:16:20",
+ "at": 1796617935026,
+ "atText": "2026/12/7 12:32:15",
  "script": "build_bars_freshness.cjs",
  "purpose": "S5 时效闸门：把「结论基于哪一天的日线 / 数据实际截止到哪天」写成显式文件，落后或口径有差异时页面告警 + watchdog 检查",
  "spec": {
@@ -13,26 +13,30 @@
   "note": "lagDays 含源端固有滞后；extraLagDays = lagDays − sourceLagDays，才是我们自己漏跑的天数。★ 2026-10-20 实测：官方日线 timestamp 全在 16:00Z（= UTC+8 次日 00:00），项目标签 L 真正代表 UTC+8 交易日 L+1，所以真实滞后 = 1 天。★ 2026-11-17：level 只按 extraLagDays 分级；自建 vs 官方差异超门槛走 conflict 段，不再把 level 降级"
  },
  "bars": {
-  "latest": "2026-12-04",
-  "gidsAtLatest": 1658,
+  "latest": "2026-12-05",
+  "gidsAtLatest": 310,
   "gids": 1658,
   "noSeries": 0,
   "tailDist": [
    {
     "date": "2026-12-04",
-    "gids": 1658
+    "gids": 1348
+   },
+   {
+    "date": "2026-12-05",
+    "gids": 310
    }
   ],
   "byKey": {
    "p": {
-    "date": "2026-12-04",
-    "gids": 1658,
-    "trueDay": "2026-12-05"
+    "date": "2026-12-05",
+    "gids": 310,
+    "trueDay": "2026-12-06"
    },
    "n": {
-    "date": "2026-12-04",
-    "gids": 1658,
-    "trueDay": "2026-12-05"
+    "date": "2026-12-05",
+    "gids": 310,
+    "trueDay": "2026-12-06"
    },
    "b": {
     "date": "2026-12-04",
@@ -45,7 +49,7 @@
     "trueDay": "2026-11-16"
    }
   },
-  "latestTrueDay": "2026-12-05",
+  "latestTrueDay": "2026-12-06",
   "source": "csqaq 官方日线（_harvest，只读，一个字节都没动）"
  },
  "rt": {
@@ -457,10 +461,6 @@
   },
   "points": 8249,
   "appendedDays": [
-   {
-    "trueDay": "2026-12-06",
-    "label": "2026-12-05"
-   },
    {
     "trueDay": "2026-12-07",
     "label": "2026-12-06"
@@ -984,7 +984,7 @@
    "2026-12-07"
   ],
   "coversLatest": true,
-  "coversDays": 2
+  "coversDays": 1
  },
  "effective": {
   "latestLabel": "2026-12-06",
@@ -993,7 +993,7 @@
  },
  "live": {
   "date": "2026-12-07",
-  "atText": "2026/12/7 11:14:59",
+  "atText": "2026/12/7 12:30:11",
   "n": 2112
  },
  "lagDays": 1,
@@ -1032,7 +1032,7 @@
    "asOf": "2026-12-06",
    "via": "asOfSeries",
    "asOfDate": "2026-12-06",
-   "generatedAt": "2026/12/7 11:14:33",
+   "generatedAt": "2026/12/7 12:29:41",
    "basedOnBars": "2026-12-06",
    "staleVsBars": false
   },
@@ -1043,7 +1043,7 @@
    "via": null,
    "asOfDate": null,
    "generatedAt": "2026/12/7 11:13:19",
-   "basedOnBars": "2026-12-04",
+   "basedOnBars": "2026-12-05",
    "staleVsBars": null
   },
   {
@@ -1053,7 +1053,7 @@
    "via": null,
    "asOfDate": null,
    "generatedAt": "2026/12/7 11:12:45",
-   "basedOnBars": "2026-12-04",
+   "basedOnBars": "2026-12-05",
    "staleVsBars": null
   },
   {
@@ -1063,7 +1063,7 @@
    "via": "atText",
    "asOfDate": null,
    "generatedAt": "2026/12/7 11:09:40",
-   "basedOnBars": "2026-12-04",
+   "basedOnBars": "2026-12-05",
    "staleVsBars": null
   },
   {
@@ -1073,7 +1073,7 @@
    "via": "atText",
    "asOfDate": null,
    "generatedAt": "2026/12/7 11:07:42",
-   "basedOnBars": "2026-12-04",
+   "basedOnBars": "2026-12-05",
    "staleVsBars": null
   },
   {
@@ -1083,7 +1083,7 @@
    "via": null,
    "asOfDate": null,
    "generatedAt": "2026/12/7 11:02:59",
-   "basedOnBars": "2026-12-04",
+   "basedOnBars": "2026-12-05",
    "staleVsBars": null
   },
   {
@@ -1103,7 +1103,7 @@
    "via": null,
    "asOfDate": null,
    "generatedAt": null,
-   "basedOnBars": "2026-12-04",
+   "basedOnBars": "2026-12-05",
    "staleVsBars": null
   },
   {
@@ -1113,7 +1113,7 @@
    "via": null,
    "asOfDate": null,
    "generatedAt": "2026/12/7 11:05:11",
-   "basedOnBars": "2026-12-04",
+   "basedOnBars": "2026-12-05",
    "staleVsBars": null
   },
   {
@@ -1123,7 +1123,7 @@
    "via": null,
    "asOfDate": null,
    "generatedAt": "2026/12/7 11:12:12",
-   "basedOnBars": "2026-12-04",
+   "basedOnBars": "2026-12-05",
    "staleVsBars": null
   }
  ],
@@ -1168,7 +1168,7 @@
   ],
   "atText": "2026/12/7 11:02:17"
  },
- "message": "官方日线标签 2026-12-04（= UTC+8 交易日 2026-12-05） → 生效最新 2026-12-06 = UTC+8 交易日 2026-12-07；自建日线覆盖 56 天（已补到 2026-12-07，追加 2 天）；⚠️ 自建日线与官方差异台账 level=bad（41 个品 >5%，这是口径/数据质量维度，不影响时效判定）（见下方红字）",
+ "message": "官方日线标签 2026-12-05（= UTC+8 交易日 2026-12-06） → 生效最新 2026-12-06 = UTC+8 交易日 2026-12-07；自建日线覆盖 56 天（已补到 2026-12-07，追加 1 天）；⚠️ 自建日线与官方差异台账 level=bad（41 个品 >5%，这是口径/数据质量维度，不影响时效判定）（见下方红字）",
  "conflictText": "⚠️ 自建日线与 csqaq 官方有 41 个品差异 >5%，请确认口径",
  "alarm": {
   "level": "bad",
