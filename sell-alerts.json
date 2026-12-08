@@ -1,7 +1,7 @@
 {
  "v": 1,
- "updatedAt": 1796721752859,
- "updatedAtText": "2026/12/8 17:22:32",
+ "updatedAt": 1796732676119,
+ "updatedAtText": "2026/12/8 20:24:36",
  "source": "csqaq 官方 API 日线（platform=2）· 由 sell_alert.cjs 判定",
  "validation": {
   "status": "✅ 已通过样本外检验（845 标的 × 192,437 行）",
@@ -23,7 +23,7 @@
   "nc30_up": 0.1,
   "nc30_dispatch": 0.25
  },
- "livePriceAt": 1796721609777,
+ "livePriceAt": 1796732590266,
  "livePriceUsed": 59,
  "scanned": 1978,
  "seriesRange": [
@@ -90,8 +90,8 @@
  ],
  "counts": {
   "act_派发背离": 12,
-  "state_供给涌入": 32,
-  "state_横盘增发": 37
+  "state_供给涌入": 31,
+  "state_横盘增发": 38
  },
  "types": [
   {
@@ -143,10 +143,10 @@
     {
      "name": "P2000 | 银质 (崭新出厂)",
      "gid": 1759,
-     "price": 838,
+     "price": 775,
      "priceFromLive": true,
      "date": "2026-10-13",
-     "pc30": 0.3967,
+     "pc30": 0.2917,
      "nc30": 0.9366,
      "bc30": 2.1176,
      "listed": 519,
@@ -234,10 +234,10 @@
     {
      "name": "Tec-9 | 多变迷彩 (崭新出厂)",
      "gid": 6441,
-     "price": 6,
+     "price": 6.35,
      "priceFromLive": true,
      "date": "2026-10-13",
-     "pc30": 1.0906,
+     "pc30": 1.2125,
      "nc30": 0.3328,
      "bc30": -0.4615,
      "listed": 765,
@@ -291,7 +291,7 @@
    "kind": "risk",
    "direction": "exit",
    "desc": "价格 30 日涨 ≥10%（<35%）而在售量同步增加 —— 均衡缓涨档里供给持续涌入，量价开始背离。",
-   "count": 32,
+   "count": 31,
    "verdict": {
     "verdict": "杀掉",
     "verified": false,
@@ -318,19 +318,6 @@
     "rule": "浮盈 ≥+30% 出第 3 批（清仓）／≥+20% 出第 2 批／≥+5% 出第 1 批；未到 +5% 不加仓，挂 +20% 止盈单。"
    },
    "items": [
-    {
-     "name": "MP7 | 赤地 (崭新出厂)",
-     "gid": 16506,
-     "price": 13,
-     "priceFromLive": true,
-     "date": "2026-10-13",
-     "pc30": 0.1344,
-     "nc30": 0.0966,
-     "bc30": -0.0909,
-     "listed": 454,
-     "buyNum": 10,
-     "exterior": "崭新出厂"
-    },
     {
      "name": "M4A1消音版 | 请擦擦 (略有磨损)",
      "gid": 20590,
@@ -742,7 +729,7 @@
    "kind": "risk",
    "direction": "exit",
    "desc": "在售量 30 日增 ≥10% 而价格 30 日横盘（±2%）—— 价格不动的掩护下筹码持续抛向市场。",
-   "count": 37,
+   "count": 38,
    "verdict": {
     "verdict": "存活",
     "verified": true,
@@ -989,6 +976,19 @@
      "listed": 224,
      "buyNum": null,
      "exterior": "略有磨损"
+    },
+    {
+     "name": "M4A1消音版 | 北方森林 (崭新出厂)",
+     "gid": 1209,
+     "price": 94,
+     "priceFromLive": true,
+     "date": "2026-10-13",
+     "pc30": 0,
+     "nc30": 0.2425,
+     "bc30": -0.087,
+     "listed": 579,
+     "buyNum": 21,
+     "exterior": "崭新出厂"
     },
     {
      "name": "FN57 | 焰色反应 (崭新出厂)",
@@ -1262,8 +1262,8 @@
    "mkt": 2949,
    "value": 8847,
    "pnlRate": -0.20892315368458325,
-   "priceNow": 3145,
-   "gainVsCost": -0.1563,
+   "priceNow": 2899.5,
+   "gainVsCost": -0.2222,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -1271,13 +1271,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.0292,
+    "pc30": -0.105,
     "nc30": -0.1064,
     "bc30": -0.1744,
     "listed": 957,
     "buyNum": 71,
     "date": "2026-10-13",
-    "price": 3145
+    "price": 2899.5
    },
    "action": null,
    "batches": null,
@@ -1317,8 +1317,8 @@
    "mkt": 1968.88,
    "value": 3937.76,
    "pnlRate": -0.2757476549567776,
-   "priceNow": 2249,
-   "gainVsCost": -0.1727,
+   "priceNow": 2139.5,
+   "gainVsCost": -0.213,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -1326,13 +1326,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": 0.0246,
+    "pc30": -0.0253,
     "nc30": -0.2674,
     "bc30": -0.1884,
     "listed": 567,
     "buyNum": 56,
     "date": "2026-10-13",
-    "price": 2249
+    "price": 2139.5
    },
    "action": null,
    "batches": null,
@@ -1372,8 +1372,8 @@
    "mkt": 3887.5,
    "value": 3887.5,
    "pnlRate": -0.20953639690931272,
-   "priceNow": 3630,
-   "gainVsCost": -0.2619,
+   "priceNow": 3500,
+   "gainVsCost": -0.2883,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -1381,13 +1381,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.1036,
+    "pc30": -0.1357,
     "nc30": -0.0781,
     "bc30": -0.1639,
     "listed": 307,
     "buyNum": 51,
     "date": "2026-10-13",
-    "price": 3630
+    "price": 3500
    },
    "action": null,
    "batches": null,
@@ -1427,8 +1427,8 @@
    "mkt": 884.5,
    "value": 3538,
    "pnlRate": 0.09366306027820712,
-   "priceNow": 649.5,
-   "gainVsCost": -0.1969,
+   "priceNow": 625,
+   "gainVsCost": -0.2272,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -1436,13 +1436,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.2016,
+    "pc30": -0.2317,
     "nc30": 0.1489,
     "bc30": 0.3333,
     "listed": 216,
     "buyNum": 64,
     "date": "2026-10-13",
-    "price": 649.5
+    "price": 625
    },
    "action": null,
    "batches": null,
@@ -1482,8 +1482,8 @@
    "mkt": 1566,
    "value": 3132,
    "pnlRate": -0.14717494894486044,
-   "priceNow": 1388,
-   "gainVsCost": -0.2441,
+   "priceNow": 1330,
+   "gainVsCost": -0.2757,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -1491,13 +1491,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.0744,
+    "pc30": -0.113,
     "nc30": 0.037,
     "bc30": -0.2128,
     "listed": 449,
     "buyNum": 37,
     "date": "2026-10-13",
-    "price": 1388
+    "price": 1330
    },
    "action": null,
    "batches": null,
@@ -1610,8 +1610,8 @@
    "mkt": 687.99,
    "value": 2751.96,
    "pnlRate": -0.020306158775364885,
-   "priceNow": 838,
-   "gainVsCost": 0.1933,
+   "priceNow": 775,
+   "gainVsCost": 0.1036,
    "typeId": "act_派发背离",
    "typeLabel": "派发背离型",
    "phase": "派发背离型",
@@ -1619,15 +1619,15 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": 0.3967,
+    "pc30": 0.2917,
     "nc30": 0.9366,
     "bc30": 2.1176,
     "listed": 519,
     "buyNum": 53,
     "date": "2026-10-13",
-    "price": 838
+    "price": 775
    },
-   "action": "已浮盈 19.3% → 可出第 1 批（先减 1/3）",
+   "action": "已浮盈 10.4% → 可出第 1 批（先减 1/3）",
    "batches": 1,
    "exitStat": "历史：首次 +20% 中位 11 天（52% 到过）、+30% 15 天（43%）、+50% 22 天（32%）；到顶中位 14 天，到顶后中位回落 -46.5%，持有 30 天中位 -8.3%。",
    "targetSell": 770.55,
@@ -1683,8 +1683,8 @@
    "mkt": 258.5,
    "value": 2068,
    "pnlRate": 0.0465587044534413,
-   "priceNow": 208.5,
-   "gainVsCost": -0.1559,
+   "priceNow": 204,
+   "gainVsCost": -0.1741,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -1692,13 +1692,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.2758,
+    "pc30": -0.2914,
     "nc30": -0.0182,
     "bc30": 0,
     "listed": 378,
     "buyNum": 38,
     "date": "2026-10-13",
-    "price": 208.5
+    "price": 204
    },
    "action": null,
    "batches": null,
@@ -1738,8 +1738,8 @@
    "mkt": 1244,
    "value": 1244,
    "pnlRate": -0.012698412698412698,
-   "priceNow": 906.46,
-   "gainVsCost": -0.2806,
+   "priceNow": 888,
+   "gainVsCost": -0.2952,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -1747,13 +1747,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.1871,
+    "pc30": -0.2036,
     "nc30": -0.056,
     "bc30": -0.2097,
     "listed": 388,
     "buyNum": 49,
     "date": "2026-10-13",
-    "price": 906.46
+    "price": 888
    },
    "action": null,
    "batches": null,
@@ -1793,8 +1793,8 @@
    "mkt": 621.5,
    "value": 1243,
    "pnlRate": -0.3696754563894523,
-   "priceNow": 1200,
-   "gainVsCost": 0.217,
+   "priceNow": 1159.99,
+   "gainVsCost": 0.1765,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -1802,13 +1802,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": 0.4093,
+    "pc30": 0.3623,
     "nc30": -0.0731,
     "bc30": 0.3023,
     "listed": 596,
     "buyNum": 56,
     "date": "2026-10-13",
-    "price": 1200
+    "price": 1159.99
    },
    "action": null,
    "batches": null,
@@ -1848,8 +1848,8 @@
    "mkt": 145.5,
    "value": 1164,
    "pnlRate": -0.2769827072152654,
-   "priceNow": 170,
-   "gainVsCost": -0.1552,
+   "priceNow": 166,
+   "gainVsCost": -0.1751,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -1857,13 +1857,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": 0.0211,
+    "pc30": -0.0029,
     "nc30": -0.2393,
     "bc30": 0.2258,
     "listed": 531,
     "buyNum": 38,
     "date": "2026-10-13",
-    "price": 170
+    "price": 166
    },
    "action": null,
    "batches": null,
@@ -1903,8 +1903,8 @@
    "mkt": 80,
    "value": 800,
    "pnlRate": -0.0196078431372549,
-   "priceNow": 75,
-   "gainVsCost": -0.0809,
+   "priceNow": 74.9,
+   "gainVsCost": -0.0821,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -1912,13 +1912,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.3363,
+    "pc30": -0.3372,
     "nc30": 0.1033,
     "bc30": -0.5789,
     "listed": 630,
     "buyNum": 8,
     "date": "2026-10-13",
-    "price": 75
+    "price": 74.9
    },
    "action": null,
    "batches": null,
@@ -1958,8 +1958,8 @@
    "mkt": 648,
    "value": 648,
    "pnlRate": -0.2331360946745562,
-   "priceNow": 559.5,
-   "gainVsCost": -0.3379,
+   "priceNow": 550,
+   "gainVsCost": -0.3491,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -1967,13 +1967,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.1649,
+    "pc30": -0.1791,
     "nc30": 0.0812,
     "bc30": -0.2955,
     "listed": 213,
     "buyNum": 31,
     "date": "2026-10-13",
-    "price": 559.5
+    "price": 550
    },
    "action": null,
    "batches": null,
@@ -2013,8 +2013,8 @@
    "mkt": 124.67,
    "value": 623.35,
    "pnlRate": 0.008656957928802625,
-   "priceNow": 117.99,
-   "gainVsCost": -0.0454,
+   "priceNow": 114.99,
+   "gainVsCost": -0.0697,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -2022,13 +2022,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.0744,
+    "pc30": -0.098,
     "nc30": 7.6716,
     "bc30": -0.1333,
     "listed": 581,
     "buyNum": 13,
     "date": "2026-10-13",
-    "price": 117.99
+    "price": 114.99
    },
    "action": null,
    "batches": null,
@@ -2068,8 +2068,8 @@
    "mkt": 2.33,
    "value": 608.13,
    "pnlRate": -0.36684782608695654,
-   "priceNow": 6,
-   "gainVsCost": 0.6304,
+   "priceNow": 6.35,
+   "gainVsCost": 0.7255,
    "typeId": "act_派发背离",
    "typeLabel": "派发背离型",
    "phase": "派发背离型",
@@ -2077,15 +2077,15 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": 1.0906,
+    "pc30": 1.2125,
     "nc30": 0.3328,
     "bc30": -0.4615,
     "listed": 765,
     "buyNum": 7,
     "date": "2026-10-13",
-    "price": 6
+    "price": 6.35
    },
-   "action": "已浮盈 63.0% → 出第 3 批（清仓）",
+   "action": "已浮盈 72.6% → 出第 3 批（清仓）",
    "batches": 3,
    "exitStat": "历史：首次 +20% 中位 11 天（52% 到过）、+30% 15 天（43%）、+50% 22 天（32%）；到顶中位 14 天，到顶后中位回落 -46.5%，持有 30 天中位 -8.3%。",
    "targetSell": null,
@@ -2123,8 +2123,8 @@
    "mkt": 269.88,
    "value": 269.88,
    "pnlRate": -0.03572959839931399,
-   "priceNow": 219.99,
-   "gainVsCost": -0.214,
+   "priceNow": 214.5,
+   "gainVsCost": -0.2336,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -2132,13 +2132,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.1094,
+    "pc30": -0.1316,
     "nc30": -0.3604,
     "bc30": 0.6739,
     "listed": 639,
     "buyNum": 77,
     "date": "2026-10-13",
-    "price": 219.99
+    "price": 214.5
    },
    "action": null,
    "batches": null,
@@ -2178,8 +2178,8 @@
    "mkt": 4.6,
    "value": 229.99999999999997,
    "pnlRate": -0.6753705010585744,
-   "priceNow": 4.09,
-   "gainVsCost": -0.7114,
+   "priceNow": 4.49,
+   "gainVsCost": -0.6831,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -2187,13 +2187,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.3149,
+    "pc30": -0.2479,
     "nc30": -0.1797,
     "bc30": 0.0435,
     "listed": 1187,
     "buyNum": 24,
     "date": "2026-10-13",
-    "price": 4.09
+    "price": 4.49
    },
    "action": null,
    "batches": null,
@@ -2353,8 +2353,8 @@
    "mkt": 11.98,
    "value": 155.74,
    "pnlRate": -0.34855899945622615,
-   "priceNow": 9.49,
-   "gainVsCost": -0.484,
+   "priceNow": 9.46,
+   "gainVsCost": -0.4856,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -2362,13 +2362,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.4431,
+    "pc30": -0.4448,
     "nc30": -0.2424,
     "bc30": -0.3529,
     "listed": 300,
     "buyNum": 11,
     "date": "2026-10-13",
-    "price": 9.49
+    "price": 9.46
    },
    "action": null,
    "batches": null,
@@ -2408,8 +2408,8 @@
    "mkt": 8.69,
    "value": 139.04,
    "pnlRate": -0.06659505907626219,
-   "priceNow": 6.19,
-   "gainVsCost": -0.3351,
+   "priceNow": 6.26,
+   "gainVsCost": -0.3276,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -2417,13 +2417,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.3122,
+    "pc30": -0.3044,
     "nc30": 0.2254,
     "bc30": -0.55,
     "listed": 212,
     "buyNum": 9,
     "date": "2026-10-13",
-    "price": 6.19
+    "price": 6.26
    },
    "action": null,
    "batches": null,
@@ -2573,26 +2573,26 @@
    "mkt": 54.4,
    "value": 108.8,
    "pnlRate": -0.7657696447793326,
-   "priceNow": 97.9,
-   "gainVsCost": -0.5785,
-   "typeId": null,
-   "typeLabel": null,
-   "phase": "未命中卖出信号",
+   "priceNow": 94,
+   "gainVsCost": -0.5953,
+   "typeId": "state_横盘增发",
+   "typeLabel": "横盘派发型",
+   "phase": "横盘派发型",
    "covered": true,
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": 0.0415,
+    "pc30": 0,
     "nc30": 0.2425,
     "bc30": -0.087,
     "listed": 579,
     "buyNum": 21,
     "date": "2026-10-13",
-    "price": 97.9
+    "price": 94
    },
-   "action": null,
-   "batches": null,
-   "exitStat": null,
+   "action": "浮盈 -59.5% → 本类型已出现：不加仓，挂 +20% 止盈单，反弹到成本上方先减 1/3",
+   "batches": 0,
+   "exitStat": "历史：首次 +20% 中位 20 天（35% 到过）、+30% 25 天（27%）、+50% 32 天（19%）；到顶中位 17 天，到顶后中位回落 -30.3%，持有 30 天中位 -4.4%。",
    "targetSell": null,
    "stopLoss": null,
    "targetSellRaw": null,
@@ -2683,8 +2683,8 @@
    "mkt": 7.35,
    "value": 102.89999999999999,
    "pnlRate": -0.19584245076586446,
-   "priceNow": 5.48,
-   "gainVsCost": -0.4004,
+   "priceNow": 5.46,
+   "gainVsCost": -0.4026,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -2692,13 +2692,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.2012,
+    "pc30": -0.2041,
     "nc30": 0.2037,
     "bc30": -0.2105,
     "listed": 195,
     "buyNum": 15,
     "date": "2026-10-13",
-    "price": 5.48
+    "price": 5.46
    },
    "action": null,
    "batches": null,
@@ -2738,8 +2738,8 @@
    "mkt": 7.27,
    "value": 101.78,
    "pnlRate": -0.4862190812720848,
-   "priceNow": 5.94,
-   "gainVsCost": -0.5802,
+   "priceNow": 5.84,
+   "gainVsCost": -0.5873,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -2747,13 +2747,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.2575,
+    "pc30": -0.27,
     "nc30": 0.0281,
     "bc30": -0.1429,
     "listed": 1939,
     "buyNum": 18,
     "date": "2026-10-13",
-    "price": 5.94
+    "price": 5.84
    },
    "action": null,
    "batches": null,
@@ -2884,8 +2884,8 @@
    "mkt": 1.18,
    "value": 96.75999999999999,
    "pnlRate": -0.5021097046413503,
-   "priceNow": 1.12,
-   "gainVsCost": -0.5274,
+   "priceNow": 1.11,
+   "gainVsCost": -0.5316,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -2893,13 +2893,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.0175,
+    "pc30": -0.0263,
     "nc30": -0.2487,
     "bc30": -0.2222,
     "listed": 589,
     "buyNum": 7,
     "date": "2026-10-13",
-    "price": 1.12
+    "price": 1.11
    },
    "action": null,
    "batches": null,
@@ -2994,8 +2994,8 @@
    "mkt": 7.4,
    "value": 88.80000000000001,
    "pnlRate": -0.48788927335640125,
-   "priceNow": 6.45,
-   "gainVsCost": -0.5536,
+   "priceNow": 6.43,
+   "gainVsCost": -0.555,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -3003,13 +3003,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.2912,
+    "pc30": -0.2934,
     "nc30": 0.0619,
     "bc30": -0.1765,
     "listed": 343,
     "buyNum": 14,
     "date": "2026-10-13",
-    "price": 6.45
+    "price": 6.43
    },
    "action": null,
    "batches": null,
@@ -3049,8 +3049,8 @@
    "mkt": 3.66,
    "value": 76.86,
    "pnlRate": -0.4504504504504505,
-   "priceNow": 2.66,
-   "gainVsCost": -0.6006,
+   "priceNow": 2.65,
+   "gainVsCost": -0.6021,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -3058,13 +3058,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.3367,
+    "pc30": -0.3392,
     "nc30": 0.08,
     "bc30": 0.0769,
     "listed": 1013,
     "buyNum": 14,
     "date": "2026-10-13",
-    "price": 2.66
+    "price": 2.65
    },
    "action": null,
    "batches": null,
@@ -3214,8 +3214,8 @@
    "mkt": 16.8,
    "value": 67.2,
    "pnlRate": -0.5613577023498694,
-   "priceNow": 19.7,
-   "gainVsCost": -0.4856,
+   "priceNow": 19.5,
+   "gainVsCost": -0.4909,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -3223,13 +3223,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.3766,
+    "pc30": -0.3829,
     "nc30": 0.4103,
     "bc30": -0.3226,
     "listed": 1014,
     "buyNum": 21,
     "date": "2026-10-11",
-    "price": 19.7
+    "price": 19.5
    },
    "action": null,
    "batches": null,
@@ -3324,26 +3324,26 @@
    "mkt": 8.63,
    "value": 43.150000000000006,
    "pnlRate": -0.4769696969696969,
-   "priceNow": 13,
-   "gainVsCost": -0.2121,
-   "typeId": "state_供给涌入",
-   "typeLabel": "供给涌入型",
-   "phase": "供给涌入型",
+   "priceNow": 7.99,
+   "gainVsCost": -0.5158,
+   "typeId": null,
+   "typeLabel": null,
+   "phase": "未命中卖出信号",
    "covered": true,
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": 0.1344,
+    "pc30": -0.3028,
     "nc30": 0.0966,
     "bc30": -0.0909,
     "listed": 454,
     "buyNum": 10,
     "date": "2026-10-13",
-    "price": 13
+    "price": 7.99
    },
-   "action": "浮盈 -21.2% → 本类型已出现：不加仓，挂 +20% 止盈单，反弹到成本上方先减 1/3",
-   "batches": 0,
-   "exitStat": "历史：首次 +20% 中位 17 天（45% 到过）、+30% 22 天（38%）、+50% 32 天（28%）；到顶中位 19 天，到顶后中位回落 -36.6%，持有 30 天中位 -4.8%。",
+   "action": null,
+   "batches": null,
+   "exitStat": null,
    "targetSell": null,
    "stopLoss": null,
    "targetSellRaw": null,
@@ -3489,8 +3489,8 @@
    "mkt": 1.16,
    "value": 23.2,
    "pnlRate": -0.44230769230769235,
-   "priceNow": 0.99,
-   "gainVsCost": -0.524,
+   "priceNow": 1.01,
+   "gainVsCost": -0.5144,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -3498,13 +3498,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.456,
+    "pc30": -0.4451,
     "nc30": 0.1169,
     "bc30": -0.3077,
     "listed": 1089,
     "buyNum": 9,
     "date": "2026-10-13",
-    "price": 0.99
+    "price": 1.01
    },
    "action": null,
    "batches": null,
@@ -3544,8 +3544,8 @@
    "mkt": 16.89,
    "value": 16.89,
    "pnlRate": -0.36264150943396223,
-   "priceNow": 18,
-   "gainVsCost": -0.3208,
+   "priceNow": 17.8,
+   "gainVsCost": -0.3283,
    "typeId": null,
    "typeLabel": null,
    "phase": "未命中卖出信号",
@@ -3553,13 +3553,13 @@
    "uncoveredWhy": null,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.0196,
+    "pc30": -0.0305,
     "nc30": 0.001,
     "bc30": -0.1481,
     "listed": 1028,
     "buyNum": 23,
     "date": "2026-10-13",
-    "price": 18
+    "price": 17.8
    },
    "action": null,
    "batches": null,
@@ -3819,8 +3819,8 @@
     "low": {
      "n": 106205,
      "ret60Med": 0.0087,
-     "ret120Med": 0.0291,
-     "ret120P25": -0.2287,
+     "ret120Med": 0.0292,
+     "ret120P25": -0.2286,
      "ret120P75": 0.3015,
      "drop20Rate": 0.2693,
      "dd20Rate": 0.4135,
@@ -3925,7 +3925,7 @@
      "nTreatedCells": 5335,
      "nControlCells": 2016,
      "nStrata": 229,
-     "firedObs": 17645,
+     "firedObs": 17646,
      "didMedianCell": -0.219,
      "didSymWinsor": -0.1063,
      "didVsQuietCells": -0.149,
@@ -3942,7 +3942,7 @@
     },
     "p2_any": {
      "label": "单条 P2（派发背离）",
-     "did": -0.1063,
+     "did": -0.1062,
      "p": 0.005,
      "nTreatedCells": 3500,
      "nControlCells": 4283,
@@ -3950,7 +3950,7 @@
      "firedObs": 7270,
      "didMedianCell": -0.1123,
      "didSymWinsor": -0.0742,
-     "didVsQuietCells": -0.1666,
+     "didVsQuietCells": -0.1665,
      "didDrop": 0.1022,
      "pDrop": 0.005,
      "nTreatedCellsDrop": 3500,
@@ -3964,15 +3964,15 @@
     },
     "p3_any": {
      "label": "单条 P3（横盘增发）★ 方向反",
-     "did": 0.0236,
+     "did": 0.0238,
      "p": 0.0697,
      "nTreatedCells": 1687,
      "nControlCells": 5738,
      "nStrata": 227,
      "firedObs": 2758,
-     "didMedianCell": 0.0584,
-     "didSymWinsor": 0.0075,
-     "didVsQuietCells": -0.0001,
+     "didMedianCell": 0.0586,
+     "didSymWinsor": 0.0077,
+     "didVsQuietCells": 0.0002,
      "didDrop": -0.0219,
      "pDrop": 0.0348,
      "nTreatedCellsDrop": 1687,
@@ -3987,7 +3987,7 @@
     "p4_any": {
      "label": "单条 P4（供给涌入）",
      "did": -0.0241,
-     "p": 0.3085,
+     "p": 0.3134,
      "nTreatedCells": 2193,
      "nControlCells": 4827,
      "nStrata": 206,
@@ -4014,7 +4014,7 @@
      "nControlCells": 3129,
      "nStrata": 109,
      "firedObs": 2625,
-     "didMedianCell": -0.1174,
+     "didMedianCell": -0.1175,
      "didSymWinsor": -0.0778,
      "didVsQuietCells": -0.1131,
      "didDrop": 0.075,
@@ -4036,9 +4036,9 @@
      "nControlCells": 2709,
      "nStrata": 96,
      "firedObs": 1983,
-     "didMedianCell": -0.0882,
+     "didMedianCell": -0.0883,
      "didSymWinsor": -0.0586,
-     "didVsQuietCells": -0.0845,
+     "didVsQuietCells": -0.0844,
      "didDrop": 0.0334,
      "pDrop": 0.1045,
      "nTreatedCellsDrop": 562,
@@ -4058,7 +4058,7 @@
      "nControlCells": 3058,
      "nStrata": 88,
      "firedObs": 642,
-     "didMedianCell": -0.1866,
+     "didMedianCell": -0.1867,
      "didSymWinsor": -0.1284,
      "didVsQuietCells": -0.2143,
      "didDrop": 0.1654,
@@ -4079,9 +4079,9 @@
      "nTreatedCells": 4947,
      "nControlCells": 2628,
      "nStrata": 237,
-     "firedObs": 13389,
-     "didMedianCell": -0.1384,
-     "didSymWinsor": -0.0676,
+     "firedObs": 13390,
+     "didMedianCell": -0.1385,
+     "didSymWinsor": -0.0677,
      "didVsQuietCells": -0.1237,
      "didDrop": 0.1027,
      "pDrop": 0.005,
@@ -4677,12 +4677,12 @@
  "holdingsHit": [
   "P2000 | 银质 (崭新出厂)",
   "Tec-9 | 多变迷彩 (崭新出厂)",
-  "MP7 | 赤地 (崭新出厂)"
+  "M4A1消音版 | 北方森林 (崭新出厂)"
  ],
  "sellGate": {
   "stageSource": "data/dealer-stage-board.json",
   "loaded": true,
-  "stageAtText": "2026/12/8 14:27:29",
+  "stageAtText": "2026/12/8 17:24:28",
   "note": "阶段来自上一次 dealer_stage_board.cjs 的产出（daily.cmd 里它在本脚本之后跑）。阶段用日线算、一天内不变，所以与本次同一天口径一致。",
   "dangerStages": [
    "rallyLate",
@@ -4792,10 +4792,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.0292,
+    "pc30": -0.105,
     "nc30": -0.1064,
     "bc30": -0.1744,
-    "price": 3145
+    "price": 2899.5
    }
   },
   {
@@ -4807,10 +4807,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": 0.0246,
+    "pc30": -0.0253,
     "nc30": -0.2674,
     "bc30": -0.1884,
-    "price": 2249
+    "price": 2139.5
    }
   },
   {
@@ -4822,10 +4822,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.1036,
+    "pc30": -0.1357,
     "nc30": -0.0781,
     "bc30": -0.1639,
-    "price": 3630
+    "price": 3500
    }
   },
   {
@@ -4837,10 +4837,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.2016,
+    "pc30": -0.2317,
     "nc30": 0.1489,
     "bc30": 0.3333,
-    "price": 649.5
+    "price": 625
    }
   },
   {
@@ -4852,10 +4852,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.0744,
+    "pc30": -0.113,
     "nc30": 0.037,
     "bc30": -0.2128,
-    "price": 1388
+    "price": 1330
    }
   },
   {
@@ -4882,10 +4882,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": 0.3967,
+    "pc30": 0.2917,
     "nc30": 0.9366,
     "bc30": 2.1176,
-    "price": 838
+    "price": 775
    }
   },
   {
@@ -4897,10 +4897,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.2758,
+    "pc30": -0.2914,
     "nc30": -0.0182,
     "bc30": 0,
-    "price": 208.5
+    "price": 204
    }
   },
   {
@@ -4912,10 +4912,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.1871,
+    "pc30": -0.2036,
     "nc30": -0.056,
     "bc30": -0.2097,
-    "price": 906.46
+    "price": 888
    }
   },
   {
@@ -4927,10 +4927,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": 0.4093,
+    "pc30": 0.3623,
     "nc30": -0.0731,
     "bc30": 0.3023,
-    "price": 1200
+    "price": 1159.99
    }
   },
   {
@@ -4942,10 +4942,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": 0.0211,
+    "pc30": -0.0029,
     "nc30": -0.2393,
     "bc30": 0.2258,
-    "price": 170
+    "price": 166
    }
   },
   {
@@ -4957,10 +4957,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.3363,
+    "pc30": -0.3372,
     "nc30": 0.1033,
     "bc30": -0.5789,
-    "price": 75
+    "price": 74.9
    }
   },
   {
@@ -4972,10 +4972,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.1649,
+    "pc30": -0.1791,
     "nc30": 0.0812,
     "bc30": -0.2955,
-    "price": 559.5
+    "price": 550
    }
   },
   {
@@ -4987,10 +4987,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.0744,
+    "pc30": -0.098,
     "nc30": 7.6716,
     "bc30": -0.1333,
-    "price": 117.99
+    "price": 114.99
    }
   },
   {
@@ -5002,10 +5002,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": 1.0906,
+    "pc30": 1.2125,
     "nc30": 0.3328,
     "bc30": -0.4615,
-    "price": 6
+    "price": 6.35
    }
   },
   {
@@ -5017,10 +5017,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.1094,
+    "pc30": -0.1316,
     "nc30": -0.3604,
     "bc30": 0.6739,
-    "price": 219.99
+    "price": 214.5
    }
   },
   {
@@ -5032,10 +5032,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.3149,
+    "pc30": -0.2479,
     "nc30": -0.1797,
     "bc30": 0.0435,
-    "price": 4.09
+    "price": 4.49
    }
   },
   {
@@ -5062,10 +5062,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.2453,
+    "pc30": -0.2159,
     "nc30": -0.0467,
     "bc30": -0.3871,
-    "price": 27.9
+    "price": 28.99
    }
   },
   {
@@ -5077,10 +5077,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.4431,
+    "pc30": -0.4448,
     "nc30": -0.2424,
     "bc30": -0.3529,
-    "price": 9.49
+    "price": 9.46
    }
   },
   {
@@ -5092,10 +5092,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.3122,
+    "pc30": -0.3044,
     "nc30": 0.2254,
     "bc30": -0.55,
-    "price": 6.19
+    "price": 6.26
    }
   },
   {
@@ -5131,16 +5131,16 @@
   {
    "name": "M4A1消音版 | 北方森林 (崭新出厂)",
    "gid": 1209,
-   "typeId": null,
-   "typeLabel": null,
+   "typeId": "state_横盘增发",
+   "typeLabel": "横盘派发型",
    "inWatchlist": true,
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": 0.0415,
+    "pc30": 0,
     "nc30": 0.2425,
     "bc30": -0.087,
-    "price": 97.9
+    "price": 94
    }
   },
   {
@@ -5167,10 +5167,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.2012,
+    "pc30": -0.2041,
     "nc30": 0.2037,
     "bc30": -0.2105,
-    "price": 5.48
+    "price": 5.46
    }
   },
   {
@@ -5182,10 +5182,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.2575,
+    "pc30": -0.27,
     "nc30": 0.0281,
     "bc30": -0.1429,
-    "price": 5.94
+    "price": 5.84
    }
   },
   {
@@ -5212,10 +5212,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.0175,
+    "pc30": -0.0263,
     "nc30": -0.2487,
     "bc30": -0.2222,
-    "price": 1.12
+    "price": 1.11
    }
   },
   {
@@ -5242,10 +5242,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.2912,
+    "pc30": -0.2934,
     "nc30": 0.0619,
     "bc30": -0.1765,
-    "price": 6.45
+    "price": 6.43
    }
   },
   {
@@ -5257,10 +5257,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.3367,
+    "pc30": -0.3392,
     "nc30": 0.08,
     "bc30": 0.0769,
-    "price": 2.66
+    "price": 2.65
    }
   },
   {
@@ -5302,10 +5302,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.3766,
+    "pc30": -0.3829,
     "nc30": 0.4103,
     "bc30": -0.3226,
-    "price": 19.7
+    "price": 19.5
    }
   },
   {
@@ -5326,16 +5326,16 @@
   {
    "name": "MP7 | 赤地 (崭新出厂)",
    "gid": 16506,
-   "typeId": "state_供给涌入",
-   "typeLabel": "供给涌入型",
+   "typeId": null,
+   "typeLabel": null,
    "inWatchlist": true,
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": 0.1344,
+    "pc30": -0.3028,
     "nc30": 0.0966,
     "bc30": -0.0909,
-    "price": 13
+    "price": 7.99
    }
   },
   {
@@ -5377,10 +5377,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.456,
+    "pc30": -0.4451,
     "nc30": 0.1169,
     "bc30": -0.3077,
-    "price": 0.99
+    "price": 1.01
    }
   },
   {
@@ -5392,10 +5392,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.0196,
+    "pc30": -0.0305,
     "nc30": 0.001,
     "bc30": -0.1481,
-    "price": 18
+    "price": 17.8
    }
   },
   {
@@ -5452,10 +5452,25 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.1612,
+    "pc30": -0.1931,
     "nc30": -0.0608,
     "bc30": -0.3554,
-    "price": 618.5
+    "price": 595
+   }
+  },
+  {
+   "name": "USP 消音版 | 蓝图 (略有磨损)",
+   "gid": 6531,
+   "typeId": null,
+   "typeLabel": null,
+   "inWatchlist": true,
+   "covered": true,
+   "uncoveredText": null,
+   "feats": {
+    "pc30": 0.4208,
+    "nc30": -0.1669,
+    "bc30": -0.6111,
+    "price": 130
    }
   },
   {
@@ -5467,10 +5482,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.2876,
+    "pc30": -0.3012,
     "nc30": 0.0039,
     "bc30": -0.5098,
-    "price": 42.39
+    "price": 41.58
    }
   },
   {
@@ -5482,25 +5497,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.3486,
+    "pc30": -0.3642,
     "nc30": 0,
     "bc30": -0.5464,
-    "price": 355
-   }
-  },
-  {
-   "name": "M4A4 | 龙王 (略有磨损)",
-   "gid": 1386,
-   "typeId": null,
-   "typeLabel": null,
-   "inWatchlist": true,
-   "covered": true,
-   "uncoveredText": null,
-   "feats": {
-    "pc30": -0.2114,
-    "nc30": 0.0059,
-    "bc30": -0.2581,
-    "price": 125
+    "price": 346.5
    }
   },
   {
@@ -5512,10 +5512,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.1879,
+    "pc30": -0.2247,
     "nc30": -0.1175,
     "bc30": -0.2795,
-    "price": 57.5
+    "price": 54.89
    }
   },
   {
@@ -5527,25 +5527,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.3129,
+    "pc30": -0.3253,
     "nc30": -0.0616,
     "bc30": 0.1818,
-    "price": 39.5
-   }
-  },
-  {
-   "name": "“突围大行动”武器箱",
-   "gid": 1681,
-   "typeId": null,
-   "typeLabel": null,
-   "inWatchlist": true,
-   "covered": true,
-   "uncoveredText": null,
-   "feats": {
-    "pc30": -0.2537,
-    "nc30": -0.0393,
-    "bc30": 0.3,
-    "price": 38.65
+    "price": 38.79
    }
   },
   {
@@ -5557,25 +5542,25 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.1924,
+    "pc30": -0.168,
     "nc30": 0.0437,
     "bc30": 0.3125,
-    "price": 149
+    "price": 153.5
    }
   },
   {
-   "name": "电竞 2014 夏季武器箱",
-   "gid": 6621,
+   "name": "“突围大行动”武器箱",
+   "gid": 1681,
    "typeId": null,
    "typeLabel": null,
    "inWatchlist": true,
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.2427,
-    "nc30": -0.1457,
-    "bc30": 0.0455,
-    "price": 57.4
+    "pc30": -0.2499,
+    "nc30": -0.0393,
+    "bc30": 0.3,
+    "price": 38.85
    }
   },
   {
@@ -5587,10 +5572,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.2453,
+    "pc30": -0.247,
     "nc30": 0.8516,
     "bc30": -0.3333,
-    "price": 27.5
+    "price": 27.44
    }
   },
   {
@@ -5602,10 +5587,55 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.0175,
+    "pc30": 0.0559,
     "nc30": 0.0207,
     "bc30": 0,
-    "price": 63.27
+    "price": 68
+   }
+  },
+  {
+   "name": "电竞 2014 夏季武器箱",
+   "gid": 6621,
+   "typeId": null,
+   "typeLabel": null,
+   "inWatchlist": true,
+   "covered": true,
+   "uncoveredText": null,
+   "feats": {
+    "pc30": -0.1755,
+    "nc30": -0.1457,
+    "bc30": 0.0455,
+    "price": 62.5
+   }
+  },
+  {
+   "name": "M4A4 | 皇家圣骑士 (略有磨损)",
+   "gid": 1359,
+   "typeId": null,
+   "typeLabel": null,
+   "inWatchlist": true,
+   "covered": true,
+   "uncoveredText": null,
+   "feats": {
+    "pc30": -0.2123,
+    "nc30": 0.1501,
+    "bc30": -0.4667,
+    "price": 417.5
+   }
+  },
+  {
+   "name": "M4A4 | 龙王 (略有磨损)",
+   "gid": 1386,
+   "typeId": null,
+   "typeLabel": null,
+   "inWatchlist": true,
+   "covered": true,
+   "uncoveredText": null,
+   "feats": {
+    "pc30": -0.2146,
+    "nc30": 0.0059,
+    "bc30": -0.2581,
+    "price": 124.49
    }
   },
   {
@@ -5617,10 +5647,10 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.2039,
+    "pc30": -0.1984,
     "nc30": 0.0485,
     "bc30": 0.5714,
-    "price": 42.9
+    "price": 43.2
    }
   },
   {
@@ -5632,36 +5662,11 @@
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": -0.1948,
+    "pc30": -0.1988,
     "nc30": -0.3106,
     "bc30": -0.3,
-    "price": 64.9
+    "price": 64.58
    }
-  },
-  {
-   "name": "AK-47 | 复古浪潮 (崭新出厂)",
-   "gid": 11543,
-   "typeId": null,
-   "typeLabel": null,
-   "inWatchlist": true,
-   "covered": true,
-   "uncoveredText": null,
-   "feats": {
-    "pc30": 0.0712,
-    "nc30": 0.0654,
-    "bc30": -0.4821,
-    "price": 632
-   }
-  },
-  {
-   "name": "USP 消音版 | 印花集 (略有磨损)",
-   "gid": 15547,
-   "typeId": null,
-   "typeLabel": null,
-   "inWatchlist": true,
-   "covered": false,
-   "uncoveredText": "本地没有这个品的日线序列（缓存池没覆盖到）",
-   "feats": null
   },
   {
    "name": "SSG 08 | 渐变强酸 (崭新出厂)",
@@ -6159,18 +6164,18 @@
   {
    "name": "M4A1消音版 | 北方森林 (崭新出厂)",
    "gid": 1209,
-   "typeId": null,
-   "typeLabel": null,
+   "typeId": "state_横盘增发",
+   "typeLabel": "横盘派发型",
    "inWatchlist": false,
    "inWashout40": true,
    "spreadNow": 12.79,
    "covered": true,
    "uncoveredText": null,
    "feats": {
-    "pc30": 0.0415,
+    "pc30": 0,
     "nc30": 0.2425,
     "bc30": -0.087,
-    "price": 97.9
+    "price": 94
    }
   },
   {
@@ -6347,14 +6352,15 @@
  "watchHit": [
   "P2000 | 银质 (崭新出厂)",
   "Tec-9 | 多变迷彩 (崭新出厂)",
-  "MP7 | 赤地 (崭新出厂)"
+  "M4A1消音版 | 北方森林 (崭新出厂)",
+  "M4A1消音版 | 北方森林 (崭新出厂)"
  ],
  "countsSummary": {
   "holdings": 44,
   "holdingsHit": 3,
   "watchlist": 59,
   "washout40": 40,
-  "watchHit": 3
+  "watchHit": 4
  },
  "disclaimer": "这三个类型是**风险/回避**信号：出现后 90 天的中位表现明显差于随机日，但个体仍可能是上涨的（prob30 只是从更高降到更低）。本区块只做减仓/止盈提示，不构成买入依据，也不保证一定下跌。"
 }
