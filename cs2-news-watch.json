@@ -1,10 +1,11 @@
 {
  "v": 1,
- "at": 1796995251615,
- "atText": "2026-12-11 21:20:51",
+ "at": 1796997051708,
+ "atText": "2026-12-11 21:50:51",
  "src": "Steam ISteamNews API + RSS",
  "usedSources": [
-  "RSS(主源)"
+  "ISteamNews",
+  "RSS(对账)"
  ],
  "cadenceMin": 30,
  "staleAfterMin": 90,
@@ -12,14 +13,14 @@
  "task": {
   "name": "CSQuant_UpdateWatch",
   "registered": true,
-  "checkedAt": 1796995380940,
+  "checkedAt": 1796997072221,
   "note": "计划任务已注册（每 30 分钟巡检）"
  },
- "lastSeen": "694279538276829775",
- "lastSeenTitle": "PGL新加坡Major决胜赛",
+ "lastSeen": "1851095567592272",
+ "lastSeenTitle": "Playoffs at the PGL Singapore Major",
  "lastSeenDate": "2026-12-08",
  "lastSeenAtText": "2026-12-09 01:21:42",
- "lastSeenUrl": "https://store.steampowered.com/news/app/730/view/694279538276829775",
+ "lastSeenUrl": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567592272",
  "newCount": 0,
  "firstRun": false,
  "lastKnownDate": "2026-12-08",
@@ -35,8 +36,8 @@
  "caveat": "本机只能检测到【有更新】（标题/时间/链接/关键词），无法预测这次更新会让哪些品涨跌。历史 27 个「结构性改变/供给冲击」更新里，只有 1 个（2025-10-22 五合一）造成全池级急跌（反应日 2025-10-23 全池中位 -29.4%）。",
  "itemCaveat": "这是【类比】不是预测；历史 27 个「结构性改变/供给冲击」更新里，只有 1 个造成全池急跌。",
  "checked": {
-  "feedItems": 10,
-  "officialItems": 10,
+  "feedItems": 100,
+  "officialItems": 86,
   "newItems": 0,
   "recentItems": 1,
   "rssItems": 10
@@ -45,12 +46,12 @@
   {
    "name": "Steam ISteamNews API",
    "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=730&maxlength=0&count=100",
-   "ok": false,
-   "status": 0,
-   "bytes": 0,
-   "ms": 129262,
-   "attempts": 3,
-   "error": "read ECONNRESET"
+   "ok": true,
+   "status": 200,
+   "bytes": 182252,
+   "ms": 20427,
+   "attempts": 1,
+   "error": null
   },
   {
    "name": "Steam 中文 RSS",
@@ -58,7 +59,7 @@
    "ok": true,
    "status": 200,
    "bytes": 28048,
-   "ms": 1377,
+   "ms": 1735,
    "attempts": 1,
    "error": null
   }
@@ -72,15 +73,15 @@
  "items": [],
  "recent": [
   {
-   "gid": "694279538276829775",
-   "title": "PGL新加坡Major决胜赛",
-   "titleZh": "PGL新加坡Major决胜赛",
+   "gid": "1851095567592272",
+   "title": "Playoffs at the PGL Singapore Major",
+   "titleZh": null,
    "date": "2026-12-08",
    "dateLocal": "2026-12-09",
    "at": 1796750502000,
    "atText": "2026-12-09 01:21:42",
-   "url": "https://store.steampowered.com/news/app/730/view/694279538276829775",
-   "summary": "2026年PGL新加坡锦标赛的决胜赛即将开始，八支队伍已迈入新加坡室内体育馆，将角逐锦标赛冠军。 在第三阶段中，FURIA和FUT以3-0的完美战绩成功晋级。 G2 Esports、Vitality和The One以 3-1的战绩晋级，而 Ninjas in Pyjamas、Natus Vincere和Team Spirit则以 3-2的战绩成为最后晋级的三支队伍。 第三阶段的排名决定了以下四分之一决赛的对阵，比赛将于12月10日和11日进行: · G2 Esports 对阵 Ninjas in Pyjamas（新加坡时间12月10日 17:00） · FUT 对阵 Natus Vincere（新加坡时间12月10日 20:00） · Vitality 对阵 The One（新加坡标准时间12月11日 17:00） · FURIA 对阵 Team Spirit（新加坡时间12月11日 20:00） 半决赛和总决赛将分别于12月12日和13日举行。 决胜赛即将开始，别忘了在竞猜挑战中做出并保存你的选择。与往届Major一样，所有关于决胜赛阶段的竞猜选择，都必须在首场决胜赛开始前提交。…",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567592272",
+   "summary": "https://clan.fastly.steamstatic.com/images/3381077/337a1000a0f1527221309a0505207d3b464f07de.png The Playoffs of the PGL Major Singapore 2026 are upon us, and eight teams have advanced to Singapore Indoor Stadium to compete for a Major Championship. In Stage III, FURIA and FUT advanced with perfect records, finishing 3-0. G2 Esports, Vitality, and The One advanced at 3-1, and Ninjas in Pyjamas, Natus Vincere, and Team Spirit were the last three teams in with 3-2 records.…",
    "level": "供给级",
    "confidence": "low",
    "matchedKeywords": [
@@ -104,9 +105,9 @@
    "alreadyKnown": true,
    "similarEvents": [
     {
-     "date": "2024-03-26",
-     "title": "哥本哈根决胜赛及赛事竞猜",
-     "similarity": 0.694,
+     "date": "2025-11-12",
+     "title": "Budapest 2025 Major",
+     "similarity": 0.677,
      "eventDate": null,
      "eventClass": null,
      "eventTitle": null,
@@ -115,9 +116,9 @@
      "note": "该事件不在事件分类表里（没有全池价格效应记录）"
     },
     {
-     "date": "2025-06-22",
-     "title": "奥斯汀终极对决",
-     "similarity": 0.689,
+     "date": "2024-12-14",
+     "title": "在上海加冕冠军",
+     "similarity": 0.675,
      "eventDate": null,
      "eventClass": null,
      "eventTitle": null,
@@ -126,9 +127,9 @@
      "note": "该事件不在事件分类表里（没有全池价格效应记录）"
     },
     {
-     "date": "2026-07-29",
-     "title": "2026 科隆 Major 排名系列印花（50% 分成；9/29 停售）",
-     "similarity": 0.688,
+     "date": "2025-05-22",
+     "title": "Austin 2025 Major",
+     "similarity": 0.674,
      "eventDate": null,
      "eventClass": null,
      "eventTitle": null,
