@@ -2132,6 +2132,7 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
   .wh-item .sk{font-size:10.5px}
   .wh-pane{padding:8px}
 }
+#segcal-card{overflow-x:auto;-webkit-overflow-scrolling:touch}
 </style>
 </head>
 <body>
@@ -2595,7 +2596,7 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
           </div>
 
           <div class="card">
-            <div class="card-title">大户名录（持仓榜） <span class="r" id="mk-whale-time">—</span></div>
+            <div class="card-title">大户名录（持有榜） <span class="r" id="mk-whale-time">—</span></div>
             <div id="mk-whales"><div class="skel"><i></i>大户数据加载中…</div></div>
             <p class="hint" style="margin-top:6px">csqaq 公开的大户监控数据，非本人账户数据；只显示名字 + SteamID 后 4 位。完整的收货动向、买家聚合与历史验证见上方「大户动向」卡。</p>
           </div>
@@ -2943,7 +2944,7 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
 
           <div class="tgd-note info"><b class="tgd-ttl">三个数字提示（很重要，别踩坑）</b>
             1）<b>看时间</b>：每个区块都标了「结论时间」和「价格时间」——<b>价格是 3 分钟级刷新，结论是日更</b>，两者不同步是正常的。<br>
-            2）<b>已验证 / 未验证要分开看</b>：页面里凡是写着「未验证 / 已证伪 / 不计分」的东西（铺货墙、吸筹合成分、计分模型信号、倍数那列），都<b>不能和已验证的结论混着用</b>。这三样的证伪依据分别是：<b>铺货墙</b>——铺货日 +27.2% vs 随机日 +27.7%，件内 ρ=−0.0062；<b>吸筹合成分</b>——件内 ρ=−0.0481、27 组网格存活 0/27、1,296 组全组合置换仅 93 分位；<b>计分模型</b>——高分 37.46% vs 同价位随机 38.20%。<br>
+            2）<b>已验证 / 未验证要分开看</b>：页面里凡是写着「未验证 / 已证伪 / 不计分」的东西（铺货墙、吸筹合成分、计分模型信号、倍数那列），都<b>不能和已验证的结论混着用</b>。这三样的证伪依据分别是：<b>铺货墙</b>——铺货日 +27.2% vs 随机日 +27.7%，件内 ρ=−0.0062；<b>吸筹合成分</b>——件内 ρ=−0.0481、27 组网格存活 0/27、1,296 组全量置换仅 93 分位；<b>计分模型</b>——高分 37.46% vs 同价位随机 38.20%。<br>
             3）<b>本页不构成投资建议</b>，也不预测价格；所有「target / 止损」都只写「历史上到过的位置」。<b>另外：本页所有收益率都是扣费前的毛额</b> —— 一次完整买卖的往返成本是 1.00%（悠悠）~2.485%（BUFF），见 <code>cs-quant/trading_cost.cjs</code>。
           </div>
         </div>
@@ -4904,7 +4905,6 @@ function rerenderPriceBlocks(){
   try { if (prcData) renderPreRally(); } catch (e) {}
   try { if (dsbData) renderStageBoard(); } catch (e) {}
   try { if (wlData) renderWatchlist(); } catch (e) {}
-  try { if (exbData) renderExitBoard(); } catch (e) {}
   try { if (saData) renderSellAlerts(); } catch (e) {}
   try { renderLiveBadge(); } catch (e) {}
 }
@@ -4940,7 +4940,7 @@ function renderMarketOverview(){
   if (!m){
     set('mk-index', '—'); set('mk-greedy', '—'); set('mk-breadth', '—'); set('mk-online', '—');
     set('mk-market-time', '—', 'muted');
-    $('mk-types').innerHTML = emptyBox('行情库未加载：在「库存」页点「🔍 选择品种」或「刷新全部现价」时会自动下载一次（不影响本页其他数据）');
+    $('mk-types').innerHTML = emptyBox('行情库未加载：在「设置」页点「加载行情库」时会自动下载一次（不影响本页其他数据）');
     $('mk-alt').innerHTML = emptyBox('行情库未加载，暂时没有异动榜');
     return;
   }
@@ -5589,7 +5589,7 @@ function renderWhaleBoard(){
   const d = whaleBoard, wl = d.whaleList || {};
   if (timeEl) timeEl.textContent = 'as of ' + (d.newestAt || d.atText || '—');
   nums.innerHTML =
-    '<div class="wh-num"><div class="k">大户名录</div><div class="v">' + (wl.truncated ? '≥' : '') + n2(wl.n) + ' <span style="font-size:12px;color:var(--muted)">人</span></div><div class="s">持仓合计 ' + whYuan(wl.totalValue) + ' · ' + n2(wl.pages) + ' 页' + (wl.truncated ? '（达页数上限）' : '') + ' · 公开榜</div></div>' +
+    '<div class="wh-num"><div class="k">大户名录</div><div class="v">' + (wl.truncated ? '≥' : '') + n2(wl.n) + ' <span style="font-size:12px;color:var(--muted)">人</span></div><div class="s">持有市值合计 ' + whYuan(wl.totalValue) + ' · ' + n2(wl.pages) + ' 页' + (wl.truncated ? '（达页数上限）' : '') + ' · 公开榜</div></div>' +
     '<div class="wh-num"><div class="k">收货笔数（本窗口）</div><div class="v">' + (d.truncated ? '≥' : '') + n2(d.nTrades) + '</div><div class="s">覆盖 ' + (d.spanHours == null ? '—' : d.spanHours) + ' 小时 · ' + n2(d.pages) + ' 页 · ' + (d.truncated ? '达页数上限，不是只有这些' : '已采到窗口边界') + '</div></div>' +
     '<div class="wh-num"><div class="k">涉及</div><div class="v">' + n2(d.nGoods) + ' <span style="font-size:12px;color:var(--muted)">品</span></div><div class="s">' + n2(d.nBuyers) + ' 个买家 · ' + n2(d.nPairs) + ' 个「品×买家」对</div></div>' +
     '<div class="wh-num"><div class="k">历史验证</div><div class="v" style="font-size:15px">' +
@@ -5648,14 +5648,14 @@ function renderRotationPlan(){
           + '<div style="min-width:0;overflow-wrap:anywhere">' + esc(p.name) + '</div>'
           + '<div style="text-align:right;font-variant-numeric:tabular-nums">' + rotPx(p.price) + '</div>'
           + '<div style="text-align:right;font-variant-numeric:tabular-nums">' + ((p.weight || 0) * 100).toFixed(1) + '%</div>'
-          + '<div style="color:var(--muted);line-height:1.55;overflow-wrap:anywhere">' + esc(p.reason || '') + '</div></div>'; }).join('')
+          + '<div style="color:var(--muted);line-height:1.55;overflow-wrap:anywhere">' + esc(String(p.reason || '').replace(/组合评分/g, '综合评分')) + '</div></div>'; }).join('')
       + '</div>';
   } else {
     h += '<div style="font-size:13px;line-height:1.8;color:var(--yellow);background:rgba(255,197,49,.08);border:1px solid rgba(255,197,49,.30);border-radius:9px;padding:9px 11px;margin-bottom:10px"><b>本期建议：100% 现金，0 只。</b>当前行情档位下，历史上 10 个策略 + 随机基线全部亏损；负期望行情里最优仓位就是 0。观察名单只是"等"，<b>不是买入信号</b>。</div>';
   }
   if (wl.length){
     h += '<div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">观察名单（不是买入信号）：</div>'
-      + '<div style="font-size:12px;line-height:1.8;color:var(--text)">' + wl.map(function(p){ return '· ' + esc(p.name) + ' ' + rotPx(p.price) + ' <span style="color:var(--dim)">' + esc(p.reason || '') + '</span>'; }).join('<br>') + '</div>';
+      + '<div style="font-size:12px;line-height:1.8;color:var(--text)">' + wl.map(function(p){ return '· ' + esc(p.name) + ' ' + rotPx(p.price) + ' <span style="color:var(--dim)">' + esc(String(p.reason || '').replace(/组合评分/g, '综合评分')) + '</span>'; }).join('<br>') + '</div>';
   }
   h += '<div style="font-size:11.5px;color:var(--dim);line-height:1.75;margin-top:9px">'
     + '回测：' + (bs.periods || 8) + ' 个时期 × 10 策略，'
@@ -5991,7 +5991,7 @@ function renderPickListState(){
     box.innerHTML = '<div class="sheet-retry" data-retry="1">' + mkFailHTML('选择品种') + '</div>';
     return;
   }
-  box.innerHTML = '<div class="sheet-hint">行情库还没加载（先下精简版 ~346 KB，仅首次）。<br>点持仓卡上的「🔍 选择品种」时会自动下载一次。</div>';
+  box.innerHTML = '<div class="sheet-hint">行情库还没加载（先下精简版 ~346 KB，仅首次）。<br>点「设置」页的「加载行情库」时会自动下载一次。</div>';
 }
 function renderPickList(q){
   const box = $('pick-list'); if (!box) return;
@@ -6073,7 +6073,7 @@ async function refreshAllPrices(manual){
       else if (h.qty) miss++;
     });
     if (n){ touch(); renderHoldings(); recalcAll(); saveNow(true); }
-    showBanner(n ? ('已更新 ' + n + ' 个品种的现价' + (live ? ('（其中 ' + live + ' 个是实时价）') : '') + (miss ? ('，另有 ' + miss + ' 个未匹配行情（点「选择品种」配对）') : '')) : '没有可更新的品种：先在持仓卡里点「🔍 选择品种」配对');
+    showBanner(n ? ('已更新 ' + n + ' 个品种的现价' + (live ? ('（其中 ' + live + ' 个是实时价）') : '') + (miss ? ('，另有 ' + miss + ' 个未匹配行情（点「选择品种」配对）') : '')) : '没有可更新的品种：先在「设置」页点「加载行情库」配对');
     setTimeout(function(){ $('banner').hidden = true; }, 4500);
     return n;
   } finally { if (bk) bk.disabled = false; }
@@ -7780,7 +7780,7 @@ function renderPreRally(){
     t += bt(prcSort === 'room' ? '排序：空间大在前 → 强盘在前（推荐）'
       : prcSort === 'stage' ? '排序：四层（阶段 → 空间 → 强盘 → 在涨）'
         : '排序：纯强盘（全表 score 降序）', true, 's:sort', false);
-    t += bt('只看倒货型（我的偏好）', prcOnlyType, 'f:type', true);
+    t += bt('只看倒货型（偏好）', prcOnlyType, 'f:type', true);
     t += bt('只看空间大', prcOnlyBig, 'f:big', false);
     t += bt('只看已启动（在涨）', prcOnlyRise, 'f:rise', false);
     t += bt('只看有合成出口', prcOnlyGap, 'f:gap', false);
@@ -8390,7 +8390,7 @@ function renderStageBoard(){
       /* ★ 单品视角也标出所属批次与批内强弱（与监控清单同一份数据，两个视角都在） */
       rbBadgeFor(x.gid) +
       '<em>' + esc(x.caseName || '') + ' · 数据到 ' + esc(x.asOf || '') +
-      (x.isHolding ? ' · ★ 您的持仓' : '') + '</em></p>' +
+      '</em></p>' +
       '<p class="dsb-m"><b style="color:' + (s.color || 'inherit') + '">' + esc(s.name || x.stage) + '</b>' +
       ' · 现价 ¥' + (isNum(plivePx(x.gid, x.price)) ? fmtNum(plivePx(x.gid, x.price), 2) : '—') + pliveTag(x.gid) +
       ' · 近 20 日 ' + dsbPct(x.change20) +
@@ -8772,7 +8772,7 @@ function wlItemHTML(it){
     rbBadgeFor(it.gid) +
     /* ★ 2026-10-18：出口锁死 / 剩余拉升空间 / 盘的类型（用户确认：锁死不删品，只加标记 + 提权） */
     wlLockBadge(it.exitLocked, it.exitNote) + wlRoomBadge(it.room) + wlTypeBadge(it.stockType) +
-    (it.isHolding ? '<span class="wl-badge wl-b-hold">持仓中</span>' : '') +
+    
     (it.sellSignal ? '<span class="wl-badge wl-b-dead">卖出信号：' + esc(it.sellSignalType || '命中') + '</span>' : '') +
     (tiny ? '<span class="wl-badge wl-b-dead">容量不足</span>' : '') +
     (it.userTag ? '<span class="wl-badge wl-b-hot">用户批注：' + esc(it.userTag) + '</span>' : '') +
@@ -8804,7 +8804,7 @@ function wlItemHTML(it){
   h += '<div class="wl-tools">' +
     (removed
       ? '<button class="wl-btn wl-del" data-wl-unremove="' + esc(String(it.gid)) + '">取消隐藏</button>'
-      : '<button class="wl-btn" data-wl-remove="' + esc(String(it.gid)) + '">从我的清单移除</button>') +
+      : '<button class="wl-btn" data-wl-remove="' + esc(String(it.gid)) + '">从清单移除</button>') +
     '<button class="wl-btn" data-wl-star="' + esc(String(it.gid)) + '">加入关注</button>' +
     '</div>';
   h += '</div>';
@@ -8838,7 +8838,7 @@ function renderWatchlist(){
   setText('wl-time', (wlData.updatedAtText || '—') + (wlData.fastRefresh ? '（3 分钟级轻刷 ' + (wlData.fastRefresh.at || '—') + '）' : ''));
   setText('wl-meta', '清单 ' + n2(sc.watchlist) + ' 个品 · 有日线 ' + n2(sc.withSeries) + ' 个' +
     (sc.noSeries ? ('（' + n2(sc.noSeries) + ' 个没有日线 → 判不了，已如实归入「数据不足」）') : '') +
-    ' · 持仓 ' + n2(sc.holding) + ' 件 · 行情时间 ' + (wlData.asOfMarket || '—') + ' · 序列到 ' + (wlData.asOfSeries || '—'));
+    ' · 行情时间 ' + (wlData.asOfMarket || '—') + ' · 序列到 ' + (wlData.asOfSeries || '—'));
 
   /* ★ caveat 必须在最上面、红色、不折叠 —— 用户明确要求的三条 */
   const cav = $('wl-cav');
@@ -8890,7 +8890,7 @@ function renderWatchlist(){
     h += '<div class="wl-limit" style="border-color:rgba(255,159,67,.45)">' +
       '<b style="color:#ff9f43">⚠️ 出口锁死（无刀可换）：' + n2(es.locked) + ' 个品</b>' +
       '（全池 ' + n2(es.nCovert) + ' 个隐秘红皮里；监控清单内 ' + n2(es.lockedAndInWatchlist) + ' 个 · 阶段看板内 ' +
-      n2(es.lockedAndInStageBoard) + ' 个 · 你的持仓 ' + n2(sc.exitLockedHolding) + ' 个）' +
+      n2(es.lockedAndInStageBoard) + ' 个）' +
       '<br>口径：' + esc(EL.rule || '') +
       '<br>★ 处理方式（你已确认）：<b>加标记 + 卖出看板提高优先级 + 不从池子删除</b> —— 出口锁死只说明"靠合成刀出货这条路走不通"，' +
       '这些品仍在做盘标的池里，仍然要盯它现在处在哪个阶段。</div>';
@@ -8999,7 +8999,7 @@ function renderWatchlist(){
   /* ⑤ 全部 1,073 个：搜索 + 阶段筛选 + 用户手动增删（localStorage 新 key） */
   const idxAll = arrOf(wlData.index);
   const myAdded = wlLocal.added;
-  h += '<div class="wl-sec">⑤ 全部标的（' + n2(idxAll.length) + ' 个）· 搜索 / 我的关注 / 手动增删</div>';
+  h += '<div class="wl-sec">⑤ 全部标的（' + n2(idxAll.length) + ' 个）· 搜索 / 本地关注 / 手动增删</div>';
   h += '<div class="wl-search"><div class="wl-tools">' +
     '<input class="wl-input" id="wl-input" placeholder="输入品名或 gid 加入关注（例：Tec-9 | 蓝钛 或 6578）" />' +
     '<button class="wl-btn" id="wl-add">加入关注</button>' +
@@ -9010,7 +9010,7 @@ function renderWatchlist(){
     '不在名单里就只登记名字并如实说明<b>判不了</b> —— 绝不假装它「平静」。共手动加入 ' +
     n2(myAdded.length) + ' 个，隐藏 ' + n2(wlLocal.removed.length) + ' 个。</div>';
   if (myAdded.length){
-    h += '<div class="wl-note"><b>我关注的（本地）</b></div>';
+    h += '<div class="wl-note"><b>本地关注的</b></div>';
     myAdded.forEach(function(a){
       const rec = idxAll.filter(function(x){ return String(x.gid) === String(a.gid); })[0];
       h += '<div class="wl-item ' + (rec ? wlStageItemCls(rec.stage) : '') + '">' +
@@ -9050,7 +9050,7 @@ function renderWatchlist(){
   h += '<div class="wl-sec">⑥ 这个区块【不用】什么（写清楚，避免和已被证伪的东西混用）</div>';
   h += '<div class="wl-note">' +
     '① <b>不用「做盘类型」</b>（19 个早期候选 + 本轮 5 个全部未通过样本外检验，件内 ρ 均为负）；<br>' +
-    '② <b>不用「吸筹信号 / 吸筹合成分」</b>（件内 ρ=−0.0481、27 组网格存活 0/27、1,296 组全组合置换仅 93 分位）；<br>' +
+    '② <b>不用「吸筹信号 / 吸筹合成分」</b>（件内 ρ=−0.0481、27 组网格存活 0/27、1,296 组全量置换仅 93 分位）；<br>' +
     '③ <b>不用「铺货墙」</b>（铺货日 +27.2% vs 随机日 +27.7%、件内 ρ=−0.0062）；<br>' +
     '④ <b>不用「计分模型评分」</b>（高分 37.46% vs 同价位随机 38.20%）；<br>' +
     '⑤ <b>不用「断层率 40 名单」当「有人做盘」的证据</b>（它是收益/滑点信号，前提不同）。<br>' +
@@ -9059,10 +9059,10 @@ function renderWatchlist(){
     '文字版报告已就地追加勘误（见 <code>reports/报告勘误说明.md</code>）。' +
     '因此 A/B/C/F 四类的归类本身有争议，只作参考、<b>不进阶段判定</b>。</div>' +
     '<div class="wl-note"><b>★ 入场规则前向收益回测（2026-10-16 已跑完）</b>：按上面的机器阈值预注册了四条买入规则' +
-    '（R1 痕迹组合 ≥3 条 / R2 断层率 12%~16% / R3a 四条全中 / R3b 阶段式），' +
+    '（R1 痕迹条件组 ≥3 条 / R2 断层率 12%~16% / R3a 四条全中 / R3b 阶段式），' +
     '在 2023-06-01 ~ 2026-10-14 上逐笔模拟（买一价买、卖一价卖、扣断层滑点 + 手续费 + 提现费 + 资金占用）：' +
     '<b>四条全部不通过</b> —— 中位净收益 −6.64% ~ −28.03%，且<b>全部跑输同期随机买入（−5.11%）</b>；' +
-    '96 个出场组合里 <b>0 个为正</b>。所以本区块的「拉升前」只描述状态，' +
+    '96 个出场方案里 <b>0 个为正</b>。所以本区块的「拉升前」只描述状态，' +
     '<b>不构成买入依据</b>（详见 <code>reports/入场规则回测报告.md</code>）。</div>';
 
   /* =====================================================================
@@ -9424,7 +9424,7 @@ function renderToolsInspect(b){
         '<td>' + tN(x.score, 2) + '</td>' +
         '<td>' + (x.grade ? '<span class="flag g-' + esc(String(x.grade).toLowerCase()) + '">' + esc(x.grade) + '</span>' : '—') + '</td>' +
         '<td>' + tPct(x.spread, 2) + (isNum(x.spreadMultiple) ? '<em class="sub">' + tN(x.spreadMultiple, 1) + '× 中位</em>' : '') + '</td>' +
-        '<td>' + tY(x.price, 0) + '<em class="sub">' + (isNum(x.listed) ? tN(x.listed) + ' 件在售' : '') + (isNum(x.posNum) && x.posNum ? ' · 持仓 ' + tN(x.posNum) + ' 件' : '') + '</em></td></tr>';
+        '<td>' + tY(x.price, 0) + '<em class="sub">' + (isNum(x.listed) ? tN(x.listed) + ' 件在售' : '') +  + '</em></td></tr>';
     }).join('');
   };
   const ranking = b.ranking || [];
@@ -9443,11 +9443,10 @@ function renderToolsInspect(b){
     if (!arr || !arr.length) return '';
     return '<div class="cav-h">' + esc(title) + '</div>' + arr.map(function(x){
       return tRow(esc(x.name) + (x.grade ? '（' + esc(x.grade) + ' 级）' : ''),
-        (isNum(x.score) ? tN(x.score, 2) + ' · ' : '') + (isNum(x.price) ? tY(x.price, 0) : '—') +
-        (isNum(x.posPnl) && x.posPnl ? ' · 持仓盈亏 ' + tY(x.posPnl, 0) : ''), c);
+        (isNum(x.score) ? tN(x.score, 2) + ' · ' : '') + (isNum(x.price) ? tY(x.price, 0) : '—'), c);
     }).join('');
   };
-  h += lst('最该处理 5 个（评分最低 · 已排除单价 <¥1 或持仓市值 <¥50 的）', b.worst5, 'neg');
+  h += lst('最该处理 5 个（评分最低 · 已排除单价 <¥1 或市值 <¥50 的）', b.worst5, 'neg');
   h += lst('最该留 5 个（评分最高）', b.best5, 'pos');
   h += tCavBlock('这些已经证伪 / 口径要看清', b.caveats);
   box.innerHTML = h;
@@ -10007,7 +10006,7 @@ function renderLiveStaleNote(){
     '<br>原因：' + esc(liveStaleReason()) +
     '<br><span class="st-when">最后一次成功更新：' + esc(liveLastOkText()) + '　冻结起点：' + esc(String(liveData.staleSince || '—').replace('T', ' ').replace(/\+.*$/, '')) +
     '　来源：' + esc(liveData.source || '—') + '</span>' +
-    '<br><span class="st-when">其他数据（分析 / 持仓 / 信号）不受影响，照常显示；下一次快刷成功会自动恢复正常。</span>';
+    '<br><span class="st-when">其他数据（分析 / 信号）不受影响，照常显示；下一次快刷成功会自动恢复正常。</span>';
 }
 /* 数据新鲜度：行情 HH:MM · 信号 HH:MM · 分析 HH:MM（结论）· 价格 HH:MM（实时）
    —— 「分析」是完整流水线（结论）跑的时间，「价格」是 3 分钟级快刷取价的时间，两者必须分开看：
@@ -10069,7 +10068,7 @@ function initStaleTip(){
       '　最后一次成功更新：' + liveLastOkText() +
       '　数据时间：' + ((liveData && liveData.updatedAtText) || '—') +
       '　来源：' + ((liveData && liveData.source) || '—') +
-      '　→ 分析 / 持仓 / 信号等其他数据不受影响，下一次快刷取到新价会自动恢复。';
+      '　→ 分析 / 信号等其他数据不受影响，下一次快刷取到新价会自动恢复。';
     if (typeof showBanner === 'function') showBanner('⚠️ ' + why);
     setTimeout(function(){ const b = $('banner'); if (b) b.hidden = true; }, 8000);
   });
@@ -10206,16 +10205,12 @@ var FRESH_SRC = [
     get: function (){ return signalsData; } },
   { key: 'analysis', label: '分析结论', expect: '每天 3~6 次', ts: ['analysisAsOf', 'updatedAtText', 'atText'],
     get: function (){ return analysisData; } },
-  { key: 'portfolio', label: '持仓台账', expect: '每天 3~6 次', ts: ['updatedAtText', 'atText'],
-    get: function (){ return pfData; } },
   { key: 'sellAlerts', label: '卖出警报（含卖出口径闸门）', expect: '每天 3~6 次 + 每 3 分钟轻刷', ts: ['updatedAtText', 'atText'],
     get: function (){ return saData; } },
   { key: 'watchlist', label: '监控清单', expect: '每天 3~6 次', ts: ['atText', 'updatedAtText'],
     get: function (){ return wlData; } },
   { key: 'dealerStage', label: '做盘阶段看板（含阶段稳定性）', expect: '每天 3~6 次', ts: ['atText', 'updatedAtText'],
     get: function (){ return dsbData; } },
-  { key: 'exitBoard', label: '持仓退出看板（三组）', expect: '每天 3~6 次', ts: ['atText', 'updatedAtText'],
-    get: function (){ return exbData; } },
   { key: 'rallyBatches', label: '行情批次', expect: '每天 3~6 次', ts: ['atText', 'updatedAtText'],
     get: function (){ return rbData; } },
   { key: 'preRally', label: '拉升前候选（首页第一张卡）', expect: '每天 3~6 次（日频结论）', ts: ['updatedAtText', 'at'],
@@ -10920,7 +10915,7 @@ function renderSpread(){
     setText('sig-spread-n', '—', 'muted');
     box.innerHTML = emptyBox(mkState === 'loading'
       ? '正在加载行情库（3.5 MB，仅首次）…加载完就能算跨平台价差。'
-      : '行情库未加载，算不了跨平台价差（在「库存」页点「🔍 选择品种」或「刷新全部现价」时会自动下载一次，其他页面不受影响）。');
+      : '行情库未加载，算不了跨平台价差（在「设置」页点「加载行情库」时会自动下载一次，其他页面不受影响）。');
     return;
   }
   const keys = Object.keys(marketData.prices), out = [];
@@ -10955,7 +10950,7 @@ function renderWhales(){
     if (!wh) brief.innerHTML = sigWait();
     else if (!wh.length) brief.innerHTML = emptyBox('暂无大户动态');
     else brief.innerHTML = wh.slice().sort(function(a, b){ return Calc.toNum(b.value) - Calc.toNum(a.value); })
-      .slice(0, 6).map(whaleRow).join('') + '<p class="hint">按持仓市值排序，完整名录见「信号」页。</p>';
+      .slice(0, 6).map(whaleRow).join('') + '<p class="hint">按持有市值排序，完整名录见「信号」页。</p>';
   }
   setText('sig-whale-n', wh ? ('共 ' + wh.length + ' 位') : '—', 'muted');
   const box = $('sig-whales');
@@ -11075,7 +11070,7 @@ function applyLive(j, mode){
   if (nowFrozen && !wasFrozen && !liveStaleBannerShown){
     liveStaleBannerShown = true;
     if (typeof showBanner === 'function'){
-      showBanner('⚠️ 实时行情已冻结 ' + liveStaleMinutes() + ' 分钟（' + liveStaleReason() + '）——页面里的实时价是旧的，分析/持仓数据照常。');
+      showBanner('⚠️ 实时行情已冻结 ' + liveStaleMinutes() + ' 分钟（' + liveStaleReason() + '）——页面里的实时价是旧的，分析/信号数据照常。');
       setTimeout(function(){ const b = $('banner'); if (b) b.hidden = true; }, 9000);
     }
   }
@@ -11108,7 +11103,7 @@ function renderLiveBadge(){
     if (frozen) box.classList.add('frozen'); else box.classList.remove('frozen');
     box.title = frozen
       ? ('实时行情已冻结：' + liveStaleText() + '　原因：' + liveStaleReason() + '　最后一次成功更新：' + liveLastOkText() +
-         '　（来源 ' + (liveMode === 'local' ? '本机 /api/live' : '云端 live.json') + '，点「我的」看详情）')
+         '　（来源 ' + (liveMode === 'local' ? '本机 /api/live' : '云端 live.json') + '，点「设置」看详情）')
       : '实时价来源：本机 /api/live → 云端 live.json → 静态 market.json';
   }
   const label = liveMode === 'local' ? '实时' : (liveMode === 'cloud' ? '近实时' : '静态数据');
@@ -11999,687 +11994,6 @@ initHealthBadge();                /* 数据新鲜度徽标：读 health.json，�
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
-
-/* =====================================================================
-   ★ 持仓退出看板（cs-quant/exit_board.cjs → exit-board.json）
-   ---------------------------------------------------------------------
-   用户当前策略：「我现在除非有很好的机会不会再打入，只考虑在拉升时卖出」
-   → 这块的用途不是"找买入时机"，是【在拉升的正确时期提醒卖出已有持仓】。
-
-   ★ 铁律（写在代码里，不靠自觉）：
-     1) 参谋口吻：只给「阶段 + 历史依据 + 概率分布 + 可以分批的动作区间」，
-        绝不输出命令式卖出指令；卖多少、什么时候卖由用户决定；
-     2) 拉升早期【一律不提示减】—— 会错过主升（这是用户原话的核心诉求）；
-     3) 一律【分批】（1/3 → 1/2~2/3），不给"一次全卖"；
-     4) 每个数字都要能被追溯：阶段来自 dealer-stage-board / 批次来自 rally-batches /
-        三形态来自 rally-forms / 分布来自 stageStats.fwd.d60 / gap 来自 covert-arb-gap；
-        取不到就写"样本不足 / 不适用"，不用 0 冒充；
-     5) 懒加载 + 降级链：只有切到「库存」页才下 exit-board.json；
-        下不到就只空这一块，其他区块与 6 个页签照常。
-   ===================================================================== */
-let exbData = null, exbState = 'idle', exbKick = false;
-let exbSortKey = 'priority', exbStageFilter = '', exbOpenKey = '';
-
-function ensureExitBoard(){ if (exbKick) return; exbKick = true; loadExitBoard(); }
-async function loadExitBoard(){
-  exbState = 'loading';
-  try {
-    exbData = await fetchJSON('./exit-board.json');
-      /* ★ 2026-10-21 M20：阶段档位以数据为准（stageOrder/stageNames），页面自带的是兜底。
-         这样「数据不足」这种展示桶即使以后改名/增减，页面也不用改代码。 */
-      try { exbSyncStageVocab(); } catch (e) {}
-      /* ★ 2026-10-20 台账 M10：这个文件是本页按需加载的，到手后让「数据新鲜度」卡重画一次
-         （否则它会一直显示「本页未加载」—— 那虽然如实，但没必要一直挂着） */
-      try { refreshFreshnessCard(); } catch (e) {}
-    exbState = exbData ? 'ok' : 'fail';
-  } catch (e) { exbData = null; exbState = 'fail'; }
-  renderExitBoard();
-}
-
-const EXB_STAGE_ORDER = ['rallyLate', 'distribute', 'rallyMid', 'decline', 'calm', 'accumulate', 'rallyEarly', 'insufficient'];
-const EXB_STAGE_NAME = { accumulate: '吸筹', rallyEarly: '拉升早期', rallyMid: '拉升中期', rallyLate: '拉升末期',
-  distribute: '派发', decline: '回落', calm: '平静', insufficient: '数据不足' };
-/* ★ M20（2026-10-21）：把数据文件声明的档位/名称同步进来（兜底值只用于文件旧版/加载前）。
-   判据：stageOrder 是【页面档位】= 7 阶段 + insufficient(数据不足)；stageNames 是显示名。 */
-function exbSyncStageVocab(){
-  const d = exbData || {};
-  const names = d.stageNames || {};
-  Object.keys(names).forEach(function(k){ if (names[k]) EXB_STAGE_NAME[k] = String(names[k]); });
-  arrOf(d.stageOrder).forEach(function(k){ if (EXB_STAGE_ORDER.indexOf(k) < 0) EXB_STAGE_ORDER.push(k); });
-}
-const EXB_MODE_NAME = { 'only-sell-on-rally': '只在拉升时卖（除非极好机会不再打入）' };
-const EXB_SORTS = [
-  { k: 'priority', t: '卖出优先级' },
-  { k: 'stage', t: '阶段危险度' },
-  { k: 'pnl', t: '浮亏最深' },
-  { k: 'weight', t: '市值占比' },
-  { k: 'batch', t: '批内强弱' },
-  { k: 'name', t: '品名' }
-];
-/* 不带正负号的百分比：配合"浮盈 +X% / 浮亏 X%"这种已经用文字标明方向的写法 */
-function exbPAbs(v){ return isNum(v) ? ((Math.abs(v) * 100).toFixed(2) + '%') : '—'; }
-function exbP2(v){ return isNum(v) ? ((v > 0 ? '+' : (v < 0 ? '-' : '')) + Math.abs(v * 100).toFixed(2) + '%') : '—'; }
-function exbP1(v){ return isNum(v) ? ((v > 0 ? '+' : (v < 0 ? '-' : '')) + Math.abs(v * 100).toFixed(1) + '%') : '—'; }
-function exbM(v){ return isNum(v) ? money(v) : '—'; }
-/* ★ M20：优先用数据里的 stageBucket（生成时已把 null 统一成 insufficient）；
-   老文件没有该字段时才退回「stage || insufficient」。 */
-function exbStageKey(it){ return (it && (it.stageBucket || it.stage)) || 'insufficient'; }
-function exbStageBadge(k){ return '<span class="ex-stg ex-s-' + esc(k) + '">' + esc(EXB_STAGE_NAME[k] || k) + '</span>'; }
-function exbBatchBadge(b){
-  if (!b) return '<span class="ex-bat ex-bn">无批次</span>';
-  const c = b.sw === '弱盘' ? 'ex-bw' : (b.sw === '强盘' ? 'ex-bs' : 'ex-bn');
-  let h = '<span class="ex-bat ' + c + '">' + esc(b.id || '—') + ' ' + esc(b.sw || '—') + '</span>';
-  if (isNum(b.rankInBatch) && isNum(b.nMembers)) h += '<div style="font-size:10px;color:var(--dim);margin-top:2px">批内第 ' + b.rankInBatch + '/' + b.nMembers + ' 强</div>';
-  return h;
-}
-function exbSigCell(it){
-  if (it && it.signalHit) return '<span class="ex-sig ex-sig-hit">' + esc(it.signalHit.label || '命中') + '</span>';
-  return '<span class="ex-sig">未命中</span>';
-}
-/* 三形态徽标：A 红 / B 黄 / C 绿 / N 灰。
-   ★ N（非拉升）不能复用 fwdFormBadge —— 那个函数把非 A/B 的一律当 C 显示成绿色，
-     于是"N 非拉升"会变成绿色的"主拉升"，正好把意思说反。这里单独给 N 一个中性徽标。 */
-function exbFormBadge(form, name){
-  if (!form) return '';
-  if (form === 'N') return '<span class="ex-stg ex-s-calm">' + esc(name || '非拉升') + '</span>';
-  return fwdFormBadge(form, name);
-}
-function exbFormNote(form, note){
-  if (!form || !note) return '';
-  if (form === 'N') return '<div class="ex-cond">' + esc(note) + '</div>';
-  return fwdFormNote(form, note);
-}
-/* =====================================================================
-   ★ 2026-10-18 卖出看板新增三枚徽标：出口锁死 / 剩余拉升空间 / 盘的类型
-   ---------------------------------------------------------------------
-   出口锁死：用户确认「加标记 + 提高卖出优先级 + 不从池子删除」，权重已从 gap 10% → 16%，
-              exitLocked 另 +6 分独立加成（见 exbData.priorityWeights / lockBonus）。
-   剩余空间：大 / 小 / 无 —— 修正旧版"一律可等"（用户：做盘后期下一次拉升高点可能不如现价）。
-   盘的类型：控盘型 / 倒货型 / 中间型 —— 只描述性质，不参与买卖信号。
-   ===================================================================== */
-function exbRoomCls(v){ return v === '大' ? 'ex-room-big' : (v === '小' ? 'ex-room-small' : (v === '无' ? 'ex-room-none' : '')); }
-function exbLockBadge(it){
-  if (!it || !it.exitLocked) return '';
-  return '<span class="ex-lock" title="' + esc(it.exitNote || '') + '">⚠️ 出口锁死（无刀可换）</span>';
-}
-function exbRoomBadge(r){
-  if (!r || !r.verdict || r.verdict === 'insufficient') return '';
-  return '<span class="ex-room ' + exbRoomCls(r.verdict) + '" title="' + esc(r.why || '') + '">剩余空间 ' +
-    esc(r.verdict) + (r.roomKind ? '·' + esc(r.roomKind) : '') + '</span>';
-}
-function exbTypeBadge(t){
-  if (!t || !t.type) return '<span class="ex-room">盘的类型 无标定</span>';
-  return '<span class="ex-type" title="控盘型/倒货型来自 6 个结构特征的指数（data/stock-type.json），只描述性质，不参与买卖信号">' +
-    esc(t.type) + '</span>';
-}
-function exbFwdCell(f){
-  if (!f || !isNum(f.med)) return '<span style="color:var(--dim)">样本不足</span>';
-  return '<span class="ex-fwdv">p25 <b>' + exbP1(f.p25) + '</b><br>中位 <b class="' + cls(f.med) + '">' + exbP1(f.med) +
-    '</b> · 上涨 <b>' + Math.round((f.win || 0) * 100) + '%</b></span>';
-}
-function exbTriple(list){
-  let h = '';
-  (list || []).forEach(function(t){
-    const v = t[1];
-    let val;
-    if (typeof v === 'number') val = Math.abs(v) < 3 ? v.toFixed(3) : v.toFixed(2);
-    else val = (v == null ? '—' : String(v));
-    h += '<span class="dsb-hit">' + esc(t[0]) + ' <em>' + esc(val) + '</em>' +
-      (t[2] ? ' <em>' + esc(t[2]) + '</em>' : '') + '</span>';
-  });
-  return h ? '<div class="dsb-hits">' + h + '</div>' : '';
-}
-
-/* 事件绑定只做一次：renderExitBoard() 会被反复调用（切排序/筛选/点开详情），
-   如果每次都 addEventListener，监听器就会叠加 —— 点一次行会触发 N 次 toggle，
-   N 为偶数时表现为"点了没反应"（第一版就踩了这个）。 */
-function exbBindOnce(el, fn){
-  if (!el || el.__exbBound) return;
-  el.__exbBound = true;
-  el.addEventListener('click', fn);
-}
-
-/* 排序比较器 */
-function exbCmp(a, b){
-  if (exbSortKey === 'priority') return (a.rank || 99) - (b.rank || 99);
-  if (exbSortKey === 'stage'){
-    const ia = EXB_STAGE_ORDER.indexOf(exbStageKey(a)), ib = EXB_STAGE_ORDER.indexOf(exbStageKey(b));
-    if (ia !== ib) return ia - ib;
-    return ((b.danger && b.danger.score) || 0) - ((a.danger && a.danger.score) || 0);
-  }
-  if (exbSortKey === 'pnl'){
-    const va = isNum(a.pnlRate) ? a.pnlRate : 9, vb = isNum(b.pnlRate) ? b.pnlRate : 9;
-    return va - vb;
-  }
-  if (exbSortKey === 'weight') return (b.weight || 0) - (a.weight || 0);
-  if (exbSortKey === 'batch'){
-    const rankSw = function(x){ const s = x.batch && x.batch.sw; return s === '弱盘' ? 0 : (s === '中性' ? 1 : (s === '强盘' ? 2 : 3)); };
-    const ra = rankSw(a), rb2 = rankSw(b);
-    if (ra !== rb2) return ra - rb2;
-    return ((a.batch && a.batch.strengthPct) || 9) - ((b.batch && b.batch.strengthPct) || 9);
-  }
-  return String(a.name || '').localeCompare(String(b.name || ''), 'zh');
-}
-
-function renderExitBoard(){
-  const tEl = $('exb-time'), sumEl = $('exb-sum'), distEl = $('exb-dist');
-  const toolsEl = $('exb-tools'), tblEl = $('exb-tbl'), detEl = $('exb-det');
-  const waitEl = $('exb-wait'), srcEl = $('exb-src');
-  if (exbState === 'loading' || exbState === 'idle'){
-    if (sumEl) sumEl.innerHTML = skelBox('持仓诊断加载中…（exit-board.json，切到本页才下载）');
-    return;
-  }
-  if (exbState === 'fail' || !exbData){
-    if (tEl) tEl.textContent = '数据没取到';
-    if (sumEl) sumEl.innerHTML = emptyBox('exit-board.json 没取到（这一块先空着，其他区块与 6 个页签都不受影响）。' +
-      '它由 cs-quant/exit_board.cjs 产出、publish.cjs 发布。');
-    if (distEl) distEl.innerHTML = '';
-    if (toolsEl) toolsEl.innerHTML = '';
-    if (tblEl) tblEl.innerHTML = '';
-    if (detEl) detEl.innerHTML = '';
-    if (waitEl) waitEl.innerHTML = '';
-    if (srcEl) srcEl.innerHTML = '';
-    return;
-  }
-  const S = exbData.summary || {};
-  const B = exbData.basis || {};
-  if (tEl) tEl.textContent = '数据 ' + (exbData.atText || '—');
-
-  /* ---- ① 顶部一句话：整个组合现在是什么状态 ---- */
-  let h = '<p class="ex-hint" style="margin:0 0 8px;font-size:12px;color:var(--text);line-height:1.75">' +
-    '<b>' + esc(S.headline || '—') + '</b></p>';
-  h += '<div class="ex-stat">' +
-    '<div><div class="ex-statk">品种 / 件数</div><div class="ex-statv">' + n2(S.kinds) + ' / ' + n2(S.items) + '</div></div>' +
-    '<div><div class="ex-statk">现价市值</div><div class="ex-statv">' + exbM(S.valueNow) + '</div></div>' +
-    '<div><div class="ex-statk">买入成本</div><div class="ex-statv">' + exbM(S.cost) + '</div></div>' +
-    '<div><div class="ex-statk">浮动盈亏（现价）</div><div class="ex-statv ' + cls(S.pnlRate) + '">' + exbP2(S.pnlRate) + '</div></div>' +
-    '<div><div class="ex-statk">命中已验证卖出信号</div><div class="ex-statv">' + n2(S.signalHits) + ' 个</div></div>' +
-    '</div>';
-  h += '<p class="ex-hint">口径：现价 = ' + esc(B.priceNow || '—') + '；成本 = 台账（' + esc(B.ledger || '—') + '）。' +
-    '现价口径合计 ' + exbM(S.valueNow) + '，台账口径 ' + exbM(S.valueLedger) + '，成本 ' + exbM(S.cost) + '。' +
-    (B.note ? '<br>' + esc(B.note) : '') + '</p>';
-
-  /* ============================================================================
-    ② 三组：今天有动作依据 / 今天无需操作 / 数据不足   ★ 2026-10-19 改造
-    ----------------------------------------------------------------------------
-    用户原话：
-      「拆掉 Top 10 排名形式 → 改成三个明确分组：今天有动作依据 / 今天无需操作 / 数据不足；
-        数量为 0 就显示 0，不硬凑」
-      「在几乎所有项目都在初期之前的品，最好不给出卖出信号，只给出项目所在的时期，
-        并着重在项目末期时强烈提醒我该持续减仓卖出」
-    → 这里【没有排名、没有 1./2./3.】，只有三组；组内顺序按加权分排，但不编号。
-      每条都给「阶段 + 已持续多久 + 稳定性」；卖点由 gate 决定，页面不自己判。
-    ============================================================================ */
-  const GMET = exbData.groupMeta || {};
-  const G = exbData.groups || {};
-  const itemsByKey = {};
-  (exbData.items || []).forEach(function (x){ itemsByKey[x.key] = x; });
-  const GORDER = ['action', 'noop', 'insufficient'];
-  h += '<div class="ex-sec">三组：今天有动作依据 / 今天无需操作 / 数据不足</div>';
-  h += '<p class="ex-hint">' + esc(GMET.gatePolicy || '') + '</p>';
-  h += '<p class="ex-hint">' + esc(GMET.pnlPolicy || '') + '</p>';
-  if (exbData.groupsNote) h += '<p class="ex-hint" style="color:var(--text)">' + esc(exbData.groupsNote) + '</p>';
-  h += '<div class="ex-gsum">' + GORDER.map(function (k){
-    const g = G[k] || { count: 0 };
-    return '<div><div class="ex-statk">' + esc(g.name || k) + '</div><div class="ex-statv">' + n2(g.count || 0) + ' 个</div></div>';
-  }).join('') + '</div>';
-
-  /* 单条：阶段 + 稳定性 + 卖出口径（gate）+ 依据（只 action 组给完整 why） */
-  function exbRow(x){
-    const g = x.gate || {};
-    const hot = g.strongReminder === true;
-    let s = '<div class="dsb-item" style="border-left-color:' +
-      (x.stage === 'rallyLate' ? '#f6bd16' : (x.stage === 'distribute' ? '#ff9845' : (hot ? '#f6bd16' : '#8c8c8c'))) + '">';
-    s += '<p class="dsb-h">' + esc(x.name) + exbLockBadge(x) + exbRoomBadge(x.room) +
-      exbTypeBadge(x.stockType) + exbFormBadge(x.form && x.form.form, x.form && x.form.name) + '</p>';
-    s += '<p class="dsb-m">' + exbStageBadge(x.stage || 'insufficient') +
-      ' · 该阶段已持续 <b>' + (isNum(x.stableDays) ? x.stableDays : '—') + '</b> 个交易日' +
-      (x.justSwitched ? ' · <b class="fres-warn">⚠️ 上个交易日刚切换</b>' : '') +
-      (isNum(x.switchRate100) ? ' · 该品历史每 100 交易日切换 ' + x.switchRate100.toFixed(1) + ' 次' : '') +
-      '</p>';
-    /* ★ 2026-10-20：现价与浮盈浮亏一律用唯一价格源重算（文件里那份是 daily 生成时的快照价，
-       costUnit 是台账成本、不会变，所以 现价/成本-1 可以就地重算，不必等 daily 重跑） */
-    const pxLive = plivePx(x.gid, x.priceNow);
-    const pnlLive = (isNum(pxLive) && isNum(x.costUnit) && x.costUnit > 0) ? (pxLive / x.costUnit - 1) : x.pnlRate;
-    s += '<p class="dsb-m">现价 ' + (isNum(pxLive) ? '¥' + fmtNum(pxLive, 2) : '—') + pliveTag(x.gid) +
-      ' · ' + (isNum(pnlLive) ? (pnlLive >= 0 ? '浮盈 +' : '浮亏 ') + exbPAbs(pnlLive) : '无成本记录') +
-      ' · 占比 ' + (isNum(x.weight) ? (x.weight * 100).toFixed(2) + '%' : '—') + '</p>';
-    /* ★ 卖出口径：这一行就是用户要的"到底给不给卖点" */
-    s += '<div class="ex-gate' + (hot ? ' hot' : ' cold') + '">' +
-      (hot
-        ? ('<b style="color:#f6bd16">★ 强烈提醒：' + esc(g.why || '') + '</b>')
-        : ('<b>卖出口径：</b>' + esc(g.why || '阶段/信号都不支持给卖点'))) +
-      ((g.bands && g.bands.length)
-        ? ('<ul class="ex-band">' + g.bands.map(function (b){
-            return '<li><b>' + esc(b.ratio) + '</b>：' + esc(b.when || '') + '</li>';
-          }).join('') + '</ul>' +
-          '<span class="fres-na">按分批给，不给"一次全卖"。卖多少、什么时候卖由您决定。</span>')
-        : '') +
-      (g.signalNote ? ('<br><span class="fres-na">' + esc(g.signalNote) + '</span>') : '') +
-      '</div>';
-    s += fwdBar60(x.fwd60, { title: '该阶段历史上' });
-    if (x.plan && x.plan.headline) s += '<p class="dsb-m">动作区间：<b>' + esc(x.plan.headline) + '</b></p>';
-    if ((x.why || []).length){
-      s += '<ul class="ex-why">' + x.why.map(function (w){ return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>';
-    }
-    s += '</div>';
-    return s;
-  }
-
-  GORDER.forEach(function (k){
-    const g = G[k] || { count: 0, keys: [] };
-    const isAction = (k === 'action');
-    const has = (g.count || 0) > 0;
-    h += '<div class="ex-grp' + (isAction && has ? ' ex-grp-hot' : '') + '">';
-    h += '<p class="ex-grp-h">' + esc(g.name || k) + '：<b>' + n2(g.count || 0) + '</b> 个' +
-      (has ? '' : '（0 就是 0，不硬凑）') + '</p>';
-    h += '<p class="ex-hint">' + esc(g.what || '') + '</p>';
-    if (!has){
-      h += '<p class="ex-hint" style="color:var(--dim)">' +
-        (isAction ? '今天没有任何持仓处在拉升末期/派发 —— 这一组为空是真实的，不是漏了。'
-          : '这一组为空。') + '</p></div>';
-      return;
-    }
-    (g.keys || []).forEach(function (key){
-      const x = itemsByKey[key];
-      if (!x) return;
-      /* 数据不足组默认折叠（数量多时免得刷屏） */
-      if (k === 'insufficient' && (g.keys || []).length > 6) return;
-      h += exbRow(x);
-    });
-    if (k === 'insufficient' && (g.keys || []).length > 6){
-      h += '<p class="ex-hint">另有 ' + ((g.keys || []).length - 6) + ' 个数据不足的品未展开（点开下方明细可按名字查）。</p>';
-    }
-    h += '</div>';
-  });
-
-  /* ★ 权重口径（可复算）：浮亏已从排序里删除 */
-  const PC2 = exbData.priorityChange;
-  if (PC2){
-    h += '<div class="ex-sec">卖出优先级的权重口径（★ 浮亏已不再参与排序）</div>';
-    h += '<p class="ex-hint">' + esc(PC2.why || '') + '</p>';
-    const wB2 = PC2.weightsBefore || {}, wA2 = PC2.weightsAfter || {};
-    const WN2 = { stage: '阶段危险度', signal: '危险来源是否已确认', gap: 'covert_arb_gap 出口',
-      pnl: '浮盈亏（已删除）', conc: '持仓集中度', batch: '批内强弱' };
-    let wt2 = '<table class="ex-wtbl"><thead><tr><th>权重项</th><th>调整前</th><th>现在</th><th>变化</th></tr></thead><tbody>';
-    Object.keys(WN2).forEach(function (k){
-      const av = (wB2[k] == null) ? null : wB2[k];
-      const bv = (wA2[k] == null) ? 0 : wA2[k];
-      if (av == null && bv === 0 && k !== 'pnl') return;
-      const d = (av == null) ? null : (bv - av);
-      wt2 += '<tr><td>' + esc(WN2[k]) + '</td><td>' + (av == null ? '—' : (av * 100).toFixed(0) + '%') +
-        '</td><td><b>' + (bv * 100).toFixed(0) + '%</b></td>' +
-        '<td class="' + (d > 0 ? 'ex-up' : (d < 0 ? 'ex-down' : '')) + '">' +
-        (d == null ? '—' : ((d > 0 ? '+' : '') + (d * 100).toFixed(0) + 'pp')) + '</td></tr>';
-    });
-    wt2 += '<tr><td>exitLocked 独立加成</td><td>0</td><td><b>+' + n2(PC2.lockBonus) + ' 分</b></td><td class="ex-up">保留</td></tr>';
-    wt2 += '</tbody></table>';
-    h += wt2;
-    h += '<p class="ex-hint">' + esc(PC2.pnlRemoved || '') + '</p>';
-  }
-
-  /* ★ 出口锁死：44 个持仓里谁被锁死（只提优先级，不删品） */
-  if (exbData.exitLock){
-    const EL = exbData.exitLock;
-    h += '<div class="ex-roombox">⚠️ <b>出口锁死（无刀可换）</b>：' +
-      (arrOf(EL.inHoldings).length
-        ? (EL.inHoldings.map(function(x){ return esc(x.name) + '（gap ' + x.gap + '，' + esc(x.src || '') + '）'; }).join('、'))
-        : '你的 44 个持仓里没有出口锁死的品') +
-      '<br>' + esc(EL.rule || '') +
-      '<br>'+ esc(EL.poolNote || '') + '</div>';
-  }
-  /* ★ 剩余拉升空间：用户 2026-10-18 的核心诉求 —— 动作区间不再只写"可等" */
-  if (exbData.roomMeta){
-    const RM = exbData.roomMeta;
-    h += '<div class="ex-roombox">★ <b>剩余拉升空间（照你的原话补的判断）</b><br>' +
-      '你的原话：「' + esc(RM.userQuote || '') + '」<br>' +
-      '<b>' + esc(RM.nextPeakHeadline || '') + '</b><br>' +
-      '逐品三档：大 = 历史上同位置之后 60 日还出现过明显更高的价（可以等）；' +
-      '小 = 只剩反弹空间、回不到前高（反弹时分批）；无 = 连比现价更高的价都少见（现在就是相对高位）。' +
-      '本次持仓分布：' + Object.keys(RM.verdictDist || {}).map(function(k){ return k + ' ' + n2(RM.verdictDist[k]) + ' 个'; }).join(' · ') +
-      '。动作区间已按这三档改写（见每行的「动作倾向」与点开后的详情）。</div>';
-  }
-  if (sumEl) sumEl.innerHTML = h;
-
-  /* ---- ③ 阶段分布 chips（同时当筛选器用） ---- */
-  let ch = '';
-  const sd = S.stageDist || {};
-  ch += '<button class="ex-chip ' + (exbStageFilter === '' ? 'on' : '') + '" data-exb-st="">全部<span class="ex-chipv">' + n2(S.kinds) + '</span></button>';
-  EXB_STAGE_ORDER.forEach(function(k){
-    const n = sd[k] || 0;
-    if (!n) return;
-    ch += '<button class="ex-chip ' + (exbStageFilter === k ? 'on' : '') + '" data-exb-st="' + esc(k) + '">' +
-      esc(EXB_STAGE_NAME[k]) + '<span class="ex-chipv">' + n + '</span></button>';
-  });
-  const sv = S.stageDistValue || {};
-  let svTxt = [];
-  EXB_STAGE_ORDER.forEach(function(k){ if ((sd[k] || 0) && isNum(sv[k])) svTxt.push(EXB_STAGE_NAME[k] + ' ' + money0(sv[k])); });
-  ch += '<div class="ex-hint" style="flex:1 1 100%">按阶段分布的市值：' + esc(svTxt.join(' · ') || '—') +
-    '　（占比过高的集中度也在优先级里扣了分）</div>';
-  if (distEl){
-    distEl.innerHTML = '<div class="ex-chips" id="exb-chips">' + ch + '</div>';
-    exbBindOnce(distEl, function(e){
-      const b = e.target && e.target.closest ? e.target.closest('[data-exb-st]') : null;
-      if (!b) return;
-      exbStageFilter = b.getAttribute('data-exb-st') || '';
-      renderExitBoard();
-    });
-  }
-
-  /* ---- ④ 排序工具条 ---- */
-  if (toolsEl){
-    let th = '<span class="ex-tlabel">排序：</span>';
-    EXB_SORTS.forEach(function(s){
-      th += '<button class="ex-sortbtn ' + (exbSortKey === s.k ? 'on' : '') + '" data-exb-sort="' + esc(s.k) + '">' + esc(s.t) + '</button>';
-    });
-    th += '<div class="ex-hint" style="flex:1 1 100%">默认按<b>卖出优先级</b>（① 阶段危险度 30% ② 已验证信号 18% ③ 出口 gap 10% ④ 浮盈亏 14% ⑤ 集中度 13% ⑥ 批内强弱 15%）。点任一行看该品的完整诊断。</div>';
-    toolsEl.innerHTML = th;
-    exbBindOnce(toolsEl, function(e){
-      const b = e.target && e.target.closest ? e.target.closest('[data-exb-sort]') : null;
-      if (!b) return;
-      exbSortKey = b.getAttribute('data-exb-sort') || 'priority';
-      renderExitBoard();
-    });
-  }
-
-  /* ---- ⑤ 44 种一表 ---- */
-  if (tblEl){
-    let arr = (exbData.items || []).slice();
-    if (exbStageFilter) arr = arr.filter(function(it){ return exbStageKey(it) === exbStageFilter; });
-    arr.sort(exbCmp);
-    let tb = '<div class="ex-hint" style="margin-top:10px">共 ' + arr.length + ' 个品种' +
-      (exbStageFilter ? ('（已筛选：' + esc(EXB_STAGE_NAME[exbStageFilter] || exbStageFilter) + '）') : '') +
-      '　← 手机上表格可左右滑动 →</div>' +
-      '<div class="ex-scroll"><table class="ex-tbl"><thead><tr>' +
-      '<th class="ex-th">品名（点开详情）</th><th class="ex-th">件数</th><th class="ex-th">成本/件</th>' +
-      '<th class="ex-th">现价</th><th class="ex-th">浮盈亏</th><th class="ex-th">阶段</th>' +
-      '<th class="ex-th">批内强弱</th><th class="ex-th">卖出信号</th><th class="ex-th">之后 60 日分布</th>' +
-      '<th class="ex-th">动作倾向</th></tr></thead><tbody>';
-    arr.forEach(function(it){
-      const k = exbStageKey(it);
-      const pl = it.plan || {};
-      tb += '<tr class="ex-tr ' + (exbOpenKey === it.key ? 'on' : '') + '" data-exb-key="' + esc(it.key) + '">' +
-        '<td class="ex-td ex-nm"><span class="ex-rk">' + (it.rank || '—') + '</span>' + esc(it.name) +
-        /* ★ 2026-10-18：库存页持仓表里直接标「出口锁死」+ 剩余空间（用户明确要求三处都能看到） */
-        exbLockBadge(it) + exbRoomBadge(it.room) + exbTypeBadge(it.stockType) +
-        '<em>' + esc(it.caseName || it.fam || '') + (it.num ? (' · ' + it.num + ' 件') : '') + '</em>' +
-        /* 手机上不左右滑动也能看到最关键的两项：阶段 + 动作倾向 */
-        '<div class="ex-nmsub">' + exbStageBadge(k) +
-          (it.stageStale ? ('<span class="ex-stg ex-s-insufficient" title="' + esc(it.stageAsOfNote || '') + '">⚠️ 日线止于 ' + esc(it.stageAsOf || '—') + '</span>') : '') +
-          '<span>' + esc(pl.headline || '—') + '</span></div></td>' +
-        '<td class="ex-td">' + n2(it.num) + '</td>' +
-        '<td class="ex-td">' + exbM(it.costUnit) + '</td>' +
-        '<td class="ex-td">' + exbM(it.priceNow) + '</td>' +
-        '<td class="ex-td ex-pnlv ' + cls(it.pnlRate) + '">' + exbP2(it.pnlRate) + '</td>' +
-        '<td class="ex-td">' + exbStageBadge(k) + '</td>' +
-        '<td class="ex-td">' + exbBatchBadge(it.batch) + '</td>' +
-        '<td class="ex-td">' + exbSigCell(it) + '</td>' +
-        '<td class="ex-td">' + exbFwdCell(it.fwd60) + '</td>' +
-        '<td class="ex-td ex-act">' + esc(pl.headline || '—') + '</td>' +
-        '</tr>';
-    });
-    tb += '</tbody></table></div>';
-    tblEl.innerHTML = tb;
-    exbBindOnce(tblEl, function(e){
-      const tr = e.target && e.target.closest ? e.target.closest('[data-exb-key]') : null;
-      if (!tr) return;
-      const k = tr.getAttribute('data-exb-key');
-      exbOpenKey = (exbOpenKey === k) ? '' : k;
-      renderExitBoard();
-      if (exbOpenKey){
-        const d = $('exb-det');
-        if (d && d.scrollIntoView) { try { d.scrollIntoView({ block: 'nearest' }); } catch (err) {} }
-      }
-    });
-  }
-
-  /* ---- ⑥ 详情面板（点开看完整诊断） ---- */
-  if (detEl){
-    const it = (exbData.items || []).filter(function(x){ return x.key === exbOpenKey; })[0];
-    if (!it){ detEl.innerHTML = ''; }
-    else {
-      const p = it.plan || {};
-      let d = '<div class="ex-det"><h3>' + esc(it.name) + '</h3>' +
-        '<p class="ex-dsub">' + exbStageBadge(exbStageKey(it)) +
-        '　数据到 ' + esc(it.stageAsOf || '—') + '　gid ' + esc(it.gid == null ? '（台账无此 gid）' : String(it.gid)) +
-        '　' + esc(it.caseName || '') + '　稀有度 ' + esc(it.rarity || '—') + '</p>' +
-        /* ★ M19（2026-10-21）：stageAsOf 不是"随便一个日期"——来自阶段看板 / 本地日线尾 / 数据不足，
-           三种来路写清楚；补算行比池内最新旧 ≥1 天时给出警示，不许让用户以为它和阶段看板同步。 */
-        (it.stageAsOfNote ? ('<p class="ex-hint" style="color:' + (it.stageStale ? '#ffb454' : 'var(--dim)') + '">' +
-          (it.stageStale ? '⚠️ ' : 'ℹ️ ') + esc(it.stageAsOfNote) + '</p>') : '');
-        '<div class="ex-kv">' +
-        '<div><div class="ex-k">持有件数</div><div class="ex-v">' + n2(it.num) + ' 件</div></div>' +
-        '<div><div class="ex-k">买入成本（件）</div><div class="ex-v">' + exbM(it.costUnit) + '</div></div>' +
-        '<div><div class="ex-k">台账价（件）</div><div class="ex-v">' + exbM(it.priceLedgerUnit) + '</div></div>' +
-        '<div><div class="ex-k">现价（件）</div><div class="ex-v">' + exbM(it.priceNow) + '</div></div>' +
-        '<div><div class="ex-k">浮动盈亏</div><div class="ex-v ' + cls(it.pnlRate) + '">' + exbP2(it.pnlRate) + '（' + exbM(it.pnl) + '）</div></div>' +
-        '<div><div class="ex-k">现价市值 / 占比</div><div class="ex-v">' + exbM(it.valueNow) + ' / ' + (isNum(it.weight) ? (it.weight * 100).toFixed(2) + '%' : '—') + '</div></div>' +
-        '<div><div class="ex-k">优先级分 / 排名</div><div class="ex-v">' + n2(it.priority && it.priority.score) + ' / 第 ' + n2(it.rank) + ' 位</div></div>' +
-        '<div><div class="ex-k">按日成交估出手</div><div class="ex-v">' + (isNum(it.risk && it.risk.exitDays) ? it.risk.exitDays + ' 天' : '—') + '</div></div>' +
-        '</div>';
-
-      /* 阶段 + 三形态 + 依据 */
-      d += '<div class="ex-sec">当前阶段与判定依据</div>';
-      d += '<p class="ex-hint" style="color:var(--text)">' + esc(EXB_STAGE_NAME[exbStageKey(it)] || '—') +
-        (it.stageStat && it.stageStat.what ? ('：' + esc(it.stageStat.what)) : '') +
-        '　<span style="color:var(--dim)">阶段来源：' + esc(it.stageSrc || '—') + '</span></p>' +
-        exbTriple(it.stageBasis);
-      if (it.stageStat && isNum(it.stageStat.durMedTradingDays)){
-        d += '<p class="ex-hint">该阶段历史上通常持续 <b>' + it.stageStat.durMedTradingDays + ' 个交易日</b>（≥3 交易日段的中位）' +
-          (isNum(it.stageStat.dayShare) ? '；占全部交易日的 ' + (it.stageStat.dayShare * 100).toFixed(1) + '%' : '') + '。</p>';
-      }
-      /* ★ 之后 60 日走势分布（三段区间条） */
-      d += fwdBar60(it.fwd60, {
-        title: '该阶段（' + esc(EXB_STAGE_NAME[exbStageKey(it)] || '') + '）历史上',
-        foot: (it.danger && it.danger.note ? ('阶段危险度分 <b>' + it.danger.score + '</b>：' + esc(it.danger.note)) : '')
-      });
-      /* 三形态 */
-      d += '<div class="ex-sec">三形态：C 主拉升 / A 吃断层跳价 / B 小拉升 / N 非拉升</div>';
-      if (it.form && it.form.form){
-        d += '<p class="ex-hint" style="color:var(--text)">当前这一段：' + exbFormBadge(it.form.form, it.form.name) +
-          '　<span style="color:var(--dim)">（来源 ' + esc(it.form.src || '—') + '）</span></p>';
-        if (it.form.note) d += exbFormNote(it.form.form, it.form.note);
-        d += '<p class="ex-hint">历史上共 ' + n2(it.form.nSeg) + ' 段：C 主拉升 ' + n2(it.form.nC) + ' 段 / A 跳价 ' + n2(it.form.nA) + ' 段 / B 小拉升 ' + n2(it.form.nB) + ' 段。</p>';
-      } else {
-        d += emptyBox('该品不在 1,073 品的痕迹名单里 → 没有三形态标定（不编造）。');
-      }
-      /* 批次 */
-      d += '<div class="ex-sec">所处行情批次与批内强弱</div>';
-      if (it.batch){
-        d += '<p class="ex-hint" style="color:var(--text)">批次 <b>' + esc(it.batch.id) + '</b>　' + esc(it.batch.start) + ' ~ ' + esc(it.batch.end) +
-          '　' + n2(it.batch.nItems) + ' 个品　批次阶段 ' + esc(it.batch.stage || '—') +
-          (it.batch.stillOpen ? '（仍在走）' : '') + '</p>' +
-          '<p class="ex-hint">本批中位涨幅 <b>' + exbP1(it.batch.batchGainMed) + '</b>；该品 <b>' + esc(it.batch.sw || '—') + '</b>' +
-          '（强度分位 ' + (isNum(it.batch.strengthPct) ? (it.batch.strengthPct * 100).toFixed(1) + '%' : '—') +
-          (isNum(it.batch.rankInBatch) ? ('，批内第 ' + it.batch.rankInBatch + '/' + it.batch.nMembers + ' 强') : '') +
-          '；观察窗口收益留存 ' + (isNum(it.batch.obsRetention) ? it.batch.obsRetention.toFixed(2) : '—') + '。</p>' +
-          '<p class="ex-hint">含义：同一波行情里强盘先涨、弱盘跟涨且回撤更深 —— 弱盘在拉升里更容易"一涨就走完"，' +
-          '这正是它被加权到优先级里的原因（权重 15%）。</p>';
-      } else {
-        d += emptyBox('该品没有归入任何行情批次（1,035 个有批次归属的品之外）→ 批内强弱取中性。');
-      }
-      /* 卖出信号 */
-      d += '<div class="ex-sec">是否命中已验证的卖出信号</div>';
-      if (it.signalHit){
-        d += '<p class="ex-hint" style="color:var(--text)">命中 <b>' + esc(it.signalHit.label) + '</b>（' +
-          (it.signalHit.verified ? '已通过样本外检验' : '未通过检验，仅作提示') + '）</p>' +
-          '<p class="ex-hint">' + esc(it.signalHit.note || '') + '</p>';
-      } else {
-        d += '<p class="ex-hint">未命中三个卖出信号（派发背离 / 横盘派发 / 供给涌入）。' +
-          '<b>注意：阶段是派发 ≠ 命中信号</b>，两者是两件事 —— 本区块没有把它们混为一谈。</p>';
-      }
-      d += '<p class="ex-hint">已验证的两个信号扣完成本仍是正的：派发背离 毛 +8.64pp → 悠悠净 +7.55pp / BUFF 净 +5.94pp；' +
-        '横盘派发 毛 +6.68pp → 悠悠净 +5.61pp / BUFF 净 +4.03pp。供给涌入只过了 2/3 判据，标为"仅提示"。</p>';
-      /* covert_arb_gap */
-      d += '<div class="ex-sec">五合一出口 covert_arb_gap（只对隐秘红皮有意义）</div>';
-      if (it.gap && it.gap.gap != null){
-        d += '<p class="ex-hint" style="color:var(--text)">gap = <b>' + it.gap.gap + '</b>　' + esc(it.gap.band || '') +
-          (it.gap.derived ? '　<span style="color:var(--yellow)">（本项为现算）</span>' : '') + '</p>';
-      } else {
-        d += '<p class="ex-hint" style="color:var(--dim)">不适用：' + esc((it.gap && it.gap.note) || '—') + '</p>';
-      }
-      if (it.gap && it.gap.note) d += '<p class="ex-hint" style="font-size:11px">' + esc(it.gap.note) + '</p>';
-      /* ★ 2026-10-18 出口锁死（用户确认：加标记 + 提权 + 不删品） */
-      if (it.exitLocked){
-        d += '<div class="ex-roombox">⚠️ <b>出口锁死（无刀可换）</b><br>' + esc(it.exitNote || '') +
-          '<br>优先级加分：+' + n2(exbData.lockBonus) + ' 分（独立加成，不进权重和）· 判定来源：' + esc(it.exitLockSrc || '—') +
-          '<br>★ 这不是"卖出指令"：它只说明靠合成刀出货这条路走不通，所以它的"该看程度"被顶上来而已。</div>';
-      }
-      /* ★ 2026-10-18 剩余拉升空间（修正"一律可等"） */
-      d += '<div class="ex-sec">剩余拉升空间（回落之后还有没有更高的价）</div>';
-      if (it.room){
-        const p1 = function(v){ return isNum(v) ? ((v > 0 ? '+' : '') + (v * 100).toFixed(1) + '%') : '—'; };
-        const p0 = function(v){ return isNum(v) ? ((v * 100).toFixed(1) + '%') : '—'; };
-        d += '<div class="ex-roombox"><b>' + esc(it.room.verdict) + (it.room.roomKind ? '（' + esc(it.room.roomKind) + '）' : '') + '</b>　' +
-          '距上一段 C 峰值 ' + p1(it.room.distToPeak) + '（上一段峰值 ¥' + (it.room.lastPeak == null ? '—' : n2(it.room.lastPeak)) + '）' +
-          (it.room.overTop ? '　<span style="color:var(--yellow)">已过顶（≤峰值×0.7）</span>' : '') +
-          '<br>之后 60 个交易日最高价（相对现价）：p25 <b>' + p1(it.room.p25) + '</b> / 中位 <b>' + p1(it.room.med60) +
-          '</b> / p75 <b>' + p1(it.room.p75) + '</b>　·　60 日内没出现更高价的比例 ' + p0(it.room.noHigher60) +
-          '　·　120 日内回到上一段峰值的比例 ' + p0(it.room.exceedPeak120) +
-          '<br>参考分布：' + esc(it.room.refFrom || '—') + '（n=' + n2(it.room.refN) + '）' +
-          '<br>' + esc(it.room.why || '') + '</div>';
-      } else {
-        d += '<p class="ex-hint" style="color:var(--dim)">算不出：该品没有 C 主拉升标定或本地日线不足 —— 不编造数字。</p>';
-      }
-      /* ★ 2026-10-18 盘的类型（控盘型 / 倒货型） */
-      d += '<div class="ex-sec">盘的类型：控盘型 / 倒货型 / 中间型</div>';
-      if (it.stockType){
-        d += '<p class="ex-hint" style="color:var(--text)">' + exbTypeBadge(it.stockType) + '　控制指数 <b>' + n2(it.stockType.controlIndex) +
-          '</b>　置信度 ' + (isNum(it.stockType.confidence) ? (it.stockType.confidence * 100).toFixed(0) + '%' : '—') + '</p>' +
-          '<p class="ex-hint">' + esc(it.stockType.why || '') + '</p>' +
-          '<p class="ex-hint" style="font-size:11px">' + esc(it.stockType.caveat || '') + '</p>';
-      } else {
-        d += '<p class="ex-hint" style="color:var(--dim)">该品不在 1,073 品痕迹名单 → 没有控盘/倒货标定（不编造）。</p>';
-      }
-      /* 历史 C 主拉升段 */
-      d += '<div class="ex-sec">历史拉升段（C 主拉升）</div>';
-      if (it.cSeg && it.cSeg.n){
-        d += '<p class="ex-hint">共 <b>' + it.cSeg.n + '</b> 段 C 主拉升，最近 3 段：</p>';
-        it.cSeg.last.forEach(function(s){
-          d += '<p class="ex-hint" style="font-size:11px">' + esc(s.d0) + ' → ' + esc(s.d1) + '　' + n2(s.days) + ' 天　涨幅 <b>' + exbP1(s.gain) +
-            '</b>　见顶后回撤 ' + exbP1(s.ddFromPeak) + '　到顶用时 ' + n2(s.daysToPeak) + ' 天</p>';
-        });
-      } else {
-        d += emptyBox(it.cSeg ? '该品历史上没有 C 主拉升段（0 段）。' : '该品不在 1,073 品痕迹名单 → 没有 C 主拉升段可查。');
-      }
-      /* 动作区间 */
-      d += '<div class="ex-sec">动作区间（概率 + 依据，不是指令）</div>';
-      d += '<p class="ex-hint" style="color:var(--text);font-size:12px">' + esc(p.headline || '—') + '</p>' +
-        '<p class="ex-hint">' + esc(p.text || '') + '</p>';
-      if (p.bands && p.bands.length){
-        p.bands.forEach(function(b){
-          d += '<div class="ex-band"><span class="ex-bandr">' + esc(b.ratio) + '</span>' + esc(b.when) + '<br>' + esc(b.why) + '</div>';
-        });
-      } else {
-        d += '<div class="ex-band">这一档【不给分批比例】——' + esc(EXB_STAGE_NAME[exbStageKey(it)] || '') +
-          ' 在历史上之后 60 日的中位是 ' + (it.fwd60 ? exbP1(it.fwd60.med) : '样本不足') +
-          '、上涨占比 ' + (it.fwd60 ? Math.round((it.fwd60.win || 0) * 100) + '%' : '—') +
-          '。按你的策略（只在拉升里卖），这里没有可用的卖出区间；系统不在这里提示减仓。</div>';
-      }
-      d += '<p class="ex-hint" style="color:var(--dim)">' + esc(p.noDirective || '卖多少、什么时候卖由你决定。') + '</p>';
-      if (it.risk && it.risk.keepReason){
-        d += '<p class="ex-hint" style="font-size:11px">风控面板的另一面（供对照）：' + esc(it.risk.keepReason) + '</p>';
-      }
-      d += '</div>';
-      detEl.innerHTML = d;
-    }
-  }
-
-  /* ---- ⑦ 「等」的状态记录 + 「极好机会」候选定义 ---- */
-  if (waitEl) waitEl.innerHTML = renderExitWait(exbData.waitState);
-
-  /* ---- ⑧ 来源与口径 ---- */
-  if (srcEl){
-    srcEl.innerHTML = '<p class="ex-hint" style="margin-top:10px">数据来源：dealer-stage-board.json（阶段 + 60 日分布）· rally-batches.json（批次与强弱）· ' +
-      'rally-forms.json / mani-traces.json（三形态与 C 主拉升段）· sell-alerts.json（卖出信号）· covert-arb-gap.json / covert-gap-board.json（五合一出口 + 出口锁死）· ' +
-      'rally-room.json（★ 剩余拉升空间）· stock-type.json（★ 控盘型 / 倒货型）· ' +
-      'portfolio-risk.json（现价快照 / 出手天数）· my-portfolio-app.json（代码里的权威台账）。' +
-      '<br>' + esc(exbData.notASellAlert || '') + '</p>';
-  }
-}
-
-/* 「等」的状态：把策略记下来；「极好机会」先给候选定义（需要用户确认） */
-function exbWaitConfirmed(){
-  try { return window.localStorage.getItem('exbWaitConfirm') === '1'; } catch (e) { return false; }
-}
-function renderExitWait(W){
-  if (!W) return emptyBox('「等」的状态记录没取到（exit-wait-state.json）。');
-  const G = W.greatOpportunity || {};
-  const sc = W.scan || {};
-  let h = '<div class="ex-wait"><h3>「等」的状态记录</h3>' +
-    '<p><b>' + esc(W.title || '') + '</b>　当前策略：' + esc(EXB_MODE_NAME[W.mode] || W.mode || '') + '</p>' +
-    '<p>你的原话：「' + esc(W.userQuote || '') + '」</p>' +
-    '<p>' + esc((W.meaning && W.meaning.sellOnlyOnRally) || '') + '</p>' +
-    '<p style="color:var(--dim)">' + esc(W.meaning && W.meaning.notASellAlert || '') + '</p>';
-
-  /* 极好机会候选定义 */
-  h += '<h3 style="margin-top:10px">' + esc(G.title || '「极好机会」的候选定义') +
-    (G.needsUserConfirm ? '　<span style="color:var(--yellow);font-size:11px">待你确认</span>' : '') + '</h3>';
-  h += '<p>' + esc(G.logic || '') + '</p>';
-  (G.conditions || []).forEach(function(c){
-    h += '<div class="ex-cond"><b>' + esc(c.label) + '</b><br>' + esc(c.rule) +
-      '<br><i style="color:var(--dim)">为什么：' + esc(c.why) + '</i></div>';
-  });
-  h += '<p style="margin-top:6px">' + esc(G.output || '') + '</p>';
-
-  /* 当前扫描结果 */
-  h += '<h3 style="margin-top:10px">当前数据上跑一遍（' + n2(sc.universe) + ' 个品）</h3>' +
-    '<div class="ex-stat">' +
-    '<div><div class="ex-statk">① 事件后急跌</div><div class="ex-statv">' + n2(sc.c1) + '</div></div>' +
-    '<div><div class="ex-statk">② 强盘 / 有出口</div><div class="ex-statv">' + n2(sc.c2) + '</div></div>' +
-    '<div><div class="ex-statk">③ 历史低分位 ≤20%</div><div class="ex-statv">' + n2(sc.c3) + '</div></div>' +
-    '<div><div class="ex-statk">三者同时成立</div><div class="ex-statv" style="color:var(--yellow)">' + n2(sc.all3) + '</div></div>' +
-    '</div>';
-  const cands = sc.candidates || [];
-  if (cands.length){
-    cands.forEach(function(c){
-      h += '<div class="ex-cand"><b>' + esc(c.name) + '</b>（gid ' + esc(String(c.gid)) + '）　现价 ¥' + n2(plivePx(c.gid, c.priceNow), 2) + pliveTag(c.gid) +
-        '<br>历史分位 ' + (isNum(c.histPct) ? (c.histPct * 100).toFixed(1) + '%' : '—') +
-        '　批次 ' + esc(c.sw || '—') + '　gap ' + (c.gap == null ? '不适用' : c.gap) +
-        '<br>最近一次事件急跌：' + esc(c.evDate || '—') + '（' + esc(c.evType || '—') + '）跌 ' + exbP1(c.evDrop) +
-        '，距谷底 ' + n2(c.dropDaysAgo) + ' 个交易日</div>';
-    });
-  } else {
-    h += '<div class="ex-empty">当前数据上<b>没有</b>三者同时成立的品种 —— 所以现在没有任何提醒。' +
-      '（这是"没问题"的正常状态，不是坏了：按这个定义，极好机会本来就该是稀少的。）</div>';
-  }
-  const nm = sc.nearMiss || [];
-  if (nm.length){
-    h += '<p style="margin-top:8px">差一条就成立的（供参考，不构成提醒）：</p>';
-    nm.slice(0, 6).forEach(function(c){
-      const miss = !c.hits.c1 ? '缺 ①事件后急跌' : (!c.hits.c2 ? '缺 ②强盘/出口' : '缺 ③历史低分位');
-      h += '<div class="ex-cond">' + esc(c.name) + '　' + esc(miss) + '　历史分位 ' +
-        (isNum(c.histPct) ? (c.histPct * 100).toFixed(1) + '%' : '—') + '　批次 ' + esc(c.sw || '—') + '</div>';
-    });
-  }
-  h += '<p style="margin-top:8px;color:var(--dim)">' + esc(sc.note || '') + '</p>';
-  (G.caveats || []).forEach(function(c){ h += '<p style="color:var(--dim)">⚠️ ' + esc(c) + '</p>'; });
-  h += '<p style="color:var(--dim)">' + esc(W.disclaimer || '') + '</p>';
-
-  /* 确认按钮：状态存本机（localStorage），提示"机器可读的那份在 data/exit-wait-state.json" */
-  const ok = exbWaitConfirmed();
-  h += '<button class="ex-okbtn ' + (ok ? 'ex-yes' : '') + '" id="exb-ok">' +
-    (ok ? '✅ 已确认这个「极好机会」定义（点我再取消）' : '我确认这个「极好机会」定义') + '</button>' +
-    '<p style="color:var(--dim);margin-top:6px">口径记录：data/exit-wait-state.json（由 cs-quant/exit_board.cjs 产出）；' +
-    '这里的确认按钮只把状态存在本机，方便你随时改口。</p>';
-  h += '</div>';
-  return h;
-}
-/* 确认按钮：只绑一次（用事件委托，重渲染后仍然有效） */
-(function(){
-  const box = document.getElementById('exb-wait');
-  if (!box) return;
-  box.addEventListener('click', function(e){
-    const b = e.target && e.target.closest ? e.target.closest('#exb-ok') : null;
-    if (!b) return;
-    try {
-      const on = window.localStorage.getItem('exbWaitConfirm') === '1';
-      if (on) window.localStorage.removeItem('exbWaitConfirm');
-      else window.localStorage.setItem('exbWaitConfirm', '1');
-    } catch (err) {}
-    renderExitBoard();
-  });
-})();
 
 })();
 </script>
