@@ -5795,10 +5795,16 @@ async function loadWhaleBoard(){
   try { whaleBoard = await fetchJSON('./whale-board.json'); } catch (e) { whaleBoard = null; }
   try { renderWhaleBoard(); } catch (e) { /* 渲染失败只空这块 */ }
 }
-/* 隐私：SteamID 只留后 4 位，且只当文本用 */
+/* 隐私：SteamID 只留后 4 位，且只当文本用。
+   ★ 2026-12-12：上线文件（whale-board.json）里已经【不含完整 steam64】，只带 id4；
+     兼容老字段 steamId（万一旧文件被读到），两种都能渲染。 */
 function whLast4(id){
   const s = String(id == null ? '' : id);
   return s.length >= 4 ? '…' + s.slice(-4) : (s || '….');
+}
+function whId4(x){
+  if (x && x.id4) return '…' + String(x.id4);
+  return whLast4(x && x.steamId);
 }
 function whPx(v){ return (v == null || !isFinite(v)) ? '—' : ('¥' + fmtNum(v, 2)); }
 function whYuan(v){ return (v == null || !isFinite(v)) ? '—' : ('¥' + fmtNum(v, 0)); }
@@ -5811,7 +5817,7 @@ function whGoodRow(g, i){
   let body = '<div class="wh-body">';
   body += '<div class="wh-sub">买家（' + n2(g.buyerCount) + ' 个 · 只显示名字 + ID 后 4 位）</div>';
   body += buyers.length ? '<div class="wh-tl">' + buyers.map(function(b){
-    return '<div><span class="nm">' + esc(b.name || '—') + '</span> ' + esc(whLast4(b.steamId)) +
+    return '<div><span class="nm">' + esc(b.name || '—') + '</span> ' + esc(whId4(b)) +
       ' · 收 <b>' + n2(b.num) + '</b> 件 · ' + whYuan(b.volume) + '</div>';
   }).join('') + '</div>' : '<div class="wh-empty">这个品在窗口内没有可展示的买家明细</div>';
   body += '<div class="wh-sub">最近成交时间线（最多 8 笔）</div>';
@@ -5831,7 +5837,7 @@ function whBuyerRow(b, i){
     return '<div><span class="nm">' + esc(x.marketName || ('gid ' + x.goodId)) + '</span> · ' + n2(x.num) + ' 件 · ' + whYuan(x.volume) + '</div>';
   }).join('') + '</div>' : '<div class="wh-empty">没有品明细</div>';
   body += '<div class="wh-sub">隐私：这里不提供任何可点击的 Steam 主页链接，只显示 ID 后 4 位。</div></div>';
-  return '<details class="wh-item"><summary><span class="sn">' + n2(i + 1) + '. ' + esc(b.name || '—') + ' ' + esc(whLast4(b.steamId)) + '</span>' +
+  return '<details class="wh-item"><summary><span class="sn">' + n2(i + 1) + '. ' + esc(b.name || '—') + ' ' + esc(whId4(b)) + '</span>' +
     '<span class="sk"><b>' + n2(b.num) + '</b> 件 · ' + whYuan(b.volume) + ' · ' + n2(b.goodCount) + ' 品</span></summary>' + body + '</details>';
 }
 function whWatchRow(w){
@@ -5844,7 +5850,7 @@ function whWatchRow(w){
   const tl = arrOf(w.trades);
   let body = '<div class="wh-body"><div class="wh-sub">最近 ' + tl.length + ' 笔（窗口内共 ' + n2(w.n) + ' 笔 / ' + n2(w.num) + ' 件 / ' + whYuan(w.volume) + ' / ' + n2(w.buyerCount) + ' 个买家）</div>';
   body += tl.length ? '<div class="wh-tl">' + tl.map(function(t){
-    return '<div><span class="tm">' + esc(whT(t.at)) + '</span> <span class="nm">' + esc(t.name || '—') + '</span> ' + esc(whLast4(t.steamId)) +
+    return '<div><span class="tm">' + esc(whT(t.at)) + '</span> <span class="nm">' + esc(t.name || '—') + '</span> ' + esc(whId4(t)) +
       ' 收 ' + n2(t.num) + ' 件 @ ' + whPx(t.price) + '</div>';
   }).join('') + '</div>' : '';
   body += '</div>';
