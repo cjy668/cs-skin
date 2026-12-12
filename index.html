@@ -2153,9 +2153,6 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
       <a href="#" data-page="market" class="on">
         <svg viewBox="0 0 24 24"><path d="M3 17.5 9.5 11l3.5 3.5L21 6"/><path d="M15 6h6v6"/></svg>
         <span>大盘</span><em>指数 · 宽度 · 今日结论</em></a>
-      <a href="#" data-page="inv">
-        <svg viewBox="0 0 24 24"><path d="M4 8.6 12 4.2l8 4.4v6.8L12 19.8 4 15.4z"/><path d="M4 8.6 12 13l8-4.4M12 13v6.8"/></svg>
-        <span>库存</span><em>真实持仓 · 逐项建议</em></a>
       <a href="#" data-page="opp">
         <svg viewBox="0 0 24 24"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.4"/></svg>
         <span>市场</span><em>可入场机会 · 操作方案</em></a>
@@ -2167,7 +2164,7 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
         <span>工具</span><em>策略验证 · 风控 · 体检 · 断层率</em></a>
       <a href="#" data-page="me">
         <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
-        <span>我的</span><em>计算器 · 设置 · 云同步</em></a>
+        <span>设置</span><em>行情 · 云同步 · 数据状态</em></a>
     </nav>
     <!-- ★ 2026-11-11：今日三个数字的桌面宿主（宽 ≤120px，竖排，不占横向空间）。
          与顶栏 #alerts-bar 是同一份数据同一个口径（watch-list.json badge.breakdown），
@@ -2282,7 +2279,7 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
           <div class="card span-all" id="sec-top">
             <div class="sec-head">
               <h2>大盘总览 <span class="top-live">原来常驻在顶部的都搬到这里了</span></h2>
-              <span class="sec-sub">指数 · 宽度 · 资产 · 四个数据源的时间 —— 只在大盘页顶部出现，不再压住 6 个页签</span>
+              <span class="sec-sub">指数 · 宽度 · 四个数据源的时间 —— 只在大盘页顶部出现，不再压住页签</span>
               <span class="r" id="top-stamp">—</span>
             </div>
             <div class="card-title">今日大盘 <span class="r" id="mk-market-time">—</span></div>
@@ -2291,11 +2288,6 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
               <div class="stat"><div class="k">贪婪指数</div><div class="v" id="mk-greedy">—</div></div>
               <div class="stat wide"><div class="k">市场宽度（涨 / 跌 家数）</div><div class="v" id="mk-breadth">—</div></div>
               <div class="stat wide"><div class="k">在线人数</div><div class="v" id="mk-online" style="font-size:15px">—</div></div>
-            </div>
-            <div class="summary">
-              <div class="s-item"><div class="s-k">总资产</div><div class="s-v" id="sum-total">—</div></div>
-              <div class="s-item"><div class="s-k">已用仓位</div><div class="s-v" id="sum-pos">—</div></div>
-              <div class="s-item"><div class="s-k">浮动盈亏</div><div class="s-v" id="sum-pnl">—</div></div>
             </div>
             <div class="fresh" id="fresh-bar">
               <span>行情 <b>—</b></span><span class="sep">·</span>
@@ -2326,21 +2318,14 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
           <div class="card span-all" id="sec-cf">
             <div class="sec-head">
               <h2>资金流（代理） <span class="cf-live">代理指标 · 无成交量数据</span></h2>
-              <span class="sec-sub">在售量 × 价格 的代理估算 · 六象限 · 板块 / 单品 · 不是成交额</span>
+              <span class="sec-sub">在售量 × 价格 的代理估算 · 板块 / 单品 · 不是成交额</span>
               <span class="r" id="cf-time">加载中…</span>
             </div>
-            <div class="cf-caveat" id="cf-caveat"><b>这不是真实资金流。</b>本卡没有成交量数据：每品日线只有价格 / 在售量 / 求购量 / 求购价四个键，<b>market.json 22,244 品里带 turnover 的 = 0</b>，成交量源端在 2025-10-26 后停更。下面所有金额 = <b>「在售量变动 × 现价」</b>，是<b>代理</b>；在售减少可能是成交，也可能是撤单，所以必须结合价格方向（六象限）解读。</div>
+            <div class="cf-caveat" id="cf-caveat"><b>这不是真实资金流。</b>本卡没有成交量数据：每品日线只有价格 / 在售量 / 求购量 / 求购价四个键，<b>market.json 22,244 品里带 turnover 的 = 0</b>，成交量源端在 2025-10-26 后停更。下面所有金额 = <b>「在售量变动 × 现价」</b>，是<b>代理</b>；在售减少可能是成交，也可能是撤单，所以必须结合价格方向解读。</div>
             <div class="cf-nums" id="cf-nums"></div>
-            <div class="cf-cols">
-              <div class="cf-pane">
-                <h3>六象限分布 <span>7 日 · |Δ| ≥ 3% 才算一个方向</span></h3>
-                <div class="cf-quad" id="cf-quad"></div>
-                <div class="cf-flat" id="cf-flat"></div>
-              </div>
-              <div class="cf-pane">
-                <h3>历史验证 <span>三档 · 匹配对照 · 置换 200 次</span></h3>
-                <div class="cf-val" id="cf-val"></div>
-              </div>
+            <div class="cf-pane">
+              <h3>历史验证 <span>三档 · 匹配对照 · 置换 200 次</span></h3>
+              <div class="cf-val" id="cf-val"></div>
             </div>
             <div class="cf-pane" style="margin-top:12px">
               <h3>板块 Top 10 <span>按代理净额 · 点开看板块内单品 Top 5</span></h3>
@@ -2507,7 +2492,7 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
                ★ 纪律：页面显式写「这是统计权重的自适应，不是 AI 预测」；AUC 不升就回滚，并把回滚原因写在卡片里。
                降级链：learning-report.json 拿不到 → 只空这一块，其他卡 / 6 页签照常。 -->
           <div class="card span-all" id="sec-lrn">
-            <div class="sec-head"><h2>系统在学什么 <span class="lrn-live">权重是算出来的，不是设的</span></h2><span class="sec-sub">六条供给信号的权重 · 学习前后 AUC · 最近累积的案例数</span><span class="r" id="lrn-time">加载中…</span></div>
+            <div class="sec-head"><h2>系统在学什么 <span class="lrn-live">权重是算出来的，不是设的</span></h2><span class="sec-sub">通过检验的供给信号权重 · 学习前后 AUC · 最近累积的案例数</span><span class="r" id="lrn-time">加载中…</span></div>
             <div class="lrn-note" id="lrn-note">这一块展示的是<b>统计权重的自适应</b>，不是 AI 预测：每天把全池特征冻结成快照 → 回看 120 天后「真死了多少」→ 重新估六个信号的权重。<b>跑不赢等权就回滚</b>，回滚原因照实写在下面。</div>
             <div id="lrn-box" class="lrn-box"><div class="skel"><i></i>学习报告加载中…（learning-report.json）</div></div>
           </div>
@@ -2619,115 +2604,15 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
       </section>
 
       <!-- ============================================================
-           ② 库存（真实持仓 + 逐项建议 + 仓位台账）
+           ② 市场（长期方案 · 短期苗头）
            ============================================================ -->
-      <section class="page" id="sec-hold" data-page="inv">
-        <div class="page-title"><h1>库存</h1><span>真实持仓 · 减仓执行 · 逐项建议 · 仓位台账</span></div>
-        <div class="cards">
 
-                    <!-- ============================================================
-               ★ 持仓退出看板（2026-10-17 新增，cs-quant/exit_board.cjs → exit-board.json）
-               为什么放在【库存页】而不是【信号页】：
-                 ① 它讲的是"你自己的 44 个品种"，库存页才是持仓的主场（信号页是市场侧名单）；
-                 ② 库存页原来的三块（减仓执行 / 逐项建议 / 出租评估）都只回答"怎么卖、租不租"，
-                    没有一块回答"现在处在做盘的哪个环节、拉升的哪个时期" —— 这正是用户要的；
-                 ③ 用户策略是「只考虑在拉升时卖出」，决定"卖"的动作发生在看持仓的时候，
-                    所以诊断必须与持仓同屏，不需要跨页签。
-               懒加载：只有切到库存页才拉 exit-board.json（184 KB），不拖首屏。
-               ============================================================ -->
-          <div class="card span-all ex-box" id="sec-exb">
-            <div class="ex-hd">
-              <h2 class="ex-hdt">持仓退出</h2>
-              <span class="ex-sub">该看/该减 · 阶段 · 批次强弱 · 三形态 · 60 日分布 · 动作区间</span>
-              <span class="r" id="exb-time">加载中…</span>
-            </div>
-            <div class="ex-rule" id="exb-rule">角色是<b>参谋</b>，不是命令者：这个区块只说「现在处在做盘的哪个阶段 + 这个阶段历史上之后怎么走」，不说「该卖了」。<b>拉升早期一律不提示减</b>（会错过主升）；任何提示都按<b>分批比例</b>给，不给"一次全卖"。卖多少、什么时候卖，由你决定。</div>
-            <div id="exb-sum"><div class="skel"><i></i>持仓诊断加载中…（exit-board.json，切到本页才下载）</div></div>
-            <div id="exb-dist"></div>
-            <div id="exb-tools"></div>
-            <div id="exb-tbl"></div>
-            <div id="exb-det"></div>
-            <div id="exb-wait"></div>
-            <div id="exb-src"></div>
-          </div>
-
-          <!-- ---------- 减仓执行：本轮该卖的品种怎么卖（执行时机分析；缺失则空态） ---------- -->
-          <div class="card span-all sec-exec" id="sec-exec">
-            <div class="sec-head"><h2>减仓执行</h2><span class="sec-sub">分批 · 挂单价位 · 等几天</span><span class="r" id="ex-time">分析生成中…</span></div>
-            <p class="sec-note" id="ex-note">—</p>
-            <div id="ex-list"></div>
-          </div>
-
-          <div class="card span-all" id="pf-card" hidden>
-            <div class="card-title">我的真实持仓 <span class="r" id="pf-time">—</span></div>
-            <div class="res" style="margin-top:0">
-              <div class="stat"><div class="k">市值 <span id="pf-k-value"></span></div><div class="v" id="pf-value">—</div></div>
-              <div class="stat"><div class="k">买入成本</div><div class="v" id="pf-cost">—</div></div>
-              <div class="stat"><div class="k">浮动盈亏 <span id="pf-k-pnl"></span></div><div class="v" id="pf-pnl">—</div></div>
-              <div class="stat"><div class="k">件数 / 品种</div><div class="v" id="pf-count">—</div></div>
-            </div>
-            <!-- 口径对照：App 主显【现价口径】的浮亏（用户的减仓判据），台账口径并列显示，谁也不藏 -->
-            <div class="caveat warn" id="pf-basis" hidden></div>
-            <div id="pf-fam"></div>
-            <div id="pf-move"></div>
-            <button class="btn ghost" id="pf-toggle" style="margin-top:10px">展开全部品种</button>
-            <div id="pf-all" hidden></div>
-            <p class="hint" id="pf-live" hidden></p>
-            <p class="stalenote" id="pf-live-stale" hidden></p>
-            <p class="hint" id="pf-src" style="margin-top:8px"></p>
-          </div>
-
-          <div class="card span-all">
-            <div class="card-title">逐项建议 <span class="r" id="an-hold-time">分析生成中…</span></div>
-            <p class="hint" id="an-hold-crit"></p>
-            <div id="an-hold"><div class="skel"><i></i>逐项建议生成中…（analysis.json）</div></div>
-          </div>
-
-          <!-- ---------- 出租评估（租赁实测 + 出租 vs 卖出：逐项结论） ---------- -->
-          <div class="card span-all sec-rvs" id="sec-rvs-hold">
-            <div class="sec-head"><h2>出租评估</h2><span class="sec-sub">净年化 · 月租金 · 该卖还是该租</span><span class="r" id="lz-time">分析生成中…</span></div>
-            <p class="sec-note" id="lz-note">—</p>
-            <div id="lz-sum"></div>
-            <div id="lz-list"></div>
-          </div>
-
-          <div class="card span-all">
-            <div class="card-title">我的仓位台账 <span class="r" id="hold-count">0 个品种</span></div>
-            <p class="hint">手工记账：填买入价 / 把数 / 现价，自动算仓位、浮动盈亏、回本卖出价和 7 天 CD。</p>
-            <div id="h-list"></div>
-            <button class="btn pri" id="h-add" type="button">＋ 添加品种</button>
-          </div>
-
-          <div class="card">
-            <div class="card-title">组合汇总</div>
-            <div class="res" style="margin-top:0">
-              <div class="stat hero"><div class="k">浮动盈亏（按现价）</div><div class="v" id="h-pnl">—</div></div>
-              <div class="stat"><div class="k">当前市值</div><div class="v" id="h-value">—</div></div>
-              <div class="stat"><div class="k">总投入</div><div class="v" id="h-invest">—</div></div>
-              <div class="stat"><div class="k">总仓位</div><div class="v" id="h-pos">—</div></div>
-              <div class="stat"><div class="k">预期净收益</div><div class="v" id="h-profit">—</div></div>
-              <div class="stat wide"><div class="k">剩余现金</div><div class="v" id="h-cash">—</div></div>
-              <div class="stat wide"><div class="k">全部卖出后的总资产</div><div class="v" id="h-final">—</div></div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">风险检查 <span class="r">自动刷新</span></div>
-            <div id="h-risk"></div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- ============================================================
-           ③ 市场（双轨：长期方案 / 短期苗头 / 条件单机会）
-           ============================================================ -->
       <section class="page" id="page-opp" data-page="opp">
-        <div class="page-title"><h1>市场</h1><span>长期方案 · 短期苗头 · 条件单机会</span></div>
+        <div class="page-title"><h1>市场</h1><span>长期方案 · 短期苗头</span></div>
         <div class="cards">
 
           <div class="card span-all jumpbar">
-            <a href="#sec-lt">① 长期方案</a><a href="#sec-st">② 短期苗头</a><a href="#sec-op">③ 条件单机会</a>
+            <a href="#sec-lt">① 长期方案</a><a href="#sec-st">② 短期苗头</a>
           </div>
 
           <!-- ---------- A. 长期方案：确定的、可实际打入的（视觉最重，放最前） ---------- -->
@@ -2753,42 +2638,6 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
                spread_washout（本项目唯一通过样本外检验的信号）。 -->
                     <div id="op-short" class="span-all st-list" hidden></div>
           <div id="st-summary" class="span-all" hidden></div>
-
-          <!-- ---------- C. 条件单机会：原有的 opportunities[]（一条都没删） ----------
-               ⚠️ 2026-10-16 加：本区块的**评分**来自计分模型，而计分模型已被对照检验证伪
-                 （高分样本前向 90 天 37.46% vs 同价位随机 38.20% —— 没有判别力；
-                  配对对照差中位 −0.95pp、胜率 45.6%）。
-               处理方式选 B：区块保留（用户的既有工作流），但顶部红色声明 + 逐卡标注「评分已证伪」，
-               绝不静默删代码，也绝不把已证伪的东西当推荐依据。
-               另外：所有「预期收益」都是**未扣交易成本**的毛额（费率见 cs-quant/trading_cost.cjs）。 -->
-          <details class="op-fold"><summary>条件单机会（计分模型已证伪 · 点开看盘口事实）</summary>
-<div class="card span-all sec-op" id="sec-op">
-            <div class="sec-head"><h2>条件单机会</h2><span class="sec-sub">A / B / C 档 · 到价才挂单</span><span class="r" id="op-time">分析生成中…</span></div>
-            <div class="wl-cav">
-              <b>⚠️ 已证伪 · 本区「评分」不构成依据</b>
-              <i>仅供研究，不构成买入建议。</i>
-              <ol>
-                <li><b>计分模型已证伪</b>：高分标的样本前向 90 天命中率 <b>37.46%</b>，同价位随机 <b>38.20%</b> —— 比随机还低。</li>
-                <li>配对对照差中位 <b>−0.95pp</b>、胜率 <b>45.6%</b> → 无判别力（reports/计分模型报告.md）。</li>
-                <li>本区所有「预期收益」都是<b>未扣交易成本</b>的毛额：一次完整买卖要付来回路费 <b>1.00%（悠悠）~2.485%（BUFF）</b>，外加 7 天交易冷却。买入侧信号必须先跨过这道门槛才谈得上正收益。</li>
-              </ol>
-              <div class="wl-note" style="color:inherit;opacity:.9">
-                为什么还留着：这是用户既有的工作流，且卡片里的入场价 / 目标价 / 止损 / 出场天数 / 跨平台价差
-                本身是**可复核的盘口事实**（那些部分没有被我删掉）；被证伪的是「评分越高越该买」这个排序逻辑。
-              </div>
-            </div>
-            <div class="res" style="margin-top:0">
-              <div class="stat"><div class="k">已扫描品种</div><div class="v" id="op-scan">—</div></div>
-              <div class="stat"><div class="k">通过筛选</div><div class="v" id="op-pass">—</div></div>
-              <div class="stat wide"><div class="k">可用实验资金</div><div class="v" id="op-budget">—</div></div>
-            </div>
-            <p class="hint" id="op-crit">—</p>
-            <p class="hint" id="op-basis">—</p>
-            <p class="hint">硬约束：买入锁 7 天 CD，所以任何方案的时间窗都必须 &gt; 7 天；手续费口径以 <code>cs-quant/trading_cost.cjs</code> 为准 —— 悠悠 卖 0% + 提现 1% = 往返 <b>1.00%</b>；BUFF 卖 1.5% + 提现 1% = 往返 <b>2.485%</b>。下面所有「预期收益」都是<b>扣费前</b>的毛额。</p>
-          </div>
-          </details>
-
-          <div id="op-list" class="span-all opp-list"><div class="card"><div class="skel"><i></i>机会列表生成中…（analysis.json）</div></div></div>
 
         </div>
       </section>
@@ -2854,13 +2703,6 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
             <div id="ctl-box"></div>
           </div>
 
-          <!-- ---------- 出租 vs 卖出：一句话结论 + 临界点公式 + 一代手套对比 ---------- -->
-          <div class="card span-all sec-rvs" id="sec-rvs">
-            <div class="sec-head"><h2>出租 vs 卖出</h2><span class="sec-sub">租金能不能扛住跌幅</span><span class="r" id="rvs-time">分析生成中…</span></div>
-            <p class="sec-note" id="rvs-verdict">—</p>
-            <div id="rvs-box"></div>
-          </div>
-
           <!-- ---------- 卖出警报：3 个已通过样本外对照检验的风险型做盘类型 ----------
                数据源：cs-quant/sell_alert.cjs → sell-alerts.json（日更 + fast_refresh 3 分钟刷新）
                纪律：只展示**通过样本外检验**的类型（派发背离 / 供给涌入 / 横盘派发）；
@@ -2883,7 +2725,6 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
             <p class="sec-note" id="pt-meta">—</p>
             <div class="pt-nums" id="pt-sum"></div>
             <div id="pt-box"><div class="skel"><i></i>做盘类型数据加载中…（pattern-types.json）</div></div>
-            <div id="pt-port"><div class="skel"><i></i>持仓跟踪加载中…</div></div>
             <details class="pt-details" id="pt-extra">
               <summary id="pt-extra-sum">不同时期的特点（月度网格 · 点开加载明细）</summary>
               <div id="pt-period"><p class="hint">点开上面这行才会下载 _types-detail.json（约 200~400 KB），不拖慢首屏。</p></div>
@@ -2982,7 +2823,7 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
            页面不发送任何命令、不调用任何执行接口。
            ============================================================ -->
       <section class="page" id="sec-tools" data-page="tools">
-        <div class="page-title"><h1>工具</h1><span>策略验证 · 组合风控 · 持仓体检 · 断层率信号 · 查任意一件</span></div>
+        <div class="page-title"><h1>工具</h1><span>策略验证 · 断层率信号 · 查任意一件</span></div>
 
         <!-- ============================================================
              ★ 2026-10-21 台账 B3（用户最早问的问题之一）：
@@ -3077,11 +2918,10 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
             同样不联网、不执行任何命令。
           </p>
           <div class="tgd-flow">
-            <i>① 电脑上跑 4 个脚本</i><u>→</u><i>② 导出 JSON</i><u>→</u><i>③ build_tools.cjs 聚合</i><u>→</u><i>④ 手机只读展示</i>
+            <i>① 电脑上跑脚本</i><u>→</u><i>② 导出 JSON</i><u>→</u><i>③ build_tools.cjs 聚合</i><u>→</u><i>④ 手机只读展示</i>
           </div>
           <p class="tgd-lead tgd-scripts">
-            这 4 个脚本分别是 <code>strategy_lab.cjs</code>（策略验证）· <code>portfolio_risk.cjs</code>（组合风控）·
-            <code>inspect.cjs</code>（单品体检）· <code>scan_washout.cjs</code>（断层率信号）。
+            这两个脚本分别是 <code>strategy_lab.cjs</code>（策略验证）· <code>scan_washout.cjs</code>（断层率信号）。
           </p>
 
           <div class="tgd-items">
@@ -3090,20 +2930,6 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
               <div class="tgd-q read"><b>怎么读</b><span>看「样本外」和「对照」两列 —— <b>样本外 ≥ 对照才算有效</b>。「样本内」好看但「样本外」差 = 过拟合，是巧合不是规律。</span></div>
               <div class="tgd-q good"><b>能帮你</b><span>让你不再相信一个「听起来很有道理、实际没用」的信号。9 个想法里有几个已经被杀掉了，名单就在下面。</span></div>
               <div class="tgd-q bad"><b>不能帮你</b><span>不能预测价格。它只回答「这个规律在过去那段没被用来调参的时间里还成立吗」，不回答「明天涨不涨」。</span></div>
-            </div>
-
-            <div class="tgd-item" id="tgd-item-risk">
-              <div class="tgd-t">② 组合风控 <b>纯算术</b><em>算你的集中度、历史波动，以及「减哪几件能降多少波动」</em></div>
-              <div class="tgd-q read"><b>怎么读</b><span>两个关键数字：<b>volReductionPct</b>（按方案减仓后，组合历史年化波动降多少）和<b>枪族 HHI</b>（是不是把同一个赌注重复下了很多遍）。</span></div>
-              <div class="tgd-q good"><b>能帮你</b><span>告诉你减仓的代价与收益：能回款多少现金、会实现多少亏损、波动降几个百分点。</span></div>
-              <div class="tgd-q bad"><b>不能帮你</b><span>不预测涨跌。「降波动」和「降集中度」是两个不同目标 —— 页面给了两版方案，只能选一个当主目标，别混着看。</span></div>
-            </div>
-
-            <div class="tgd-item" id="tgd-item-inspect">
-              <div class="tgd-t">③ 持仓体检 <b>逐件打分</b><em>44 件一件一件打分（磨损 / 单价 / 断层率 / 退出天数 / 数据完整性）</em></div>
-              <div class="tgd-q read"><b>怎么读</b><span>看<b>等级</b>和<b>分数</b>：A 最该留、D 最该先处理。点开每一件能看到「这几分是怎么加出来的」，每一项都写了理由。</span></div>
-              <div class="tgd-q good"><b>能帮你</b><span>一眼看出 44 件里哪几件该先处理，不用自己一件件翻。</span></div>
-              <div class="tgd-q bad"><b>不能帮你</b><span>分数只包含<b>已验证</b>的条件（磨损段位 / 单价下限 / 断层率 / 退出天数 / 数据完整性）。「趋势修正」那部分是机械规则（现价 vs MA90、30 天跌幅），属于启发式，<b>没有做过样本外检验</b>。</span></div>
             </div>
 
             <div class="tgd-item" id="tgd-item-washout">
@@ -3122,7 +2948,7 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
           </div>
         </div>
 
-        <p class="tbx" id="tl-meta"><b>工具页是什么：</b>这 4 个工具都是电脑上的 Node 命令行程序（<code>strategy_lab.cjs</code> / <code>portfolio_risk.cjs</code> / <code>inspect.cjs</code> / <code>scan_washout.cjs</code>）。GitHub Pages 是纯静态页、没有执行环境，所以流程是：<b>电脑上跑工具 → 产出 JSON → 聚合器 build_tools.cjs 合成 tools.json → 这里只读展示</b>。本页不发任何命令、不做在线执行；每个数字都标了口径与时间。
+        <p class="tbx" id="tl-meta"><b>工具页是什么：</b>这里的工具都是电脑上的 Node 命令行程序（<code>strategy_lab.cjs</code> / <code>scan_washout.cjs</code>）。GitHub Pages 是纯静态页、没有执行环境，所以流程是：<b>电脑上跑工具 → 产出 JSON → 聚合器 build_tools.cjs 合成 tools.json → 这里只读展示</b>。本页不发任何命令、不做在线执行；每个数字都标了口径与时间。
           <span class="tbx-s" id="tl-meta2">快照加载中…</span></p>
 
         <!-- ============================================================
@@ -3160,16 +2986,6 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
             <div id="tl-box"><div class="skel"><i></i>tools.json 加载中…</div></div>
           </details>
 
-          <details class="card span-all tcard" id="pr-card" open>
-            <summary class="tsum"><span class="th1">组合风控</span><span class="tsub">集中度 · 已实现波动 · 减仓方案</span><span class="tr" id="pr-time">—</span></summary>
-            <div id="pr-box"><div class="skel"><i></i>tools.json 加载中…</div></div>
-          </details>
-
-          <details class="card span-all tcard" id="pi-card" open>
-            <summary class="tsum"><span class="th1">持仓体检</span><span class="tsub">逐件评分 · A / B / C / D</span><span class="tr" id="pi-time">—</span></summary>
-            <div id="pi-box"><div class="skel"><i></i>tools.json 加载中…</div></div>
-          </details>
-
           <details class="card span-all tcard" id="wo-card" open>
             <summary class="tsum"><span class="th1">断层率信号</span><span class="tsub">spread_washout 12%~16% · 唯一通过样本外</span><span class="tr" id="wo-time">—</span></summary>
             <div id="wo-box"><div class="skel"><i></i>tools.json 加载中…</div></div>
@@ -3182,127 +2998,7 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
            ⑥ 我的（计算器 + 设置）
            ============================================================ -->
       <section class="page" id="sec-more" data-page="me">
-        <div class="page-title"><h1>我的</h1><span>计算器 · 设置 · 云同步</span></div>
-
-        <div class="cards" id="sec-calc">
-
-          <div class="card span2">
-            <div class="card-title">我的资金 <span class="r">改完全自动算</span></div>
-            <div class="grid2">
-              <label class="field" style="grid-column:1/-1"><span class="lbl">总资产（现金 + 饰品市值）</span>
-                <span class="ipt"><input id="set-total" type="number" inputmode="decimal" step="any" min="0" placeholder="0"><i class="u">元</i></span>
-              </label>
-              <label class="field"><span class="lbl">综合成本率 <span class="q">手续费+滑点</span></span>
-                <span class="ipt"><input id="set-cost" type="number" inputmode="decimal" step="any" min="0" max="99" placeholder="0"><i class="u">%</i></span>
-              </label>
-              <label class="field"><span class="lbl">总仓位上限</span>
-                <span class="ipt"><input id="set-maxTotal" type="number" inputmode="decimal" step="any" min="0" max="100" placeholder="0"><i class="u">%</i></span>
-              </label>
-              <label class="field"><span class="lbl">单品种上限</span>
-                <span class="ipt"><input id="set-maxItem" type="number" inputmode="decimal" step="any" min="0" max="100" placeholder="0"><i class="u">%</i></span>
-              </label>
-              <div class="field"><span class="lbl">卖出到手比例</span>
-                <span class="ipt" style="border-style:dashed"><input value="" id="set-netfactor" readonly tabindex="-1" style="font-weight:700"></span>
-              </div>
-            </div>
-            <p class="hint" id="note-cost">—</p>
-            <div class="res">
-              <div class="stat"><div class="k">已用资金</div><div class="v" id="ov-invest">—</div></div>
-              <div class="stat"><div class="k">已用仓位</div><div class="v" id="ov-pos">—</div></div>
-              <div class="stat"><div class="k">剩余现金</div><div class="v" id="ov-cash">—</div></div>
-              <div class="stat"><div class="k">还能买（总仓位额度）</div><div class="v" id="ov-capTotal">—</div></div>
-            </div>
-            <p class="hint" id="note-cap">—</p>
-          </div>
-
-          <div class="card span2">
-            <div class="card-title">单品种计算器 <span class="r">输入即算</span></div>
-            <div class="grid2">
-              <label class="field" style="grid-column:1/-1"><span class="lbl">饰品名称</span>
-                <span class="ipt"><input id="c-name" type="text" autocomplete="off" placeholder="如 AK-47 | 红线（略有磨损）"></span>
-              </label>
-              <label class="field"><span class="lbl">单价</span>
-                <span class="ipt"><input id="c-price" type="number" inputmode="decimal" step="any" min="0" placeholder="0"><i class="u">元</i></span>
-              </label>
-              <label class="field"><span class="lbl">买入把数</span>
-                <span class="ipt"><input id="c-qty" type="number" inputmode="numeric" step="1" min="0" placeholder="0"><i class="u">把</i></span>
-              </label>
-              <label class="field"><span class="lbl">预期涨幅</span>
-                <span class="ipt"><input id="c-gain" type="number" inputmode="decimal" step="any" placeholder="0"><i class="u">%</i></span>
-              </label>
-              <label class="field"><span class="lbl">目标净收益率 <span class="q">可留空</span></span>
-                <span class="ipt"><input id="c-targetNet" type="number" inputmode="decimal" step="any" placeholder="留空"><i class="u">%</i></span>
-              </label>
-            </div>
-
-            <div class="res" id="c-res">
-              <div class="stat hero"><div class="k">总净收益</div><div class="v" id="c-profit">—</div></div>
-              <div class="stat "><div class="k">最终总资产</div><div class="v" id="c-final">—</div></div>
-              <div class="stat"><div class="k">净收益率</div><div class="v" id="c-netrate">—</div></div>
-              <div class="stat"><div class="k">实际投入</div><div class="v" id="c-invest">—</div></div>
-              <div class="stat"><div class="k">仓位占比</div><div class="v" id="c-pos">—</div></div>
-              <div class="stat"><div class="k">每把净赚</div><div class="v" id="c-perpiece">—</div></div>
-              <div class="stat"><div class="k">剩余现金</div><div class="v" id="c-cash">—</div></div>
-              <div class="stat"><div class="k">回本卖出价</div><div class="v" id="c-breakeven">—</div></div>
-              <div class="stat"><div class="k">目标止盈价</div><div class="v" id="c-tp">—</div></div>
-            </div>
-            <div id="c-warn"></div>
-            <details>
-              <summary>计算明细与公式</summary>
-              <div class="res" style="margin-top:8px">
-                <div class="stat"><div class="k">卖出总额</div><div class="v" id="c-sell">—</div></div>
-                <div class="stat"><div class="k">净到手</div><div class="v" id="c-net">—</div></div>
-              </div>
-              <div class="formula">
-                <div><code>净收益率 = (1+涨幅)×(1−成本率) − 1</code></div>
-                <div><code>净收益 = 实际投入 × 净收益率</code></div>
-                <div><code>回本卖出价 = 单价 ÷ (1−成本率)</code></div>
-                <div><code>目标止盈价 = 单价 ×(1+目标净收益率)÷(1−成本率)</code></div>
-              </div>
-            </details>
-          </div>
-
-          <div class="card">
-            <div class="card-title">反推：按仓位该买多少把 <span class="r">先定仓位，再定把数</span></div>
-            <div class="grid3">
-              <label class="field"><span class="lbl">单价</span><span class="ipt sm"><input id="p-price" type="number" inputmode="decimal" step="any" min="0" placeholder="0"><i class="u">元</i></span></label>
-              <label class="field"><span class="lbl">想占仓位</span><span class="ipt sm"><input id="p-pos" type="number" inputmode="decimal" step="any" min="0" placeholder="0"><i class="u">%</i></span></label>
-              <label class="field"><span class="lbl">预期涨幅</span><span class="ipt sm"><input id="p-gain" type="number" inputmode="decimal" step="any" placeholder="0"><i class="u">%</i></span></label>
-            </div>
-            <div class="res">
-              <div class="stat hero"><div class="k">建议买入把数</div><div class="v" id="r-qty">—</div></div>
-              <div class="stat"><div class="k">实际投入</div><div class="v" id="r-invest">—</div></div>
-              <div class="stat"><div class="k">实际仓位</div><div class="v" id="r-pos">—</div></div>
-              <div class="stat"><div class="k">预计总净收益</div><div class="v" id="r-profit">—</div></div>
-            </div>
-            <div id="r-warn"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">反推：按目标收益需要多少把 <span class="r">想赚多少，需要多少把</span></div>
-            <div class="grid3">
-              <label class="field"><span class="lbl">目标净收益</span><span class="ipt sm"><input id="t-target" type="number" inputmode="decimal" step="any" min="0" placeholder="0"><i class="u">元</i></span></label>
-              <label class="field"><span class="lbl">单价</span><span class="ipt sm"><input id="t-price" type="number" inputmode="decimal" step="any" min="0" placeholder="0"><i class="u">元</i></span></label>
-              <label class="field"><span class="lbl">预期涨幅</span><span class="ipt sm"><input id="t-gain" type="number" inputmode="decimal" step="any" placeholder="0"><i class="u">%</i></span></label>
-            </div>
-            <div class="res">
-              <div class="stat hero"><div class="k">需要买</div><div class="v" id="g-qty">—</div></div>
-              <div class="stat"><div class="k">每把净赚</div><div class="v" id="g-perpiece">—</div></div>
-              <div class="stat"><div class="k">需要投入</div><div class="v" id="g-invest">—</div></div>
-              <div class="stat"><div class="k">占总资产仓位</div><div class="v" id="g-pos">—</div></div>
-            </div>
-            <div id="g-warn"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">涨幅情景表 <span class="r">跟随上面「单价 / 把数」</span></div>
-            <table class="tbl">
-              <thead><tr><th>涨幅</th><th>净收益</th><th>净收益率</th><th>最终总资产</th></tr></thead>
-              <tbody id="sc-body"></tbody>
-            </table>
-          </div>
-
-        </div>
+        <div class="page-title"><h1>设置</h1><span>行情 · 云同步 · 数据状态</span></div>
 
         <div class="cards" style="margin-top:12px">
 
@@ -3398,7 +3094,7 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
               <li><b>7 天 CD：</b>市场/交易买入的饰品 7 天内不能再卖出，资金被锁死，务必留够现金。</li>
               <li><b>不要满仓、不要借钱、不要配资：</b>CD 期内无法止损，杠杆会放大回撤。</li>
               <li><b>流动性：</b>日成交量低的饰品，出货会被滑点吃掉利润，甚至砸盘卖不掉。</li>
-              <li><b>计算器只是工具，不构成投资建议。</b></li>
+              <li><b>本页只做信息展示，不构成投资建议。</b></li>
             </ul>
             <p class="tagline">v3.0 · 多页签 · 数据只存在你自己的设备上 · 上传前加密 · 无账号</p>
           </div>
@@ -3428,8 +3124,6 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
   <div class="nav-in">
     <a href="#" data-page="market" class="on">
       <svg viewBox="0 0 24 24"><path d="M3 17.5 9.5 11l3.5 3.5L21 6"/><path d="M15 6h6v6"/></svg><span>大盘</span></a>
-    <a href="#" data-page="inv">
-      <svg viewBox="0 0 24 24"><path d="M4 8.6 12 4.2l8 4.4v6.8L12 19.8 4 15.4z"/><path d="M4 8.6 12 13l8-4.4M12 13v6.8"/></svg><span>库存</span></a>
     <a href="#" data-page="opp">
       <svg viewBox="0 0 24 24"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.4"/></svg><span>市场</span></a>
     <a href="#" data-page="sig">
@@ -3437,7 +3131,7 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
     <a href="#" data-page="tools">
       <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 1 0 5 5L21 21H3l9.7-9.7z"/><path d="M6 3.5 7.6 6 10 6.8 7.6 7.6 6 10 4.4 7.6 2 6.8 4.4 6z"/></svg><span>工具</span></a>
     <a href="#" data-page="me">
-      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>我的</span></a>
+      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>设置</span></a>
   </div>
 </nav>
 
@@ -4009,19 +3703,7 @@ function normalize(raw){
       if (raw[k][kk] !== undefined && raw[k][kk] !== null) out[k][kk] = raw[k][kk];
     });
   });
-  if (Array.isArray(raw.holdings)){
-    out.holdings = raw.holdings.filter(h => h && typeof h === 'object').slice(0, 100).map(h => ({
-      id: h.id || uid(),
-      name: String(h.name == null ? '' : h.name).slice(0, 80),
-      buy: h.buy == null ? '' : h.buy,
-      qty: h.qty == null ? '' : h.qty,
-      now: h.now == null ? '' : h.now,
-      gain: h.gain == null ? '' : h.gain,
-      vol: h.vol == null ? '' : h.vol,
-      date: h.date == null ? '' : h.date,
-      hash: h.hash == null ? '' : String(h.hash).slice(0, 120)   // 行情库里的 market_hash_name，用于自动填现价
-    }));
-  }
+  /* ★ 2026-12-12 隐私：个人库存不再从本机状态读回（旧 localStorage 里的 holdings 会被丢弃）。 */
   if (raw.sync && typeof raw.sync === 'object'){
     ['backend','url','key','code','deviceId','ghOwner','ghRepo','ghToken','ghBranch','ghSha',
      'lastSyncAt','lastLocalUpdatedAt','lastRemoteUpdatedAt'].forEach(k => {
@@ -4034,13 +3716,12 @@ function normalize(raw){
 /* 参与同步/导出的只有「数据」，连接配置永远留在本机，不上传不外带 */
 function dataOf(s){
   return { v: s.v, updatedAt: s.updatedAt, settings: s.settings, single: s.single,
-           revPos: s.revPos, revTarget: s.revTarget, holdings: s.holdings };
+           revPos: s.revPos, revTarget: s.revTarget };
 }
 function applyData(s, d){
   if (!d || typeof d !== 'object') return s;
   s.updatedAt = Calc.toNum(d.updatedAt);
   ['settings','single','revPos','revTarget'].forEach(k => { if (d[k] && typeof d[k] === 'object') s[k] = d[k]; });
-  if (Array.isArray(d.holdings)) s.holdings = d.holdings;
   return s;
 }
 
@@ -4200,6 +3881,7 @@ function holdHTML(h, i){
 }
 function renderHoldings(){
   const box = $('h-list');
+  if (!box) return;                 /* 2026-12-12：仓位台账已删除 */
   if (!state.holdings.length){
     box.innerHTML = '<div class="card"><div class="empty">' +
       '<div class="big2">还没有持仓</div>' +
@@ -4241,6 +3923,7 @@ function recalcSettings(){
 }
 
 function recalcSingle(){
+  if (!$('c-price')) return;        /* 2026-12-12：计算器已删除 */
   const p = P(), s = state.single;
   const r = Calc.single({ total: p.total, cost: p.cost, price: s.price, qty: s.qty, gain: s.gain });
 
@@ -4280,6 +3963,7 @@ function recalcSingle(){
 }
 
 function recalcRevPos(){
+  if (!$('r-qty')) return;          /* 2026-12-12：计算器已删除 */
   const p = P(), v = state.revPos;
   const r = Calc.byPosition({ total: p.total, cost: p.cost, price: v.price, pos: v.pos, gain: v.gain });
   setText('r-qty', r.qty + ' 把', r.qty > 0 ? 'pos' : 'warn');
@@ -4303,6 +3987,7 @@ function recalcRevPos(){
 }
 
 function recalcRevTarget(){
+  if (!$('g-qty')) return;          /* 2026-12-12：计算器已删除 */
   const p = P(), v = state.revTarget;
   const r = Calc.byTarget({ total: p.total, cost: p.cost, price: v.price, gain: v.gain, target: v.target });
   const over = r.position * 100 > p.maxTotal + 1e-9;
@@ -4326,6 +4011,7 @@ function recalcRevTarget(){
 }
 
 function recalcScenarios(){
+  if (!$('sc-body')) return;        /* 2026-12-12：情景表已删除 */
   const p = P(), s = state.single;
   const rows = Calc.scenarios({ total: p.total, cost: p.cost, price: s.price, qty: s.qty });
   $('sc-body').innerHTML = rows.map(function(x){
@@ -4338,6 +4024,7 @@ function recalcScenarios(){
 }
 
 function recalcHoldings(){
+  if (!$('h-list')) return;         /* 2026-12-12：仓位台账已删除 */
   const p = P();
   const res = Calc.portfolio(state.holdings, { total: p.total, cost: p.cost });
 
@@ -4441,7 +4128,7 @@ function renderStatus(){
   setText('st-updated', state.updatedAt ? fullTime(state.updatedAt) : '尚未修改');
   let bytes = 0;
   try { bytes = new Blob([JSON.stringify(state)]).size; } catch (e) { bytes = JSON.stringify(state).length; }
-  setText('st-size', (bytes / 1024).toFixed(1) + ' KB · ' + state.holdings.length + ' 个品种');
+  setText('st-size', (bytes / 1024).toFixed(1) + ' KB');
   setText('st-origin', location.origin === 'null' ? ('file:// （不受支持，建议用 https 打开）') : location.origin);
   setText('st-tip', Store.lsOK
     ? '每次输入都会自动保存，关掉浏览器再打开会自动恢复，不需要任何按钮。'
@@ -4587,11 +4274,10 @@ function resetAll(){
    ===================================================================== */
 const PAGES = [
   { id: 'market', title: '大盘', sub: '饰品指数 · 市场宽度 · 今日结论' },
-  { id: 'inv',    title: '库存', sub: '真实持仓 · 逐项建议 · 仓位台账' },
   { id: 'opp',    title: '市场', sub: '可入场机会 · 操作方案与预期收益' },
   { id: 'sig',    title: '信号', sub: '吸筹 · 大户 · 跨平台价差 · 箱子 ROI' },
-  { id: 'tools',  title: '工具', sub: '策略验证 · 组合风控 · 持仓体检 · 断层率信号' },
-  { id: 'me',     title: '我的', sub: '计算器 · 设置 · 云同步' }
+  { id: 'tools',  title: '工具', sub: '策略验证 · 断层率信号 · 查任意一件' },
+  { id: 'me',     title: '设置', sub: '行情 · 云同步 · 数据状态' }
 ];
 function pageMeta(id){
   for (let i = 0; i < PAGES.length; i++) if (PAGES[i].id === id) return PAGES[i];
@@ -4622,8 +4308,6 @@ function showPage(id){
 /* ★ 2026-11-03「系统在学什么」：learning-report.json 只有几 KB，和今日异常同一批下。
    它不参与首屏任何数字，拿不到只空这一块。 */
   if (pid === 'market'){ ensureBuild(); ensureAnomalies(); ensurePreRally(); ensureLearning(); }
-  /* ★ 持仓退出看板：只有切到「库存」页才下 exit-board.json（184 KB），不拖首屏 */
-  if (pid === 'inv'){ ensureExitBoard(); }
   /* ★ 2026-10-21 台账 B3：切到「工具」页才下 cs2-news-watch.json（几 KB），首屏不拉 */
   if (pid === 'tools'){ ensureNewsWatch(); }
   /* ★ M15：工具页「段集口径」卡用已加载的 prcData.segmentCaliber 重画一次（不发新请求） */
@@ -4639,7 +4323,6 @@ function ensureSellAlerts(){
 function loadSellAlertsIfOpen(){
   const tab = (state && state.settings && state.settings.tab) || 'market';
   if (tab === 'sig'){ ensureSellAlerts(); ensureWatchlist(); ensureStageBoard(); ensureRallyBatches(); }
-  if (tab === 'inv'){ ensureExitBoard(); }
 }
 function setPage(id, save){
   const pid = pageMeta(id).id;
@@ -4878,6 +4561,8 @@ async function ensureMarket(opt){
      · 拿不到现价的那几件按台账价计入，并在口径对照里写明覆盖了几件（不静默混算） */
 let pfData = null;
 async function loadPortfolio(){
+  /* ★ 2026-12-12 隐私：库存页已删除，portfolio.json 已下线。这里直接返回，绝不发请求。 */
+  if (!$('pf-card')) return;
   try {
     const r = await fetch('./portfolio.json?_=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -5001,7 +4686,7 @@ function renderPortfolio(){
       ? ('　·　表中「现价」= 现价口径（' + esc(mdhmOf(pfData.pricesAsOf) || '—') +
          '，悠悠卖一 > BUFF 卖一 > Steam 卖一）')
       : ('　·　⚠️ 现价没取到，表中「现价」就是台账价（' + esc(mdhmOf(pfData.ledgerPriceAsOf) || '—') + '）'));
-  renderPortfolioLive();
+  
 }
 /* 台账时间 vs 价格时间：两个时间都写清楚，别让人以为台账价是刚取的。
    ⚠️ 必须能被 renderPortfolioLive 重复调用：实时价是后到的（60 秒一次），
@@ -5030,6 +4715,7 @@ function renderPortfolioTimes(){
    乐观——那正是这次要修的坑（用户看到的亏损比实际小）。所以覆盖不全时不做任何推算，
    只如实转述后端已经算好的现价口径（它拿不到价的件按台账价计入，并已写明覆盖几件）。 */
 function renderPortfolioLive(){
+  if (!$('pf-card')) return;        /* 2026-12-12：库存页已删除 */
   renderPortfolioTimes();                     /* 实时价一到就刷新卡片上的两个时间 */
   const el = $('pf-live'); if (!el || !pfData) return;
   const top = Array.isArray(pfData.top) ? pfData.top : [];
@@ -6069,8 +5755,7 @@ function renderCapitalFlow(){
   nums.innerHTML =
     '<div class="cf-num"><div class="k">在售净收缩（代理额）</div><div class="v cf-up">' + cfMoney(s.inflowTotal) + '</div><div class="s">' + n2(s.inflowN) + ' 品 · amount > 0 · 不是成交额</div></div>' +
     '<div class="cf-num"><div class="k">在售净扩张（代理额）</div><div class="v cf-down">' + cfMoney(s.outflowTotal) + '</div><div class="s">' + n2(s.outflowN) + ' 品 · amount < 0 · 不是成交额</div></div>' +
-    '<div class="cf-num"><div class="k">代理净额</div><div class="v">' + cfMoney(s.netFlow) + '</div><div class="s">净收缩 + 净扩张；正 = 卖盘净减少</div></div>' +
-    '<div class="cf-num"><div class="k">六象限覆盖</div><div class="v">' + n2(c.sixTotal) + ' <span class="cf-dim">/ ' + n2(c.pool) + '</span></div><div class="s">' + n2(c.flatN) + ' 品 |ΔN| &lt; 3% 记「在售平稳」，不归入六象限</div></div>';
+    '<div class="cf-num"><div class="k">代理净额</div><div class="v">' + cfMoney(s.netFlow) + '</div><div class="s">净收缩 + 净扩张；正 = 卖盘净减少</div></div>';
   /* ② 六象限 */
   if (quad){
     const six = ['down_up', 'down_flat', 'down_down', 'up_down', 'up_up', 'up_flat'];
@@ -6421,7 +6106,6 @@ function initMarket(){
     if (it && it.dataset.name) applyPick(it.dataset.name);
   });
   renderMarketStatus();
-  initPortfolio();
 
   /* 打开 App 不拉 market.json（3.5 MB / 22240 件，只有「选择品种」搜索和「刷新全部现价」用得上）。
      真正需要时自动下载一次 —— 见 openPicker / refreshAllPrices。
@@ -6474,11 +6158,11 @@ async function loadAnalysis(){
   analysisState = analysisData ? 'ok' : 'fail';
   analysisAt = Date.now();
   rebuildLiveIndexes();                 /* analysis 里的 name↔hash 是实时价兜底匹配的关键 */
-  renderVerdict(); renderAnalysisHoldings(); renderLongTerm(); renderShortTerm();
-  renderOpportunities(); renderDataTime();
-  renderPortfolioLive();                /* 台账卡的「实时价时间」也要跟着更新 */
-  /* 本次新增区块：执行时机 / 出租评估 / 控盘测算 / 出租 vs 卖出 */
-  renderExecutionTiming(); renderLeaseEval(); renderControlFeasibility(); renderRentVsSell();
+  renderVerdict(); renderLongTerm(); renderShortTerm();
+  renderDataTime();
+                  /* 台账卡的「实时价时间」也要跟着更新 */
+  /* 控盘测算（信号页，市场侧算术，不是个人数据） */
+  renderControlFeasibility(); renderRentVsSell();
 }
 
 /* =====================================================================
@@ -7016,14 +6700,13 @@ function renderSellAlerts(){
   setText('sa-time', (saData.updatedAtText || '—') + (saData.livePriceUsed ? '（实时价 ' + n2(saData.livePriceUsed) + ' 个）' : ''));
 
   const nHit = (S.holdingsHit || 0) + (S.watchHit || 0);
-  setText('sa-meta', '扫描 ' + n2(saData.scanned) + ' 个标的最新一天 · 持仓 ' + n2(S.holdings) + ' 件 + 关注/断层率名单 ' + n2((S.watchlist || 0) + (S.washout40 || 0))
+  setText('sa-meta', '扫描 ' + n2(saData.scanned) + ' 个标的最新一天 · 关注/断层率名单 ' + n2((S.watchlist || 0) + (S.washout40 || 0))
     + ' 个 · ' + (saData.livePriceUsed ? ('价格已叠加 3 分钟级实时价（' + n2(saData.livePriceUsed) + ' 个）') : '纯日线口径（未叠加实时价）'));
 
   const sum = $('sa-sum');
   if (sum){
     const totalHit = Object.keys(saData.counts || {}).reduce(function(a, k){ return a + (saData.counts[k] || 0); }, 0);
     sum.innerHTML =
-      '<div class="sa-num"><div class="k">持仓命中</div><div class="v ' + ((S.holdingsHit || 0) > 0 ? 'sa-hot' : 'sa-zero') + '">' + n2(S.holdingsHit || 0) + ' / ' + n2(S.holdings || 0) + '</div></div>' +
       '<div class="sa-num"><div class="k">关注/断层率命中</div><div class="v ' + ((S.watchHit || 0) > 0 ? 'sa-hot' : 'sa-zero') + '">' + n2(S.watchHit || 0) + '</div></div>' +
       '<div class="sa-num"><div class="k">全池命中</div><div class="v">' + n2(totalHit) + '</div></div>' +
       Object.keys(saData.counts || {}).map(function(id){
@@ -7048,49 +6731,6 @@ function renderSellAlerts(){
     + (V.exitNote ? ('　' + esc(V.exitNote) + '。') : '') + '</em></span></div>';
   /* 整块口径必须说清「不是全部类型都完整通过」—— 否则就是把部分通过的当有效信号展示 */
   if (V.statusNote) h += '<p class="sa-note">' + tMd(V.statusNote) + '</p>';
-
-  /* ① 持仓逐件判定 */
-  const hs = arrOf(saData.holdings);
-  const hitH = hs.filter(function(x){ return x.typeId; });
-  const missH = hs.filter(function(x){ return !x.typeId; });
-  h += '<div class="sa-sec">① 你的持仓 · 逐件判定（' + n2(hs.length) + ' 件）</div>';
-  if (!hs.length){
-    h += '<p class="sa-note">读不到 data/my-portfolio-app.json 的持仓，本区块跳过持仓判定。</p>';
-  } else if (!hitH.length){
-    h += '<div class="sa-verdict sa-off"><i>—</i><span>当前 0 件持仓命中卖出信号'
-      + '<em>这是「今天没有触发减仓纪律」，不是「持仓安全」——价格风险请看「工具 → 组合风控」。覆盖情况：'
-      + n2(missH.filter(function(x){ return x.covered; }).length) + ' 件已判定未命中，'
-      + n2(missH.filter(function(x){ return !x.covered; }).length) + ' 件本地没有日线序列（无法判定，已如实列出）。</em></span></div>';
-  } else {
-    h += '<div class="sa-verdict sa-warn"><i>⚠️</i><span>' + n2(hitH.length) + ' 件持仓命中卖出信号 —— 按下面的机械纪律减仓'
-      + '<em>数字来自三个类型的历史统计（样本外检验通过），不是预测。个体仍可能上涨，纪律的作用是「不把浮盈坐回去」。</em></span></div>';
-  }
-  hitH.forEach(function(x){
-    const lv2 = (x.batches != null && x.batches >= 1) ? ' sa-lv2' : '';
-    h += '<div class="sa-item' + lv2 + '"><div class="sa-h">' + esc(x.name) + ' <span class="sa-badge sa-b-hit">' + esc(x.typeLabel || '命中') + '</span>'
-      + (isNum(x.num) ? '<span class="sa-badge">持 ' + n2(x.num) + ' 件</span>' : '')
-      + (isNum(x.gainVsCost) ? '<span class="sa-badge ' + (x.gainVsCost > 0 ? 'sa-b-ok' : '') + '">浮盈 ' + saPct(x.gainVsCost) + '</span>' : '<span class="sa-badge">缺成本价</span>') + '</div>';
-    h += '<div class="sa-act"><b>推荐动作：</b>' + esc(x.action || '—') + '</div>';
-    if (x.exitStat) h += '<div class="sa-stat">' + esc(x.exitStat) + '</div>';
-    if (isNum(x.targetSell) || isNum(x.stopLoss)){
-      h += '<div class="sa-plan">参考价位（来自 analysis.json 的组合风控）：'
-        + (isNum(x.targetSell) ? '止盈挂单 ¥' + fmtNum(x.targetSell, 2) + '　' : '')
-        + (isNum(x.stopLoss) ? '止损 ¥' + fmtNum(x.stopLoss, 2) : '') + '</div>';
-    }
-    if (x.riskAction) h += '<div class="sa-plan">portfolio-risk.json 的减仓方案：' + esc(String(x.riskAction).slice(0, 220)) + '</div>';
-    h += '</div>';
-  });
-  if (missH.length){
-    h += '<div class="sa-scroll" style="margin-top:9px"><table class="sa-tbl"><colgroup><col style="width:50%"><col style="width:26%"><col style="width:24%"></colgroup>'
-      + '<thead><tr><th>未命中的持仓</th><th>价格 30 日</th><th>在售 30 日</th></tr></thead><tbody>';
-    missH.forEach(function(x){
-      const f = x.feats;
-      h += '<tr><td>' + esc(x.name) + (x.covered ? '' : '<em>本地没有该品日线序列 → 无法判定</em>') + '</td>'
-        + '<td class="' + saCls(f && f.pc30) + '">' + (f ? saPct(f.pc30) : '—') + '</td>'
-        + '<td class="' + saCls(f && f.nc30) + '">' + (f ? saPct(f.nc30) : '—') + '</td></tr>';
-    });
-    h += '</tbody></table></div>';
-  }
 
   /* ② 关注品 + 断层率 40 名单 */
   const ws = arrOf(saData.watchlist);
@@ -7137,7 +6777,7 @@ function renderSellAlerts(){
   });
 
   /* ④ 覆盖不足：如实说，不假装全判过 */
-  const notCoveredAll = hs.filter(function(x){ return !x.covered; }).concat(ws.filter(function(x){ return !x.covered; }));
+  const notCoveredAll = ws.filter(function(x){ return !x.covered; });
   /* 同一个品可能同时在「持仓」和「关注名单」里 → 按名字去重，别让用户以为有两个品 */
   const seenName = {}, notCovered = [];
   notCoveredAll.forEach(function(x){ const k = String(x.name || ''); if (seenName[k]) return; seenName[k] = 1; notCovered.push(x); });
@@ -7465,7 +7105,9 @@ function bldVerdictsHTML(d){
       + ' · treated ' + (p.nTreatedCells == null ? '—' : p.nTreatedCells) + ' 个单元'
       + '<br>口径：' + esc(p.definition || '') + '</div></div>';
   }
+  const BLD_FALSIFIED = ['B', 'C', 'D'];   /* 2026-12-12：BUILD_B/C/D 已证伪，页面不再列出 */
   for (const e of arrOf(d.excludedTypes)){
+    if (BLD_FALSIFIED.indexOf(String(e.type || '')) >= 0) continue;
     h += '<div class="bld-v drop"><div class="bld-vt">❌ 已排除：' + esc(e.label || e.type) + '</div>'
       + '<div class="bld-vd">' + esc(e.reason || '未通过门槛')
       + '<br>ret60 DiD ' + bldPP(e.did60) + '（p=' + esc(String(e.p60)) + '）· ret120 DiD ' + bldPP(e.did120)
@@ -7643,7 +7285,9 @@ function renderLearning(){
   }
   const d = lrnData;
   if (t) t.textContent = d.lastUpdate || d.atText || '—';
-  const sigs = arrOf(d.signals).slice().sort(function(a, b){ return b.share - a.share; });
+  /* ★ 2026-12-12：S3 求购塌陷 / S5 价格不动 / S6 库存周转停滞 已被证伪（strategy-library.json），
+     不再出现在页面的权重条里；只展示通过检验的 S1 / S2 / S4。 */
+  const sigs = arrOf(d.signals).filter(function(s){ return /^S[124]\s/.test(String(s.key || '')); }).slice().sort(function(a, b){ return b.share - a.share; });
   const auc = d.auc || {};
   const sm = d.samples || {};
   const rol = !!auc.rollback;
@@ -7699,7 +7343,7 @@ function renderLearning(){
 
   /* ⑧ 展开：候选模型 / 口径 / 数据链 */
   h += '<details class="lrn-detail"><summary>学习是怎么做的 / 四个候选模型谁赢了 / 为什么不是「AI 预测」</summary><div class="lrn-dump">'
-    + esc('① 特征快照：' + (sm.snapshots == null ? '—' : sm.snapshots) + ' 天 × 全池品，字段 = 六个 0~1 触发强度 + 价格位置 + 在售/求购 + 当时判定\n'
+    + esc('① 特征快照：' + (sm.snapshots == null ? '—' : sm.snapshots) + ' 天 × 全池品，字段 = 各信号 0~1 触发强度 + 价格位置 + 在售/求购 + 当时判定\n'
       + '② 事后标签（' + (auc.horizon || '—') + ' 日）：真死 = 之后跌幅 >20% 且最大反弹 <10%；反弹 = 之后涨幅 >20%；横盘 = 其余；待定 = 数据还不够\n'
       + '③ 权重：' + (d.model || '') + '\n'
       + '④ 评分：score = Σ(权重 × 触发强度)，阈值由 ROC 最佳点定；分数只用于排序，不替用户决定买卖\n'
@@ -9352,27 +8996,6 @@ function renderWatchlist(){
   h += others.length ? others.map(wlItemHTML).join('')
     : '<p class="wl-note">这一档今天没有列出的品（或都被你隐藏了）。全清单 1,073 个品的阶段见下面的「全部标的」。</p>';
 
-  /* ④ 持仓 44 件 */
-  const hold = arrOf(wlData.holdings);
-  h += '<div class="wl-sec">④ 我的持仓逐件判定（' + n2(hold.length) + ' 件）</div>';
-  if (!hold.length){
-    h += '<p class="wl-note">watchlist-status.json 里没有持仓记录（数据源是 sell-alerts.json，先跑 node cs-quant/sell_alert.cjs）。</p>';
-  } else {
-    h += '<div class="wl-scroll"><table class="wl-tbl"><colgroup><col style="width:40%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup>' +
-      '<thead><tr><th>品名</th><th>阶段</th><th>卖出信号</th><th>浮动盈亏</th></tr></thead><tbody>';
-    hold.forEach(function(x){
-      h += '<tr><td>' + esc(x.name || '—') +
-        /* ★ 2026-10-18：持仓行也标「出口锁死」+ 剩余空间（用户明确要求库存表里能直接看到） */
-        wlLockBadge(x.exitLocked, x.exitNote) + wlRoomBadge(x.room) + wlTypeBadge(x.stockType) +
-        '<em>gid ' + n2(x.gid) + (x.inWatchlist ? ' · 在监控清单内' : ' · 不在 1,073 名单里（判据没在它上面标定过）') + '</em></td>' +
-        '<td><span class="wl-badge ' + wlStageCls(x.stage) + '">' + esc(x.stage || '—') + '</span></td>' +
-        '<td class="' + (x.sellSignal ? 'wl-neg' : 'wl-pos') + '">' + (x.sellSignal ? esc(x.sellSignalType || '命中') : '未命中') + '</td>' +
-        '<td class="' + (isNum(x.gainVsCost) ? (x.gainVsCost > 0 ? 'wl-pos' : 'wl-neg') : '') + '">' +
-        (isNum(x.gainVsCost) ? wlP1(x.gainVsCost) : '—') + '</td></tr>';
-    });
-    h += '</tbody></table></div>';
-  }
-
   /* ⑤ 全部 1,073 个：搜索 + 阶段筛选 + 用户手动增删（localStorage 新 key） */
   const idxAll = arrOf(wlData.index);
   const myAdded = wlLocal.added;
@@ -10231,16 +9854,16 @@ async function refreshAnalysisIfDue(){
   analysisFetching = true;
   try {
     const j = await fetchJSON('./analysis.json');
-    if (!j || !Array.isArray(j.holdings)) return false;
+    if (!j) return false;
     const same = analysisData && analysisData.updatedAtText === j.updatedAtText &&
-      analysisData.pricesAsOf === j.pricesAsOf && (analysisData.holdings || []).length === j.holdings.length;
+      analysisData.pricesAsOf === j.pricesAsOf;
     analysisAt = Date.now();
     if (same) return false;
     analysisData = j; analysisState = 'ok';
     rebuildLiveIndexes();
-    renderVerdict(); renderAnalysisHoldings(); renderLongTerm(); renderShortTerm();
-    renderOpportunities(); renderExecutionTiming(); renderLeaseEval();
-    renderControlFeasibility(); renderRentVsSell(); renderDataTime(); renderPortfolioLive();
+    renderVerdict(); renderLongTerm(); renderShortTerm();
+    renderLeaseEval();
+    renderControlFeasibility(); renderDataTime(); 
     return true;
   } catch (e) { return false; } finally { analysisFetching = false; }
 }
@@ -11445,8 +11068,8 @@ function applyLive(j, mode){
   rebuildLiveIndexes();
   applyLiveToMarket();
   renderLiveBadge(); renderDataTime(); renderSpread();
-  renderPortfolioLive();
-  renderAnalysisHoldings(); renderLongTerm(); renderShortTerm(); renderOpportunities();
+  
+  renderLongTerm(); renderShortTerm(); renderOpportunities();
   /* ④ 主动提示：数据冻结了就说出来，不等用户自己盯时间戳（每次打开只提示一次） */
   const nowFrozen = !!(liveData && liveData.stale === true);
   if (nowFrozen && !wasFrozen && !liveStaleBannerShown){
@@ -11512,7 +11135,6 @@ function renderLiveNote(){
   const ov = applyLiveToMarket();
   const a = analysisData || {};
   const frozen = liveData && liveData.stale === true;
-  const patched = (a.holdingsPatched != null) ? Calc.toNum(a.holdingsPatched) : null;
   el.innerHTML = '实时价：<b>' + (liveMode === 'local' ? '本机 /api/live（csqaq 直连代理，服务端缓存 60 秒）' : '云端 live.json（定时脚本快照）') + '</b>' +
     (frozen ? ('　<span class="fz">⚠️ ' + esc(liveStaleText()) + '</span>') : '') +
     '　价格时间 <b>' + esc((liveData && liveData.updatedAtText) || '—') + '</b>' +
@@ -11520,11 +11142,9 @@ function renderLiveNote(){
     '　关注品种 <b>' + items + '</b>' +
     (liveMode === 'local' ? '' : ('　来源 ' + esc((liveData && liveData.source) || '—'))) +
     (frozen ? ('<br>冻结原因：<b>' + esc(liveStaleReason()) + '</b>') : '') +
-    '<br><b>结论时间 ' + esc(analysisAsOfText() || '—') + '</b>（完整分析 09:00 / 15:00 / 21:00 跑，action · reason · plan · 目标价 · 止损都属于它，一天只变 3 次）' +
-    (patched != null ? ('；<b>价格时间 ' + esc(priceAsOfText() || '—') + '</b>（fast_refresh.cjs 每 3 分钟轻刷，本次已更新 ' + patched + '/' + ((a.holdings || []).length || 0) + ' 件的现价 / 市值 / 盈亏）') : '') +
-    '<br>已覆盖行情文件 <b>' + ov + '</b> 件；命中持仓 <b>' + liveCount(a.holdings, function(x){ return null; }) + '</b> 个、' +
-    '长期方案 <b>' + liveCount((a.longTerm || {}).plans, function(x){ return x.hash; }) + '</b> 个、' +
-    '条件单机会 <b>' + liveCount(a.opportunities, function(x){ return x.hash; }) + '</b> 个（卡片上带「价格 HH:MM」标签的数字就是按那一刻的价算的）。' +
+    '<br><b>结论时间 ' + esc(analysisAsOfText() || '—') + '</b>（完整分析 09:00 / 15:00 / 21:00 跑，市场判定 · 长期方案都属于它，一天只变 3 次）' +
+    '<br>已覆盖行情文件 <b>' + ov + '</b> 件；' +
+    '长期方案 <b>' + liveCount((a.longTerm || {}).plans, function(x){ return x.hash; }) + '</b> 个（卡片上带「价格 HH:MM」标签的数字就是按那一刻的价算的）。' +
     /* ★ 2026-10-20：把「唯一价格源」的状态也摊在这里 —— 面板上的价格全来自它 */
     '<br><b>唯一价格源 price-live.json</b>：' + (PLIVE.data
       ? ('<b>' + n2(PLIVE.data.n) + '</b> 个 gid · 取价时间 <b>' + esc(PLIVE.loadedAtText || '—') + '</b>' +
@@ -12167,7 +11787,10 @@ async function init(){
     showBanner('⚠️ 这个浏览器不允许保存数据（无痕模式或 file:// 打开）。请用 https:// 网址打开，并先导出备份。');
   }
 
-  /* 持仓区事件（委托，避免重建丢焦点） */
+  /* 持仓区事件（委托，避免重建丢焦点）
+     ★ 2026-12-12 隐私：库存页已删除，真实页面没有 #h-list / #h-add。
+     这里只在节点存在时绑定（测试桩/旧缓存页面才有）。 */
+  if ($('h-list') && $('h-add')){
   $('h-list').addEventListener('input', function(e){
     const row = e.target.closest('.hold'); if (!row) return;
     const i = Number(row.dataset.i);
@@ -12200,6 +11823,7 @@ async function init(){
   });
 
   $('h-add').addEventListener('click', function(){ addHolding(true); });
+  }
   $('btn-export-json').addEventListener('click', exportJSON);
   $('btn-export-csv').addEventListener('click', exportCSV);
   $('btn-import').addEventListener('click', function(){ $('file-import').click(); });
