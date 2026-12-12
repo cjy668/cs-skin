@@ -63,8 +63,12 @@
      ★ v33（2026-11-22）：首页新增第一张卡「正在建的」（#sec-build / .bld-*），
      数据源 building-list.json 是日更的判定结果（哪些品正在被已通过验证的判据选中）；
      老客户端的 index.html 没有 #sec-build / .bld-* 节点，配新 CSS 会错位，
-     且列表本身日更，缓存住就会拿昨天的名单做今天的决定 → 必须整套换掉 → v32 → v33。 */
-const CACHE = 'cs-skin-app-v34';
+     且列表本身日更，缓存住就会拿昨天的名单做今天的决定 → 必须整套换掉 → v32 → v33。
+     ★ v35（2026-12-12）：首页新增「大户动向」卡（#sec-whale / .wh-*）：csqaq 公开大户收货动向
+     + 5 个 WATCH_GIDS 逐笔动态 + 历史验证（DiD/p）。老客户端的 index.html 没有 #sec-whale
+     节点，配新 CSS 会错位；且收货动向本身是小时级数据，缓存住就是「拿着昨天的动向做今天的决定」
+     → 必须整套换掉 → v34 → v35。 */
+const CACHE = 'cs-skin-app-v35';
 const ASSETS = [
   './',
   './index.html',
@@ -150,7 +154,12 @@ const ASSETS = [
       写死的生成时刻旧价造成的（同一个品在 7 个 JSON 里有 7 个价）。
       **必须进 NET_FIRST**：它进了「缓存优先」分支就等于价格永远停在第一次打开时 ——
       那正是这次事故的同一种失败（数据是旧价、用户不知道）。CACHE v21 → v22。 */
-const NET_FIRST = /\.html?(\?|$)|\/api\/|live\.json|price-live\.json|analysis\.json|signals\.json|portfolio\.json|market-pulse\.json|tools\.json|inspect-data\.json|inspect-engine\.js|health\.json|pattern-types\.json|_types-detail\.json|_types-live\.json|sell-alerts\.json|watchlist-status\.json|dealer-stage-board\.json|rally-batches\.json|exit-board\.json|pre-rally-candidates\.json|daily-anomalies\.json|dead-items\.json|learning-report\.json|item-diagnosis\.json|supply-dead\.json|signal-weights\.json|watch-list\.json|replenish-points\.json|crash-buy\.json|crash-buy-demo\.json|crashdemo-\d+\.json|data-freshness\.json|bars-freshness\.json|mani-atlas\.json|mani-shard-\d+\.json|mani-svg\/|cs2-news-watch\.json|trader-signals\.json|capital-flow\.json|rotation-plan\.json|building-list\.json/i;
+const NET_FIRST = /\.html?(\?|$)|\/api\/|live\.json|price-live\.json|analysis\.json|signals\.json|portfolio\.json|market-pulse\.json|tools\.json|inspect-data\.json|inspect-engine\.js|health\.json|pattern-types\.json|_types-detail\.json|_types-live\.json|sell-alerts\.json|watchlist-status\.json|dealer-stage-board\.json|rally-batches\.json|exit-board\.json|pre-rally-candidates\.json|daily-anomalies\.json|dead-items\.json|learning-report\.json|item-diagnosis\.json|supply-dead\.json|signal-weights\.json|watch-list\.json|replenish-points\.json|crash-buy\.json|crash-buy-demo\.json|crashdemo-\d+\.json|data-freshness\.json|bars-freshness\.json|mani-atlas\.json|mani-shard-\d+\.json|mani-svg\/|cs2-news-watch\.json|trader-signals\.json|capital-flow\.json|rotation-plan\.json|building-list\.json|whale-board\.json|whale-validation\.json/i;
+
+/* ★ 2026-12-12（大户动向）：whale-board.json / whale-validation.json 进 NET_FIRST。
+   为什么必须：这张卡讲的是「今天这些大户在收什么」，一份缓存里的旧榜单
+   会让用户拿着昨天的收货动向做今天的决定 —— 和 trading 清单是同一个坑。
+   体积小（~30 KB / ~8 KB），且只在首页初始化时拉一次。（缓存版本见下方 v35 说明。） */
 
 self.addEventListener('install', e => {
   e.waitUntil(
