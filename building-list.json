@@ -1,7 +1,7 @@
 {
  "v": 1,
- "at": 1797046524287,
- "atText": "2026-12-12 11:35:24",
+ "at": 1797063077063,
+ "atText": "2026-12-12 16:11:17",
  "refDate": "2026-12-10",
  "script": "cs-quant/building_list.cjs",
  "purpose": "「正在建的」统一列表：只收通过历史验证的类型（|DiD| ≥ 5pp 且 p ≤ 0.05 且方向为正）；没通过的如实排除并写明原因。",
@@ -17,7 +17,7 @@
    "definition": "A60：在售 60 日中位比前 60 日 ≥ +20%，价格 60 日 < +20%，且已从 60 日高回落 5~25%；A7：在售 7 日 ≥ +20% 且价格 7 日 < +20%",
    "did60": 0.0565,
    "p60": 0.005,
-   "did120": 0.1086,
+   "did120": 0.1087,
    "p120": 0.005,
    "treatedRate120": 0.2262,
    "controlRate120": 0.2157,
@@ -46,14 +46,14 @@
    },
    "nCombos": 48,
    "nCombosPass": 21,
-   "currentFired": 4
+   "currentFired": 3
   },
   {
    "type": "C",
    "label": "C 型 · 挂货未成交（在售上升 + 价格不动）",
    "reason": "中心组合 ret60 DiD -0.0pp（p=0.995）未过门槛 |DiD| ≥ 5pp 且 p ≤ 0.05：不显著",
    "did60": -0.0002,
-   "did120": 0.0083,
+   "did120": 0.0082,
    "p60": 0.995,
    "direction": "negative",
    "primaryParams": {
@@ -63,7 +63,7 @@
    },
    "nCombos": 12,
    "nCombosPass": 1,
-   "currentFired": 12
+   "currentFired": 13
   }
  ],
  "validationSource": "data/building-signals.json",
@@ -348,6 +348,90 @@
    "rank": 3
   },
   {
+   "gid": 13673,
+   "name": "M4A4 | 红色 DDPAT (崭新出厂)",
+   "caseName": "2021 炙热沙城 II 收藏品",
+   "tier": "large",
+   "price": 614,
+   "kinds": [
+    "A"
+   ],
+   "variants": [
+    "A60"
+   ],
+   "variant": "A60",
+   "dN7": 0.0584,
+   "dP7": 0.1063,
+   "listedNow": 290,
+   "buyNow": 57,
+   "listedSurge": 0.4822,
+   "priceChg60": -0.1703,
+   "listedDropFromHigh": -0.1445,
+   "concDecline": 0,
+   "buy7Chg": 0.2549,
+   "stage": "calm",
+   "stageName": "平静",
+   "deadVerdict": "alive",
+   "stockType": "中间型",
+   "distribute": "low",
+   "roomGainMed": 1.3957,
+   "roomPairs": 2,
+   "dying": false,
+   "score": 83.35,
+   "scoreParts": {
+    "strength": 0.8822,
+    "liquidity": 0.8874,
+    "room": 0.6979,
+    "dyingPenalty": 1
+   },
+   "verdict": "在售 60 日建仓 · 价格未涨",
+   "why": "在售 60 日中位比前 60 日 +48.2%（价格 60 日 -17.0%，在售距 60 日高 -14.5%） → 挂单接货形态（A60 口径（60 日中位）），历史同类之后 120 日翻倍率 22.6% vs 对照 21.6%（DiD60 +5.7pp，p=0.005；DiD120 +10.9pp，p=0.005）",
+   "history": {
+    "n": 26,
+    "events": [
+     {
+      "date": "2026-07-25",
+      "variant": "A60",
+      "ret120": -0.0982,
+      "max120": 0.9954,
+      "dN7": -0.0833,
+      "listedSurge": 1.0863
+     },
+     {
+      "date": "2026-07-20",
+      "variant": "A60",
+      "ret120": 0.2917,
+      "max120": 1.3853,
+      "dN7": -0.0186,
+      "listedSurge": 0.9855
+     },
+     {
+      "date": "2026-07-05",
+      "variant": "A60",
+      "ret120": 0.4644,
+      "max120": 1.2437,
+      "dN7": 0.1324,
+      "listedSurge": 0.5152
+     }
+    ],
+    "ret120Med": 0.2936,
+    "max120Med": 0.9296,
+    "doubleRate": 0.3846,
+    "note": "该品自己历史上命中同一口径、且之后满 120 日的例子（每 5 个自然日采一个观察点，最多列 3 条）"
+   },
+   "活迹象": [
+    "在售 60 日中位比前段 +48.2%",
+    "在售距 60 日高 -14.5%",
+    "在售 7 日 +5.8%",
+    "价格 7 日 +10.6%，60 日 -17.0%",
+    "求购 7 日 +25.5%（64.0 单）",
+    "阶段：平静"
+   ],
+   "asOf": "2026-12-10",
+   "staleDays": 0,
+   "rank": 4
+  },
+  {
    "gid": 472,
    "name": "CZ75 | 聚合物 (崭新出厂)",
    "caseName": "手套武器箱",
@@ -430,90 +514,6 @@
    ],
    "asOf": "2026-12-10",
    "staleDays": 0,
-   "rank": 4
-  },
-  {
-   "gid": 13673,
-   "name": "M4A4 | 红色 DDPAT (崭新出厂)",
-   "caseName": "2021 炙热沙城 II 收藏品",
-   "tier": "large",
-   "price": 613,
-   "kinds": [
-    "A"
-   ],
-   "variants": [
-    "A60"
-   ],
-   "variant": "A60",
-   "dN7": 0.1048,
-   "dP7": 0.0792,
-   "listedNow": 274,
-   "buyNow": 56.5,
-   "listedSurge": 0.4556,
-   "priceChg60": -0.246,
-   "listedDropFromHigh": -0.1917,
-   "concDecline": 0,
-   "buy7Chg": 0.0943,
-   "stage": "decline",
-   "stageName": "回落",
-   "deadVerdict": "alive",
-   "stockType": "中间型",
-   "distribute": "low",
-   "roomGainMed": 1.3957,
-   "roomPairs": 2,
-   "dying": false,
-   "score": 82.06,
-   "scoreParts": {
-    "strength": 0.8556,
-    "liquidity": 0.8822,
-    "room": 0.6979,
-    "dyingPenalty": 1
-   },
-   "verdict": "在售 60 日建仓 · 价格未涨",
-   "why": "在售 60 日中位比前 60 日 +45.6%（价格 60 日 -24.6%，在售距 60 日高 -19.2%） → 挂单接货形态（A60 口径（60 日中位）），历史同类之后 120 日翻倍率 22.6% vs 对照 21.6%（DiD60 +5.7pp，p=0.005；DiD120 +10.9pp，p=0.005）",
-   "history": {
-    "n": 26,
-    "events": [
-     {
-      "date": "2026-07-25",
-      "variant": "A60",
-      "ret120": -0.0982,
-      "max120": 0.9954,
-      "dN7": -0.0833,
-      "listedSurge": 1.0863
-     },
-     {
-      "date": "2026-07-20",
-      "variant": "A60",
-      "ret120": 0.2917,
-      "max120": 1.3853,
-      "dN7": -0.0186,
-      "listedSurge": 0.9855
-     },
-     {
-      "date": "2026-07-05",
-      "variant": "A60",
-      "ret120": 0.4644,
-      "max120": 1.2437,
-      "dN7": 0.1324,
-      "listedSurge": 0.5152
-     }
-    ],
-    "ret120Med": 0.2936,
-    "max120Med": 0.9296,
-    "doubleRate": 0.3846,
-    "note": "该品自己历史上命中同一口径、且之后满 120 日的例子（每 5 个自然日采一个观察点，最多列 3 条）"
-   },
-   "活迹象": [
-    "在售 60 日中位比前段 +45.6%",
-    "在售距 60 日高 -19.2%",
-    "在售 7 日 +10.5%",
-    "价格 7 日 +7.9%，60 日 -24.6%",
-    "求购 7 日 +9.4%（58.0 单）",
-    "阶段：回落"
-   ],
-   "asOf": "2026-12-09",
-   "staleDays": 1,
    "rank": 5
   },
   {
@@ -1943,8 +1943,8 @@
   "series": 1073,
   "dyingKept": 8,
   "firedButExcluded": {
-   "B": 4,
-   "C": 12
+   "B": 3,
+   "C": 13
   },
   "filtered": {
    "dead": 2,
