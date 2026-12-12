@@ -2073,21 +2073,64 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
 .cf-row.compact .cf-cell{text-align:left;white-space:normal}
 .cf-row.compact .cf-cell .cf-k{display:block;font-size:9.5px;color:var(--dim);line-height:1.4}
 .cf-row.compact .cf-chip{grid-column:1/-1;justify-self:start;max-width:100%}
-.cf-row.compact .cf-cell:nth-child(2),.cf-row.compact .cf-cell:nth-child(3){grid-column:auto}
+/* =====================================================================
+   ★ 2026-12-12 大户动向卡 sec-whale（cs-quant/monitor_whales.cjs → whale-board.json）
+   纪律：① 卡顶常驻「csqaq 公开数据 · 非本人账户」，不许折叠、不许只写在脚注；
+        ② 隐私：只显示名字 + SteamID 后 4 位，不做任何可点击的 Steam 主页链接；
+        ③ 只给信号不给验证 = 不合格 → 卡里必须印 DiD / p / 样本量，没通过就写没通过；
+        ④ 所有 ID 都是「名字 + 后 4 位」文本，禁止 <a href> 指向 steamcommunity。
+        ⑤ 每个格 min-width:0 + overflow-wrap:anywhere，390px 不许横向溢出。
+   ===================================================================== */
+#sec-whale{min-width:0}
+.wh-public{font-size:10.5px;font-weight:700;color:#ffd9a3;background:rgba(255,197,49,.12);border:1px solid rgba(255,197,49,.42);border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.wh-caveat{font-size:12px;line-height:1.75;color:#ffe4b8;background:rgba(255,197,49,.09);border:1px solid rgba(255,197,49,.38);border-left:4px solid #ffc531;border-radius:9px;padding:9px 11px;margin:2px 0 10px;overflow-wrap:anywhere}
+.wh-caveat b{color:#fff}
+.wh-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.wh-num{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px 10px;min-width:0}
+.wh-num .k{font-size:11px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.wh-num .v{font-size:19px;font-weight:800;line-height:1.35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.wh-num .s{font-size:10.5px;color:var(--dim);line-height:1.5;overflow-wrap:anywhere}
+.wh-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;min-width:0}
+.wh-pane{min-width:0;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:9px 10px}
+.wh-pane h3{margin:0 0 7px;font-size:13px;font-weight:800;color:#dfe7f3;line-height:1.5;overflow-wrap:anywhere}
+.wh-pane h3 span{font-size:10.5px;font-weight:400;color:var(--dim);margin-left:5px}
+.wh-list{display:flex;flex-direction:column;gap:5px;min-width:0}
+.wh-item{border:1px solid rgba(255,255,255,.08);border-radius:9px;background:rgba(255,255,255,.025);min-width:0}
+.wh-item>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px 9px;min-width:0}
+.wh-item>summary::-webkit-details-marker{display:none}
+.wh-item>summary::marker{content:''}
+.wh-item>summary::after{content:'▸';color:var(--dim);font-size:10px;flex:0 0 auto}
+.wh-item[open]>summary::after{content:'▾'}
+.wh-item[open]>summary{border-bottom:1px solid rgba(255,255,255,.08)}
+.wh-item .sn{font-size:12px;font-weight:600;color:#e6ebf5;min-width:0;flex:1 1 auto;overflow-wrap:anywhere;line-height:1.45}
+.wh-item .sk{font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.wh-item .sk b{color:#e6ebf5}
+.wh-body{padding:6px 9px 8px;min-width:0}
+.wh-sub{font-size:10px;color:var(--dim);margin:5px 0 3px;line-height:1.5}
+.wh-tl{display:flex;flex-direction:column;gap:3px;min-width:0}
+.wh-tl div{font-size:10.5px;line-height:1.6;color:#b9c1d3;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.wh-tl .tm{color:var(--dim)}
+.wh-tl .nm{color:#dfe7f3}
+.wh-tag{display:inline-block;font-size:10px;border-radius:6px;padding:0 6px;margin-left:4px;border:1px solid rgba(255,255,255,.14);color:var(--muted)}
+.wh-hit{color:#7ee0a5}
+.wh-miss{color:#8b93a7}
+.wh-val{font-size:11.5px;line-height:1.72;color:#b9c1d3;overflow-wrap:anywhere}
+.wh-val .row2{display:block;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+.wh-val .row2:last-of-type{border-bottom:0}
+.wh-val b{color:#fff}
+.wh-badge{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 7px;margin-left:5px}
+.wh-badge.bad{color:#ffc9c9;background:rgba(255,77,79,.14);border:1px solid rgba(255,77,79,.42)}
+.wh-badge.warn{color:#ffd9a3;background:rgba(255,197,49,.13);border:1px solid rgba(255,197,49,.42)}
+.wh-badge.ok{color:#9af0b8;background:rgba(52,199,89,.14);border:1px solid rgba(52,199,89,.42)}
+.wh-foot{font-size:11px;line-height:1.8;color:#6c748a;margin-top:9px;overflow-wrap:anywhere}
+.wh-empty{font-size:12px;color:#8b93a7;padding:8px 0}
 @media(max-width:780px){
-  .cf-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cf-num .v{font-size:16px}
-  .cf-cols{grid-template-columns:1fr}
-  .cf-q{grid-template-columns:92px minmax(0,1fr) 66px;gap:5px}
-  .cf-q .nm{font-size:11px}
-  .cf-head{display:none}
-  .cf-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;padding:7px 8px}
-  .cf-row .cf-name{grid-column:1/-1;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
-  .cf-row .cf-cell{text-align:left;white-space:normal}
-  .cf-row .cf-cell .cf-k{display:block;font-size:9.5px;color:var(--dim);line-height:1.4}
-  .cf-row .cf-chip{grid-column:1/-1;justify-self:start;max-width:100%}
-  .cf-sec .sn{font-size:11.5px}
-  .cf-sec .sk{font-size:10.5px}
+  .wh-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wh-num .v{font-size:16px}
+  .wh-cols{grid-template-columns:1fr}
+  .wh-item .sn{font-size:11.5px}
+  .wh-item .sk{font-size:10.5px}
+  .wh-pane{padding:8px}
 }
 </style>
 </head>
@@ -2347,6 +2390,52 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
           </div>
 
           <!-- ============================================================
+               ★★★ 大户动向（2026-12-12 新建 · cs-quant/monitor_whales.cjs → whale-board.json）
+               用户原话：「你能用 csqaq.com/monitor 的饰品持有量吗，以及查看别人的库存动态吗，
+                          这样完全可以看到对于单品盘主的操作了」
+               ★ 第一件事是划清边界（写死在 HTML 里，不靠自觉）：
+                 1) 卡顶常驻「csqaq 公开数据 · 非本人账户」—— 这不是我的账户，也不是任何人的私密数据，
+                    是 csqaq 公开的大户监控榜；
+                 2) 大户 ≠ 盘主：被监控账户可能是散户 / 收藏者 / 出租商 / 平台商家，
+                    接口 type 字段官方没说明买卖方向，所以本卡只写「收货笔数 / 金额」，不写「他在做盘」；
+                 3) 隐私：只显示名字 + SteamID 后 4 位，禁止任何可点击的 Steam 主页链接；
+                 4) 只给信号不给验证 = 不合格 → 卡里直接印 DiD / p / 样本量；
+                    本次历史验证【没通过】（见 validation），所以本卡定位是「观察线索」不是「买入信号」。
+               数据源：whale-board.json（monitor_whales.cjs 产出，daily 发布）
+               降级：拿不到 → 只空这一张卡，其余页签照常。
+               ============================================================ -->
+          <div class="card span-all" id="sec-whale">
+            <div class="sec-head">
+              <h2>大户动向 <span class="wh-public">csqaq 公开数据 · 非本人账户</span></h2>
+              <span class="sec-sub">大户收货 Top 10 · 最活跃买家 Top 10 · 你关心的 5 个品 · 点开看买家与时间线</span>
+              <span class="r" id="whale-time">加载中…</span>
+            </div>
+            <div class="wh-caveat" id="whale-caveat"><b>这是 csqaq 公开的大户监控数据，不是本人账户数据。</b>
+              只调 csqaq 官方 API（monitor/get_task_list · monitor/get_task_trends），不碰 csqaq.com/monitor 网页本身、不抓任何交易平台前端接口。
+              <b>「大户收货」不等于「盘主在做盘」</b>：被监控账户可能是散户、收藏者、出租商或平台商家；接口 <code>type</code> 字段是 csqaq 原始代码（实测 4/5/7），官方未说明买卖方向，本卡不据此判断买卖方向。</div>
+            <div class="wh-nums" id="whale-nums"></div>
+            <div class="wh-cols">
+              <div class="wh-pane">
+                <h3>今日大户收货 Top 10 <span>按收货金额 · 点开看买家</span></h3>
+                <div class="wh-list" id="whale-goods"></div>
+              </div>
+              <div class="wh-pane">
+                <h3>最活跃买家 Top 10 <span>名字 + SteamID 后 4 位</span></h3>
+                <div class="wh-list" id="whale-buyers"></div>
+              </div>
+            </div>
+            <div class="wh-pane" style="margin-top:12px">
+              <h3>你关心的品 <span>5 个 WATCH_GIDS · 有就列时间线，没有就写「暂无大户动向」</span></h3>
+              <div class="wh-list" id="whale-watch"></div>
+            </div>
+            <div class="wh-pane" style="margin-top:12px">
+              <h3>历史验证 <span>「大户收货」到底有没有用 · 三档 + 匹配对照 + 置换 200 次</span></h3>
+              <div class="wh-val" id="whale-val">加载中…</div>
+            </div>
+            <p class="wh-foot" id="whale-foot">加载中…（whale-board.json）</p>
+          </div>
+
+          <!-- ============================================================
                ★★★ 做盘启动（2026-11-11 新建 · cs-quant/trader_signals.cjs → trader-signals.json）
                这是用户 2026-11-11 那条洞察的可验证版本：
                  「求购激增也有可能也是，因为这些都是有盘主做盘并且有会员圈子的，
@@ -2521,8 +2610,9 @@ details.tcard>summary.tsum .tr{margin-left:auto;font-size:12px;color:var(--dim);
           </div>
 
           <div class="card">
-            <div class="card-title">大户收货动态 <span class="r" id="mk-whale-time">—</span></div>
+            <div class="card-title">大户名录（持仓榜） <span class="r" id="mk-whale-time">—</span></div>
             <div id="mk-whales"><div class="skel"><i></i>大户数据加载中…</div></div>
+            <p class="hint" style="margin-top:6px">csqaq 公开的大户监控数据，非本人账户数据；只显示名字 + SteamID 后 4 位。完整的收货动向、买家聚合与历史验证见上方「大户动向」卡。</p>
           </div>
 
         </div>
@@ -5688,6 +5778,142 @@ function renderTraderSignals(){
       + ' ★ 回归测试如实说：起拉前 60 日内，A 型只标中 <b>3 / 8</b> 个历史翻倍点（斜率口径能标中 7/8，但它的 DiD 是 +4.9pp，差 0.1pp 没到门槛）—— 漏报比误报多，别把它当预警器用。';
   }
 }
+/* ============================================================================
+   ★★★ 2026-12-12 新增：大户动向（cs-quant/monitor_whales.cjs → whale-board.json）
+   ----------------------------------------------------------------------------
+   · 只读 whale-board.json，不在这里重算任何指标；
+   · 卡顶常驻「csqaq 公开数据 · 非本人账户」—— 这不是我的账户数据；
+   · 隐私纪律（写进代码，不靠自觉）：只渲染「名字 + SteamID 后 4 位」的【文本】，
+     绝不生成 <a href> 指向 steamcommunity / 任何 Steam 主页；
+   · 历史验证直接印在卡上（校验文件里的 validation，页面不自己编结论）；
+     没通过就写没通过，并说明它只能当观察线索；
+   · 拿不到文件 → 只空这张卡，其余页面不受影响。
+   ============================================================================ */
+var whaleBoard = null, whaleLoaded = false;
+async function loadWhaleBoard(){
+  if (whaleLoaded) return; whaleLoaded = true;
+  try { whaleBoard = await fetchJSON('./whale-board.json'); } catch (e) { whaleBoard = null; }
+  try { renderWhaleBoard(); } catch (e) { /* 渲染失败只空这块 */ }
+}
+/* 隐私：SteamID 只留后 4 位，且只当文本用 */
+function whLast4(id){
+  const s = String(id == null ? '' : id);
+  return s.length >= 4 ? '…' + s.slice(-4) : (s || '….');
+}
+function whPx(v){ return (v == null || !isFinite(v)) ? '—' : ('¥' + fmtNum(v, 2)); }
+function whYuan(v){ return (v == null || !isFinite(v)) ? '—' : ('¥' + fmtNum(v, 0)); }
+function whT(at){ return String(at || '').replace('T', ' ').slice(5, 16); }
+function whTag(txt, cls){ return '<span class="wh-tag ' + (cls || '') + '">' + esc(txt) + '</span>'; }
+
+function whGoodRow(g, i){
+  if (!g) return '';
+  const buyers = arrOf(g.buyers), tl = arrOf(g.trades);
+  let body = '<div class="wh-body">';
+  body += '<div class="wh-sub">买家（' + n2(g.buyerCount) + ' 个 · 只显示名字 + ID 后 4 位）</div>';
+  body += buyers.length ? '<div class="wh-tl">' + buyers.map(function(b){
+    return '<div><span class="nm">' + esc(b.name || '—') + '</span> ' + esc(whLast4(b.steamId)) +
+      ' · 收 <b>' + n2(b.num) + '</b> 件 · ' + whYuan(b.volume) + '</div>';
+  }).join('') + '</div>' : '<div class="wh-empty">这个品在窗口内没有可展示的买家明细</div>';
+  body += '<div class="wh-sub">最近成交时间线（最多 8 笔）</div>';
+  body += tl.length ? '<div class="wh-tl">' + tl.map(function(t){
+    return '<div><span class="tm">' + esc(whT(t.at)) + '</span> <span class="nm">' + esc(t.name || '—') + '</span>' +
+      ' 收 ' + n2(t.num) + ' 件 @ ' + whPx(t.price) + '</div>';
+  }).join('') + '</div>' : '<div class="wh-empty">没有时间线明细</div>';
+  body += '</div>';
+  return '<details class="wh-item"><summary><span class="sn">' + n2(i + 1) + '. ' + esc(g.marketName || ('gid ' + g.goodId)) + '</span>' +
+    '<span class="sk"><b>' + n2(g.num) + '</b> 件 · ' + whYuan(g.volume) + ' · ' + n2(g.buyerCount) + ' 买家</span></summary>' + body + '</details>';
+}
+function whBuyerRow(b, i){
+  if (!b) return '';
+  const gs = arrOf(b.goodsSample);
+  let body = '<div class="wh-body"><div class="wh-sub">收的品（最多 6 个）</div>';
+  body += gs.length ? '<div class="wh-tl">' + gs.map(function(x){
+    return '<div><span class="nm">' + esc(x.marketName || ('gid ' + x.goodId)) + '</span> · ' + n2(x.num) + ' 件 · ' + whYuan(x.volume) + '</div>';
+  }).join('') + '</div>' : '<div class="wh-empty">没有品明细</div>';
+  body += '<div class="wh-sub">隐私：这里不提供任何可点击的 Steam 主页链接，只显示 ID 后 4 位。</div></div>';
+  return '<details class="wh-item"><summary><span class="sn">' + n2(i + 1) + '. ' + esc(b.name || '—') + ' ' + esc(whLast4(b.steamId)) + '</span>' +
+    '<span class="sk"><b>' + n2(b.num) + '</b> 件 · ' + whYuan(b.volume) + ' · ' + n2(b.goodCount) + ' 品</span></summary>' + body + '</details>';
+}
+function whWatchRow(w){
+  if (!w) return '';
+  if (!w.found){
+    return '<div class="wh-item" style="padding:7px 9px"><div style="display:flex;justify-content:space-between;gap:7px;min-width:0">' +
+      '<span class="sn" style="flex:1 1 auto">' + esc(w.label || ('gid ' + w.goodId)) + ' <span style="color:var(--dim);font-size:10.5px">gid ' + n2(w.goodId) + ' · ' + esc(w.why || '') + '</span></span>' +
+      '<span class="sk wh-miss">暂无大户动向</span></div></div>';
+  }
+  const tl = arrOf(w.trades);
+  let body = '<div class="wh-body"><div class="wh-sub">最近 ' + tl.length + ' 笔（窗口内共 ' + n2(w.n) + ' 笔 / ' + n2(w.num) + ' 件 / ' + whYuan(w.volume) + ' / ' + n2(w.buyerCount) + ' 个买家）</div>';
+  body += tl.length ? '<div class="wh-tl">' + tl.map(function(t){
+    return '<div><span class="tm">' + esc(whT(t.at)) + '</span> <span class="nm">' + esc(t.name || '—') + '</span> ' + esc(whLast4(t.steamId)) +
+      ' 收 ' + n2(t.num) + ' 件 @ ' + whPx(t.price) + '</div>';
+  }).join('') + '</div>' : '';
+  body += '</div>';
+  return '<details class="wh-item"><summary><span class="sn wh-hit">' + esc(w.label || ('gid ' + w.goodId)) + ' <span style="color:var(--dim);font-size:10.5px">gid ' + n2(w.goodId) + ' · ' + esc(w.why || '') + '</span></span>' +
+    '<span class="sk"><b>' + n2(w.num) + '</b> 件 · ' + whYuan(w.volume) + ' · ' + n2(w.buyerCount) + ' 买家</span></summary>' + body + '</details>';
+}
+function whValBlock(v){
+  if (!v) return '<div class="wh-empty">历史验证没生成（跑 node cs-quant/validate_whale_signal.cjs）。没有验证就不给结论。</div>';
+  const c = v.counts || {}, m = v.method || {};
+  const badgeCls = v.verdict === 'pass' ? 'ok' : (v.verdict === 'insufficient' ? 'warn' : 'bad');
+  const badgeTxt = v.verdict === 'pass' ? '通过门槛' : (v.verdict === 'insufficient' ? '样本不足' : '没通过');
+  let h = '<div style="margin-bottom:6px"><b>结论：</b><span class="wh-badge ' + badgeCls + '">' + badgeTxt + '</span> ' +
+    '<span style="color:#dfe7f3">' + esc(v.verdictText || '') + '</span></div>';
+  h += '<div class="row2">样本：信号日 ' + esc(v.signalDay || '—') + ' · 有收货记录的品 <b>' + n2(c.signalGoods) + '</b> 个' +
+    '（可测 ' + n2(c.signalGoodsMeasurable) + ' 个，缺官方日线 ' + n2((c.signalGoods || 0) - (c.signalGoodsMeasurable || 0)) + ' 个）' +
+    ' · 对照池 ' + n2(c.controlPool) + ' 个 gid · 门槛 ≥' + n2(c.minSignalGoodsRequired) + ' 个 → ' + (c.sampleSufficient ? '达标' : '不达标') + '</div>';
+  const bb = v.byBucket || {};
+  ['top', 'mid', 'bottom', 'none'].forEach(function(k){
+    const b = bb[k]; if (!b) return;
+    h += '<div class="row2">' + esc(b.label || k) + '：n=<b>' + n2(b.n) + '</b> · 前30日 <b>' + trPct(b.medPre) + '</b>' +
+      ' · 30日中位 <b>' + trPct(b.med30) + '</b> · 60日中位 <b>' + trPct(b.med60) + '</b>' +
+      ' · 60日涨≥20% ' + (b.up20_60 == null ? '—' : (b.up20_60 * 100).toFixed(1) + '%') +
+      ' · 跌≥20% ' + (b.down20_60 == null ? '—' : (b.down20_60 * 100).toFixed(1) + '%') + '</div>';
+  });
+  const dm = arrOf((v.did || {}).main), dr = arrOf((v.did || {}).robust);
+  dm.concat(dr).forEach(function(d){
+    if (!d || d.did == null) { return; }
+    h += '<div class="row2">' + esc(d.label || '') + ' · ' + esc(d.horizon || '') + '：DiD <b>' + trPct(d.did) + '</b>' +
+      '（中位 ' + trPct(d.didMedian) + '）· p=<b>' + (d.p == null ? '—' : d.p) + '</b> · 置换 ' + n2(d.perms) +
+      ' 次 · 处理/对照 ' + n2(d.nTreated) + '/' + n2(d.nControl) + ' · 用层 ' + n2(d.strataUsed) + '/' + n2(d.strataTotal) + '</div>';
+  });
+  if (m.threshold) h += '<div class="row2" style="color:#8b93a7">门槛：' + esc(m.threshold) + ' · 置换 ' + esc(m.permutation || '') + '</div>';
+  if (m.matchCaveat) h += '<div class="row2" style="color:#8b93a7">口径缺口：' + esc(m.matchCaveat) + '</div>';
+  return h;
+}
+function renderWhaleBoard(){
+  const nums = $('whale-nums'), goods = $('whale-goods'), buyers = $('whale-buyers'), watch = $('whale-watch'), val = $('whale-val');
+  const timeEl = $('whale-time'), foot = $('whale-foot');
+  if (!nums) return;
+  if (!whaleBoard){
+    if (timeEl) timeEl.textContent = '未接入';
+    nums.innerHTML = '<div class="wh-num"><div class="k">状态</div><div class="v">未接入</div><div class="s">whale-board.json 拿不到</div></div>';
+    if (goods) goods.innerHTML = '<div class="wh-empty">没有数据 —— 这一块空着是真的没生成，不是"今天大户没动静"。</div>';
+    if (buyers) buyers.innerHTML = '';
+    if (watch) watch.innerHTML = '';
+    if (val) val.innerHTML = '<div class="wh-empty">历史验证也没生成。</div>';
+    if (foot) foot.innerHTML = '★ 拿不到 whale-board.json：请先跑 <b>node cs-quant/monitor_whales.cjs</b>。其他卡片不受影响。';
+    return;
+  }
+  const d = whaleBoard, wl = d.whaleList || {};
+  if (timeEl) timeEl.textContent = 'as of ' + (d.newestAt || d.atText || '—');
+  nums.innerHTML =
+    '<div class="wh-num"><div class="k">大户名录</div><div class="v">' + (wl.truncated ? '≥' : '') + n2(wl.n) + ' <span style="font-size:12px;color:var(--muted)">人</span></div><div class="s">持仓合计 ' + whYuan(wl.totalValue) + ' · ' + n2(wl.pages) + ' 页' + (wl.truncated ? '（达页数上限）' : '') + ' · 公开榜</div></div>' +
+    '<div class="wh-num"><div class="k">收货笔数（本窗口）</div><div class="v">' + (d.truncated ? '≥' : '') + n2(d.nTrades) + '</div><div class="s">覆盖 ' + (d.spanHours == null ? '—' : d.spanHours) + ' 小时 · ' + n2(d.pages) + ' 页 · ' + (d.truncated ? '达页数上限，不是只有这些' : '已采到窗口边界') + '</div></div>' +
+    '<div class="wh-num"><div class="k">涉及</div><div class="v">' + n2(d.nGoods) + ' <span style="font-size:12px;color:var(--muted)">品</span></div><div class="s">' + n2(d.nBuyers) + ' 个买家 · ' + n2(d.nPairs) + ' 个「品×买家」对</div></div>' +
+    '<div class="wh-num"><div class="k">历史验证</div><div class="v" style="font-size:15px">' +
+      (d.validation ? (d.validation.verdict === 'pass' ? '通过' : (d.validation.verdict === 'insufficient' ? '样本不足' : '没通过')) : '未生成') +
+      '</div><div class="s">' + (d.validation ? '只能当观察线索 · 见下方' : '跑 validate_whale_signal.cjs') + '</div></div>';
+  const tg = arrOf(d.topGoods).slice(0, 10), tb = arrOf(d.topBuyers).slice(0, 10), tw = arrOf(d.watch);
+  if (goods) goods.innerHTML = tg.length ? tg.map(whGoodRow).join('') : '<div class="wh-empty">窗口内没有收货记录</div>';
+  if (buyers) buyers.innerHTML = tb.length ? tb.map(whBuyerRow).join('') : '<div class="wh-empty">窗口内没有买家记录</div>';
+  if (watch) watch.innerHTML = tw.length ? tw.map(whWatchRow).join('') : '<div class="wh-empty">没有 WATCH_GIDS 配置</div>';
+  if (val) val.innerHTML = whValBlock(d.validation);
+  if (foot) foot.innerHTML = '数据：' + esc(d.source || '') + ' · 采集 ' + esc(d.atText || '') +
+    ' · 窗口 ' + esc(d.oldestAt || '—') + ' ~ ' + esc(d.newestAt || '—') + '（' + (d.spanHours == null ? '—' : d.spanHours) + ' 小时）' +
+    (d.windowReached === false ? ' · ★ 没采到 ' + n2(d.windowRequestedDays) + ' 天：' + esc(d.windowNote || '') : '') +
+    '<br>' + esc(d.disclaimer || '') + ' · 隐私：只显示名字 + SteamID 后 4 位，不提供可点击的 Steam 链接。';
+}
+
 /* ============================================================================
    ★★★ 2026-11-24 新增：资金轮动建议（cs-quant/rotation_run.cjs → rotation-plan.json）
    ----------------------------------------------------------------------------
@@ -11017,8 +11243,13 @@ function roiRow(x){
     '<em>期望到手 ' + money(Calc.toNum(x.income)) + '</em></span></div>';
 }
 function whaleRow(x){
+  /* ★ 2026-12-12 隐私：SteamID 只显示后 4 位（原文显示完整 ID）。
+     理由：这是 csqaq 公开监控数据里的第三方 SteamID，页面上没必要把完整 ID 铺出来，
+     更不能做成可点击的 Steam 主页链接。文本形式 + 后 4 位足够分辨同名的两个人。 */
+  const sid = String(x.id == null ? '' : x.id);
+  const tail = sid.length >= 4 ? '…' + sid.slice(-4) : (sid || '—');
   return '<div class="row"><span class="rn">' + esc(String(x.name || '—')) +
-    '<em>ID ' + esc(String(x.id == null ? '—' : x.id)) + '　·　' +
+    '<em>ID ' + esc(tail) + '　·　' +
     esc(String(x.tradedAt || '').replace('T', ' ').slice(0, 16)) + '</em></span>' +
     '<span class="rv">' + fmtNum(Calc.toNum(x.amount), 0) + ' 件<em>' + money0(Calc.toNum(x.value)) + '</em></span></div>';
 }
@@ -12094,7 +12325,7 @@ initHealthBadge();                /* 数据新鲜度徽标：读 health.json，�
      ★ 和 loadTodayWatch 共用同一个定时器（不是另起一个）：_test/_verify_sync.cjs 的 [H] 用例
        会在 120ms 处记录一次"网络请求基线"再断言"没配置同步码时零请求"—— 若本卡单独挂在 120ms，
        它那一次 fetch 会正好落在基线之后，把同步测试打成 1 个假失败。合并到 90ms 就稳定在基线之前。 */
-  setTimeout(function(){ loadTodayWatch(); loadCrashBuy(); loadTraderSignals(); loadCapitalFlow(); loadRotationPlan(); }, 90);
+  setTimeout(function(){ loadTodayWatch(); loadCrashBuy(); loadTraderSignals(); loadCapitalFlow(); loadRotationPlan(); loadWhaleBoard(); }, 90);
 
   /* 保存时机：切换后台 / 关闭页面时立刻落盘 */
   document.addEventListener('visibilitychange', function(){
