@@ -1,10 +1,11 @@
 {
  "v": 1,
- "at": 1797090651297,
- "atText": "2026-12-12 23:50:51",
+ "at": 1797134743521,
+ "atText": "2026-12-13 12:05:43",
  "src": "Steam ISteamNews API + RSS",
  "usedSources": [
-  "ISteamNews"
+  "ISteamNews",
+  "RSS(对账)"
  ],
  "cadenceMin": 30,
  "staleAfterMin": 90,
@@ -12,15 +13,15 @@
  "task": {
   "name": "CSQuant_UpdateWatch",
   "registered": true,
-  "checkedAt": 1797090665427,
+  "checkedAt": 1797134750869,
   "note": "计划任务已注册（每 30 分钟巡检）"
  },
- "lastSeen": "1851095567592272",
- "lastSeenTitle": "Playoffs at the PGL Singapore Major",
- "lastSeenDate": "2026-12-08",
- "lastSeenAtText": "2026-12-09 01:21:42",
- "lastSeenUrl": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567592272",
- "newCount": 0,
+ "lastSeen": "1851729137123967",
+ "lastSeenTitle": "The PGL Singapore Major Grand Finals",
+ "lastSeenDate": "2026-12-12",
+ "lastSeenAtText": "2026-12-13 03:02:20",
+ "lastSeenUrl": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137123967",
+ "newCount": 1,
  "firstRun": false,
  "lastKnownDate": "2026-12-08",
  "hist": {
@@ -37,9 +38,9 @@
  "checked": {
   "feedItems": 100,
   "officialItems": 85,
-  "newItems": 0,
-  "recentItems": 1,
-  "rssItems": 0
+  "newItems": 1,
+  "recentItems": 2,
+  "rssItems": 10
  },
  "sourceStatus": [
   {
@@ -47,30 +48,163 @@
    "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=730&maxlength=0&count=100",
    "ok": true,
    "status": 200,
-   "bytes": 186774,
-   "ms": 959,
+   "bytes": 187856,
+   "ms": 7260,
    "attempts": 1,
    "error": null
   },
   {
    "name": "Steam 中文 RSS",
    "url": "https://store.steampowered.com/feeds/news/app/730/?cc=CN&l=schinese",
-   "ok": false,
-   "status": 0,
-   "bytes": 0,
-   "ms": 14048,
-   "attempts": 2,
-   "error": "timeout"
+   "ok": true,
+   "status": 200,
+   "bytes": 28643,
+   "ms": 982,
+   "attempts": 1,
+   "error": null
   }
  ],
  "crossCheck": {
-  "apiNewestDate": "2026-12-08",
-  "rssNewestDate": null,
-  "agree": false,
-  "note": "RSS 本轮不可用（只用 API 的结果；不影响判断）"
+  "apiNewestDate": "2026-12-12",
+  "rssNewestDate": "2026-12-12",
+  "agree": true,
+  "note": "两个源的最新公告日期一致"
  },
- "items": [],
+ "items": [
+  {
+   "gid": "1851729137123967",
+   "title": "The PGL Singapore Major Grand Finals",
+   "titleZh": "The PGL Singapore Major Grand Finals",
+   "date": "2026-12-12",
+   "dateLocal": "2026-12-13",
+   "at": 1797102140000,
+   "atText": "2026-12-13 03:02:20",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137123967",
+   "summary": "{STEAM_CLAN_LOC_IMAGE}/3381077/fc872e428a2ea89432ed86e31b273e76dc645048.png Two teams remain and the Grand Finals of the PGL Singapore Major are set! FURIA have advanced to their second consecutive Major Grand Finals by defeating Team Spirit 2-1 in the Quarterfinals and The One 2-0 in the Semifinals. In the Semifinals, FURIA were dominant on Cache, winning 13:2, and booked their ticket to Championship Sunday by finishing off the series 13:9 on Dust II.…",
+   "level": "供给级",
+   "confidence": "low",
+   "matchedKeywords": [
+    "Sticker",
+    "Major",
+    "Tournament"
+   ],
+   "levelBasis": "强机制 0 个（无）· 机制词 0 个 · 供给 1 个 · 赛事 2 个 · 噪声 0 个",
+   "mechanismHits": [],
+   "strongMechanismHits": [],
+   "supplyHits": [
+    "Sticker"
+   ],
+   "eventHits": [
+    "Major",
+    "Tournament"
+   ],
+   "noiseHits": [],
+   "alreadyKnown": false,
+   "similarEvents": [
+    {
+     "date": "2025-11-12",
+     "title": "Budapest 2025 Major",
+     "similarity": 0.675,
+     "eventDate": null,
+     "eventClass": null,
+     "eventTitle": null,
+     "reactionDay": null,
+     "medPct": null,
+     "note": "该事件不在事件分类表里（没有全池价格效应记录）"
+    },
+    {
+     "date": "2025-05-22",
+     "title": "Austin 2025 Major",
+     "similarity": 0.675,
+     "eventDate": null,
+     "eventClass": null,
+     "eventTitle": null,
+     "reactionDay": null,
+     "medPct": null,
+     "note": "该事件不在事件分类表里（没有全池价格效应记录）"
+    },
+    {
+     "date": "2024-04-03",
+     "title": "哥本哈根特级锦标赛",
+     "similarity": 0.675,
+     "eventDate": "2024-04-03",
+     "eventClass": "regime_shift",
+     "eventTitle": "更新日志（2024年4月2日）：交易物品 10 天内不可见 + 哥本哈根冠军签名",
+     "reactionDay": "2024-04-04",
+     "medPct": -0.2,
+     "note": "该事件（2024-04-03 更新日志（2024年4月2日）：交易物品 10 天内不可见 + 哥本哈根冠军签名）在事件分类表里是 regime_shift：反应日 2024-04-04 全池中位 -0.2%、下跌占比 57% —— 不是全池级急跌"
+    }
+   ],
+   "caveat": "这是【类比】不是预测；历史 27 个「结构性改变/供给冲击」更新里，只有 1 个造成全池急跌。"
+  }
+ ],
  "recent": [
+  {
+   "gid": "1851729137123967",
+   "title": "The PGL Singapore Major Grand Finals",
+   "titleZh": "The PGL Singapore Major Grand Finals",
+   "date": "2026-12-12",
+   "dateLocal": "2026-12-13",
+   "at": 1797102140000,
+   "atText": "2026-12-13 03:02:20",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137123967",
+   "summary": "{STEAM_CLAN_LOC_IMAGE}/3381077/fc872e428a2ea89432ed86e31b273e76dc645048.png Two teams remain and the Grand Finals of the PGL Singapore Major are set! FURIA have advanced to their second consecutive Major Grand Finals by defeating Team Spirit 2-1 in the Quarterfinals and The One 2-0 in the Semifinals. In the Semifinals, FURIA were dominant on Cache, winning 13:2, and booked their ticket to Championship Sunday by finishing off the series 13:9 on Dust II.…",
+   "level": "供给级",
+   "confidence": "low",
+   "matchedKeywords": [
+    "Sticker",
+    "Major",
+    "Tournament"
+   ],
+   "levelBasis": "强机制 0 个（无）· 机制词 0 个 · 供给 1 个 · 赛事 2 个 · 噪声 0 个",
+   "mechanismHits": [],
+   "strongMechanismHits": [],
+   "supplyHits": [
+    "Sticker"
+   ],
+   "eventHits": [
+    "Major",
+    "Tournament"
+   ],
+   "noiseHits": [],
+   "alreadyKnown": false,
+   "similarEvents": [
+    {
+     "date": "2025-11-12",
+     "title": "Budapest 2025 Major",
+     "similarity": 0.675,
+     "eventDate": null,
+     "eventClass": null,
+     "eventTitle": null,
+     "reactionDay": null,
+     "medPct": null,
+     "note": "该事件不在事件分类表里（没有全池价格效应记录）"
+    },
+    {
+     "date": "2025-05-22",
+     "title": "Austin 2025 Major",
+     "similarity": 0.675,
+     "eventDate": null,
+     "eventClass": null,
+     "eventTitle": null,
+     "reactionDay": null,
+     "medPct": null,
+     "note": "该事件不在事件分类表里（没有全池价格效应记录）"
+    },
+    {
+     "date": "2024-04-03",
+     "title": "哥本哈根特级锦标赛",
+     "similarity": 0.675,
+     "eventDate": "2024-04-03",
+     "eventClass": "regime_shift",
+     "eventTitle": "更新日志（2024年4月2日）：交易物品 10 天内不可见 + 哥本哈根冠军签名",
+     "reactionDay": "2024-04-04",
+     "medPct": -0.2,
+     "note": "该事件（2024-04-03 更新日志（2024年4月2日）：交易物品 10 天内不可见 + 哥本哈根冠军签名）在事件分类表里是 regime_shift：反应日 2024-04-04 全池中位 -0.2%、下跌占比 57% —— 不是全池级急跌"
+    }
+   ],
+   "caveat": "这是【类比】不是预测；历史 27 个「结构性改变/供给冲击」更新里，只有 1 个造成全池急跌。"
+  },
   {
    "gid": "1851095567592272",
    "title": "Playoffs at the PGL Singapore Major",
